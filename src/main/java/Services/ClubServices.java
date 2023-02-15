@@ -27,13 +27,14 @@ public class ClubServices implements InterfaceClub{
     @Override
     public void ajouterClub(Club c) {
         String req;
-        req = "INSERT INTO `club`(`Club_name`,`Manager_name`, `Capacity`, `Location`) VALUES (?,?,?,?)";
+        req = "INSERT INTO `club`(`Club_name`,`Manager_name`, `Capacity`, `Location`,`Id_communaute`) VALUES (?,?,?,?,?)";
         try {
             PreparedStatement ps = cnx.prepareStatement(req);
             ps.setString(1, c.getClub_name());
             ps.setString(2, c.getManager_name());
             ps.setInt(3, c.getCapacity());
             ps.setString(4, c.getLocation());
+            ps.setInt(5, c.getId_communaute());
             ps.executeUpdate();
             System.out.println("Club ajouté avec success via prepared Statement!!!");
         } catch (SQLException ex) {
@@ -55,6 +56,7 @@ public class ClubServices implements InterfaceClub{
                 c.setManager_name(rs.getString("Manager_name"));
                 c.setCapacity(rs.getInt("Capacity"));
                 c.setLocation(rs.getString("Location"));
+                c.setId_communaute(rs.getInt("Id_communaute"));
              
                 
                 //
@@ -80,6 +82,7 @@ public class ClubServices implements InterfaceClub{
                 c.setManager_name(rs.getString("Manager_name"));
                 c.setCapacity(rs.getInt("Capacity"));
                 c.setLocation(rs.getString("Location"));
+                c.setId_communaute(rs.getInt("Id_communaute"));
                 
                 //
                 clubs.add(c);
@@ -104,6 +107,7 @@ public class ClubServices implements InterfaceClub{
                 c.setManager_name(rs.getString("Manager_name"));
                 c.setCapacity(rs.getInt("Capacity"));
                 c.setLocation(rs.getString("Location"));
+                c.setId_communaute(rs.getInt("Id_communaute"));
              
                 
                 //
@@ -128,6 +132,7 @@ public class ClubServices implements InterfaceClub{
                 c.setManager_name(rs.getString("Manager_name"));
                 c.setCapacity(rs.getInt("Capacity"));
                 c.setLocation(rs.getString("Location"));
+                c.setId_communaute(rs.getInt("Id_communaute"));
              
                 
                 //
@@ -155,12 +160,13 @@ public class ClubServices implements InterfaceClub{
        
         try {
             String req ; 
-            req = "UPDATE `club` SET `Club_name`=?,`Manager_Club`=?,`Capacity`=?,`Location`=? WHERE Id='"+x+"'";
+            req = "UPDATE `club` SET `Club_name`=?,`Manager_Club`=?,`Capacity`=?,`Location`=?,`Id_communaute` WHERE Id='"+x+"'";
             PreparedStatement ps = cnx.prepareStatement(req);
             ps.setString(1, c.getClub_name());
             ps.setString(2, c.getManager_name());
             ps.setInt(3, c.getCapacity());
             ps.setString(4, c.getLocation());
+            ps.setInt(5, c.getId_communaute());
             ps.executeUpdate();
             System.out.println("Communuté est modifié");
             } catch (SQLException ex) {

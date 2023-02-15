@@ -26,31 +26,37 @@ public class Trocit {
         //ps.ajouterCommunaute(c1);
         //ps.ajouterCommunaute(c2);
         System.out.println("///////////////////////");
+        ps.afficherCommunaute().forEach(System.out::println);
+        System.out.println("///////////////////////");
         //ps.trie().forEach(System.out::println);
           //System.out.println("///////////////////////");
        //ps.recherche("BigData").forEach(System.out::println);
         //System.out.println("///////////////////////");
        //ps.getbyid(2).forEach(System.out::println);   
-       //ps.supprimerCommunaute(1);
-       //ps.supprimerCommunaute(2);
-       //ps.supprimerCommunaute(3);
+       //ps.supprimerCommunaute(5);
+       //ps.supprimerCommunaute(6);
+       //ps.supprimerCommunaute(7);
        //ps.supprimerCommunaute(4);
-     ps.modifierCommunaute(c1,6);
-     ps.modifierCommunaute(c, 5);
-     ps.modifierCommunaute(c2, 7);
+    // ps.modifierCommunaute(c1,6);
+     //ps.modifierCommunaute(c, 5);
+     //ps.modifierCommunaute(c2, 7);
      
      ClubServices ps1 =new ClubServices();
-     Club C =new Club("Innovation Geeks","Iheb_Zaidi",10,"FR");
-     Club C1 =new Club("dev","Yassine_Boulares",10,"TN");
+     Club C =new Club("Innovation Geeks","Iheb_Zaidi",10,"FR",8);
+     Club C1 =new Club("dev","Yassine_Boulares",10,"TN",9);
 
-     Club C2 =new Club("devops","Hama",12,"FR");
+     Club C2 =new Club("devops","Hama",12,"FR",10);
      
      ps1.ajouterClub(C);
      ps1.ajouterClub(C1);
      ps1.ajouterClub(C2);
+     //ps1.supprimerClub(1);
+     //ps1.supprimerClub(2);
+     
+     
      
         
-        ps.afficherCommunaute().forEach(System.out::println); 
+         
         ps1.afficherClub().forEach(System.out::println);
         
     }

@@ -14,23 +14,26 @@ public class Club {
     private String Manager_name;
     private int Capacity;
     private String Location;
+    private int Id_communaute;
 
     public Club() {
     }
 
-    public Club(int Id, String Club_name, String Manager_name, int Capacity, String Location) {
+    public Club(int Id, String Club_name, String Manager_name, int Capacity, String Location, int Id_communaute) {
         this.Id = Id;
         this.Club_name = Club_name;
         this.Manager_name = Manager_name;
         this.Capacity = Capacity;
         this.Location = Location;
+        this.Id_communaute = Id_communaute;
     }
 
-    public Club(String Club_name, String Manager_name, int Capacity, String Location) {
+    public Club(String Club_name, String Manager_name, int Capacity, String Location, int Id_communaute) {
         this.Club_name = Club_name;
         this.Manager_name = Manager_name;
         this.Capacity = Capacity;
         this.Location = Location;
+        this.Id_communaute = Id_communaute;
     }
 
     public int getId() {
@@ -73,10 +76,18 @@ public class Club {
         this.Location = Location;
     }
 
+    public int getId_communaute() {
+        return Id_communaute;
+    }
+
+    public void setId_communaute(int Id_communaute) {
+        this.Id_communaute = Id_communaute;
+    }
+
     @Override
     public String toString() {
-        return "Club{" + "Id=" + Id + ", Club_name=" + Club_name + ", Manager_name=" + Manager_name + ", Capacity=" + Capacity + ", Location=" + Location + '}';
+        return "Club{" + "Id=" + Id + ", Club_name=" + Club_name + ", Manager_name=" + Manager_name + ", Capacity=" + Capacity + ", Location=" + Location + ", Id_communaute=" + Id_communaute + '}';
     }
-    
-    
+
+
 }
