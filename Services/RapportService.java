@@ -150,7 +150,32 @@ public class RapportService implements RapportInterface  {
         }
         return personnes;
     }
-}
+
+    @Override
+    public List<Rapport> getbyid(int reference) {
+         List<Rapport> personnes = new ArrayList<>();
+        String request;
+       request = "SELECT * FROM rapport WHERE reference='"+reference+"'";
+        try {
+            Statement st = cnx.createStatement();
+            ResultSet rs = st.executeQuery(request);
+            while(rs.next()){
+                Rapport r = new Rapport();
+                r.setReference(rs.getInt(1));
+               r.setTitre_rapport(rs.getString("titre"));
+               r.setDescription_produit(rs.getString("description"));
+               r.setDate_rapport( rs.getDate("date_rapport"));
+               r.setImage( rs.getString("image"));
+                //
+                personnes.add(r);
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(RapportService.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        return personnes;
+    }
+    }
+
 
     
     

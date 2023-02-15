@@ -26,5 +26,7 @@ public interface RapportInterface {
      public List<Rapport> recherche(String Titre_rapport);
      //Sort
        public List<Rapport> trie();
+       //getbyid
+        public List<Rapport> getbyid(int reference);
     
 }
