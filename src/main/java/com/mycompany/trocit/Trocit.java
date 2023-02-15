@@ -47,6 +47,7 @@ public class Trocit {
      
      ps1.ajouterClub(C);
      ps1.ajouterClub(C1);
+     ps1.ajouterClub(C2);
      
         
         ps.afficherCommunaute().forEach(System.out::println); 
