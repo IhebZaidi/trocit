@@ -40,9 +40,10 @@ public class Trocit {
      ps.modifierCommunaute(c2, 7);
      
      ClubServices ps1 =new ClubServices();
-     
-     Club C =new Club("dev","Yassine_Boulares",10,"TN");
-     Club C1 =new Club("devops","Hama",12,"FR");
+     Club C =new Club("Innovation Geeks","Iheb_Zaidi",10,"FR");
+     Club C1 =new Club("dev","Yassine_Boulares",10,"TN");
+
+     Club C2 =new Club("devops","Hama",12,"FR");
      
      ps1.ajouterClub(C);
      ps1.ajouterClub(C1);
