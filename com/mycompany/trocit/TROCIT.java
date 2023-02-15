@@ -41,6 +41,8 @@ public class TROCIT {
       // rs.modifierexpertise(r, 3);
       //rs.recherche("No").forEach(System.out::println);
       // rs.trie().forEach(System.out::println);
+       es.getbyid(3).forEach(System.out::println);  
+      
         
     }
          
