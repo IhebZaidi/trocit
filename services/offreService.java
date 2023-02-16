@@ -16,6 +16,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import models.Offre;
 import util.MaConnexion;
+import models.Categorie;
 /**
  *
  * @author Root
@@ -30,7 +31,7 @@ public class offreService implements OffreInterface {
             return sd; 
         }
     @Override
-    public void ajouterOffre(Offre o) {
+    public void ajouterOffre(Offre o,Categorie c) {
      
              try {
             String req = "INSERT INTO `offre`(`titre`, `type`, `description` , `date`,`nom_categorie`) VALUES (?,?,?,?,?)";
@@ -43,7 +44,7 @@ public class offreService implements OffreInterface {
             ps.setString(2, o.getType());
             ps.setString(3, o.getDescription());
             ps.setDate(4,convert((Date)o.getDate()));
-            ps.setString(5, o.getNomCategorie());
+            ps.setString(5, c.getNom());
             //ps.setDate(4, );
             ps.executeUpdate();
             System.out.println("Offre creer avec succes");
@@ -58,14 +59,17 @@ public class offreService implements OffreInterface {
             String req = "SELECT * FROM offre";
             Statement st = cnx.createStatement();
             ResultSet rs = st.executeQuery(req);
+           //  String req2="SELECT `nom` from categorie where nom=?";
             while (rs.next()) {                
                 Offre o1  = new Offre();
+               // Categorie c = new Categorie();   
+                
                 o1.setId(rs.getInt(1));
                 o1.setTitre(rs.getString(2));
                 o1.setType(rs.getString(3));
                 o1.setDescription(rs.getString(4));
                 o1.setDate(rs.getDate(5));
-                o1.setNomCategorie(rs.getString(6));
+             //   o1.getCategorie().setNom(rs.getString(6));
                 o.add(o1);
             }
             
@@ -75,6 +79,7 @@ public class offreService implements OffreInterface {
         
         return o;
     }
+    
     public String whofn (String w){
         String req="a"; 
           if (w.equals("titre")){
@@ -167,7 +172,7 @@ public class offreService implements OffreInterface {
             PreparedStatement ps = cnx.prepareStatement(req);
             ps.setString(1, valeur);
             ResultSet rs = ps.executeQuery();
-            System.out.println("here1");
+      
             while (rs.next()) {                
                 Offre o1  = new Offre();
           //      if (who.equals("titre")){
@@ -176,7 +181,7 @@ public class offreService implements OffreInterface {
                 o1.setType(rs.getString(3));
                 o1.setDescription(rs.getString(4));
                 o1.setDate(rs.getDate(5));
-                o1.setNomCategorie(rs.getString(6));
+               // o1.setNomCategorie(rs.getString(6));
                
                 o.add(o1);
             }
@@ -207,7 +212,7 @@ public class offreService implements OffreInterface {
                 o1.setType(rs.getString(3));
                 o1.setDescription(rs.getString(4));
                 o1.setDate(rs.getDate(5));
-                o1.setNomCategorie(rs.getString(6));
+                //o1.setNomCategorie(rs.getString(6));
                 o.add(o1);
             }
         }catch (SQLException ex) {
@@ -232,7 +237,7 @@ public class offreService implements OffreInterface {
             o2.setType(rs.getString(3));
             o2.setDescription(rs.getString(4));
             o2.setDate(rs.getDate(5));
-            o2.setNomCategorie(rs.getString(6));
+            //o2.setNomCategorie(rs.getString(6));
             o.add(o2); 
         }
         }catch(SQLException ex) {

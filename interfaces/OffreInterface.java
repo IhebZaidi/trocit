@@ -8,16 +8,17 @@ import java.util.List;
 import models.Offre;
 import util.MaConnexion;
 import java.util.Date;
+import models.Categorie;
 /**
  *
  * @author Root
  */
 public interface OffreInterface {
-    public void ajouterOffre(Offre o);
-    public List<Offre> afficherOffre();
-    public void modifierOffre(int id ,String who,String valeur); 
-    public void supprimerOffre(int id); 
-    public List<Offre> ChercherOffre(String who , String valeur); 
-    public List<Offre> OffreGetById(int id );
-    public List<Offre> trierOffre();
-}
+     public void ajouterOffre(Offre o,Categorie c);
+     public List<Offre> afficherOffre();
+     public void modifierOffre(int id ,String who,String valeur); 
+     public void supprimerOffre(int id); 
+     public List<Offre> ChercherOffre(String who , String valeur); 
+     public List<Offre> OffreGetById(int id );
+     public List<Offre> trierOffre();
+} 

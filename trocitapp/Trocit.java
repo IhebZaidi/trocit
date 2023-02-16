@@ -20,36 +20,26 @@ import java.text.SimpleDateFormat;
 public class Trocit {
 
     public static void main(String[] args) {
-      //Connection cnx = MaConnexion.getInstance().getCnx(); 
+ 
         Date a = new Date(2020-1900,11-1,10);
-       Categorie c = new Categorie("IT","testtest");  
+       Categorie c = new Categorie("wa","testtest");  
        categorieService c1 = new categorieService(); 
-      // c1.ajouterCategorie(c);
+       c1.ajouterCategorie(c);
         System.out.println(c1.ChercherCategorie("IT"));  
         
-      Offre o = new Offre("aa","bien","testdescription",a,"IT");
+      Offre o = new Offre("aaeszf","bien","testdescription",a,c);
      offreService o2 = new offreService(); 
-     // o2.ajouterOffre(o);
+     // o2.ajouterOffre(o,c);
+        System.out.println(o2.afficherOffre());
+        
         
        //o2.modifierOffre(1, "date", "1945-09-02");
        //System.out.println(o2.trierOffre());
        // System.out.println(o2.afficherOffre());
      // Offre o2 = new Offre("rgh","bien","description22","1990-12-3");
-     // date -> string -> date.sql //
-          //DateFormat dateFormat = new SimpleDateFormat("yyyy-mm-dd");  
-             //   String t = dateFormat.format(date); 
-     //String t="2020-10-2"; 
-     // Date d = Date.valueOf(t);
-     // java.sql.Date sqlDate = java.sql.Date.valueOf(t); 
-       // System.out.println(d);
-      // Date a = new Date(1990-1900,25,10);
-        // DateFormat date_format = new SimpleDateFormat("yyyy-mm-dd");
-        // print date in the specified format
-        //String date_string = date_format.format(a);
-        //System.out.println(date_string);
-       // Date a = new Date(2019-1900,8-1,10); 
-   
-   //     java.sql.Date sqld= convert(a);
+    System.out.println(c1.afficherCategorie());
+
+
      //   System.out.println(a);
         
         /* offreService o1 = new offreService(); 

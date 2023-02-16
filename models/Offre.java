@@ -14,19 +14,19 @@ public class Offre {
     private String type ; 
     private String description; 
     private Date date;
-    private String nomCategorie;
-    
+    //private String nomCategorie;
+    private Categorie categorie; 
     public Offre(){
         //categorie.setNom(type);
         
     }
      
-    public Offre(String titre, String type, String description, Date date,String nomCategorie) {
+    public Offre(String titre, String type, String description, Date date,Categorie categorie ) {
         this.titre = titre;
         this.type = type;
         this.description = description;
         this.date = date;
-        this.nomCategorie=nomCategorie;
+        this.categorie=categorie;
     }
 
     public int getId() {
@@ -69,18 +69,27 @@ public class Offre {
         this.date = date;
     }
 
-    public String getNomCategorie() {
-        return nomCategorie;
+    
+    public Categorie getCategorie() {
+        return categorie;
     }
 
+    /* public String getNomCategorie() {
+    return nomCategorie;
+    }
     public void setNomCategorie(String nomCategorie) {
-        this.nomCategorie = nomCategorie;
+    this.nomCategorie = nomCategorie;
+    }*/
+    public void setCategorie(Categorie categorie) {    
+        this.categorie = categorie;
     }
 
     @Override
     public String toString() {
-        return "Offre{" + "id=" + id + ", titre=" + titre + ", type=" + type + ", description=" + description + ", date=" + date + ", nomCategorie=" + nomCategorie + '}'+"\n";
+        return "Offre{" + "id=" + id + ", titre=" + titre + ", type=" + type + ", description=" + description + ", date=" + date +"\n";
     }
+
+
 
   
     
