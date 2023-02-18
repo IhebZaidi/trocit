@@ -18,40 +18,49 @@ public class Trocit {
     public static void main(String[] args) {
        CommunauteServices  ps = new CommunauteServices ();
        Date date = new Date(2022,12,02);
-        Communaute c = new Communaute ("BigData","aaaa", "IT","tunis",date);
-        Communaute c1 = new Communaute ("Informatique","bbbb", "Science","Médenine",date);
-        Communaute c2 = new Communaute ("BigData","cccc", "Gestion","Sousse",date);
+        Communaute c = new Communaute ("BigData","AAAAAAAA", "IT","tunis",date);
+        Communaute c1 = new Communaute ("Informatiqu","BBB", "Science","Médenine",date);
+        Communaute c2 = new Communaute ("BigData","ccCCC", "Gestion","Sousse",date);
        
         //ps.ajouterCommunaute(c);
         //ps.ajouterCommunaute(c1);
         //ps.ajouterCommunaute(c2);
         System.out.println("///////////////////////");
-        ps.afficherCommunaute().forEach(System.out::println);
+        //ps.afficherCommunaute().forEach(System.out::println);
         System.out.println("///////////////////////");
         //ps.trie().forEach(System.out::println);
           //System.out.println("///////////////////////");
        //ps.recherche("BigData").forEach(System.out::println);
         //System.out.println("///////////////////////");
-       //ps.getbyid(2).forEach(System.out::println);   
-       //ps.supprimerCommunaute(5);
-       //ps.supprimerCommunaute(6);
-       //ps.supprimerCommunaute(7);
+       //ps.getbyid(11).forEach(System.out::println);   
+       //ps.supprimerCommunaute(10);
+       //ps.supprimerCommunaute(11);
+       //ps.supprimerCommunaute(12);
        //ps.supprimerCommunaute(4);
-    // ps.modifierCommunaute(c1,6);
-     //ps.modifierCommunaute(c, 5);
-     //ps.modifierCommunaute(c2, 7);
+       System.out.println("///////////////////////");
+      ps.modifierCommunaute(c2, 13);
+      System.out.println("///////////////////////");
+      
+      ps.afficherCommunaute().forEach(System.out::println);
+    // ps.modifierCommunaute(c1,11);
+     //ps.modifierCommunaute(c2, 12);
      
      ClubServices ps1 =new ClubServices();
-     Club C =new Club("Innovation Geeks","Iheb_Zaidi",10,"FR",8);
-     Club C1 =new Club("dev","Yassine_Boulares",10,"TN",9);
+     Club C =new Club("Innovation Geeks","Iheb_Zaidi",10,"FR",11);
+     Club C1 =new Club("algobrain","Iheb Zaidi",10,"TN",12);
 
-     Club C2 =new Club("devops","Hama",12,"FR",10);
+     Club C2 =new Club("devops","Yassine",12,"FR",13);
      
-     ps1.ajouterClub(C);
-     ps1.ajouterClub(C1);
-     ps1.ajouterClub(C2);
-     //ps1.supprimerClub(1);
-     //ps1.supprimerClub(2);
+     //ps1.ajouterClub(C);
+     //ps1.ajouterClub(C1);
+     //ps1.ajouterClub(C2);
+     //ps1.supprimerClub(3);
+     //ps1.supprimerClub(4);
+     //ps1.supprimerClub(5);
+     //ps1.getbyid(3);
+     //ps1.recherche("Iheb Zaidi");
+     //ps1.modifierClub(C, 3);
+     //ps1.trie().forEach(System.out::println);
      
      
      

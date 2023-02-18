@@ -158,7 +158,7 @@ public class CommunauteServices implements InterfaceCommunaute  {
        
         try {
             String req ; 
-            req = "UPDATE `communauté` SET `Nom`=?,`Description`=?,`Type`=?,`Location`=? WHERE Id='"+x+"'";
+            req = "UPDATE `communauté` SET `Nom`=?,`Description`=?,`Type`=?,`Location`=?,`Date`=? WHERE Id='"+x+"'";
             PreparedStatement ps = cnx.prepareStatement(req);
             ps.setString(1, c.getNom());
             ps.setString(2, c.getDescription());
