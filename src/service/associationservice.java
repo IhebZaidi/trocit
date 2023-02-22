@@ -1,6 +1,7 @@
 /*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
  */
 package service;
 
@@ -16,18 +17,16 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.ArrayList;
-
 /**
  *
  * @author barranihamza
  */
 public class associationservice implements associationinterface{
-    
+
     private Statement ste;
     Connection cnx = Connexion.getInstance().getCnx();
     
     @Override
-    
     public void ajoutAssociation(association a) {
         
         String req;
@@ -73,44 +72,14 @@ public class associationservice implements associationinterface{
             Logger.getLogger(associationservice.class.getName()).log(Level.SEVERE, null, ex);
         }
         return associations;
-        }
- @Override
-    public void supprimeAssociation(int x) {
-     String req = "DELETE FROM `association` WHERE id='"+x+"'";
-         try {
-            ste = cnx.prepareStatement(req);
-            ste.executeUpdate(req);
-            System.out.println("association est supprimee");
-        } catch (SQLException ex) {
-            System.out.println(ex);
-        }
     }
-     @Override
-    public void modifierAssociation(association a,int x) {
-       
-        try {
-            String req ; 
-            req = "UPDATE `association` SET `nom`=?, `image`=?, `adresse`=?, `metier`=?, `responsable`=?  WHERE id='"+x+"'";
-            PreparedStatement ps = cnx.prepareStatement(req);
-            ps.setString(1, a.getNom());
-            ps.setString(2, a.getImage());
-            ps.setString(3, a.getAdresse());
-            ps.setString(4, a.getMetier());
-            ps.setString(5, a.getResponsable());
-         
-            ps.executeUpdate();
-            System.out.println("Association est modifié");
-            } catch (SQLException ex) {
-                System.out.println(ex.getMessage());
-    }
-    }
-     @Override
-     public List<association> tri() {
+
+    @Override
+    public List<association> tri() {
         
         List<association> associations = new ArrayList<>();
-        String request = "SELECT * FROM association";
    
-       request = "SELECT * FROM association ORDER BY id DESC";
+       String request = "SELECT * FROM association ORDER BY id DESC";
         try {
             Statement st = cnx.createStatement();
             ResultSet rs = st.executeQuery(request);
@@ -132,9 +101,10 @@ public class associationservice implements associationinterface{
         }
         return associations;
     }
-     @Override
-     public List<association> recherch(String nom) {
-        
+
+    @Override
+    public List<association> recherch(String nom) {
+    
         List<association> associations = new ArrayList<>();
    
         String request;
@@ -159,9 +129,11 @@ public class associationservice implements associationinterface{
         }
         return associations;
     }
-     @Override
-     public List<association> getid(int id) {
-        List<association> associations = new ArrayList<>();
+
+    @Override
+    public List<association> getid(int id) {
+        
+      List<association> associations = new ArrayList<>();
         String request;
        request = "SELECT * FROM association WHERE id='"+id+"'";
         try {
@@ -183,10 +155,41 @@ public class associationservice implements associationinterface{
         } catch (SQLException ex) {
             Logger.getLogger(associationservice.class.getName()).log(Level.SEVERE, null, ex);
         }
-        return associations;
+        return associations;  
     }
 
+    @Override
+    public void supprimeAssociation(int x) {
+        
+        String req = "DELETE FROM `association` WHERE id='"+x+"'";
+         try {
+            ste = cnx.prepareStatement(req);
+            ste.executeUpdate(req);
+            System.out.println("association est supprimee");
+        } catch (SQLException ex) {
+            System.out.println(ex);
+        }
+    }
+
+    @Override
+    public void modifierAssociation(association a, int x) {
+        
+        try {
+            String req ; 
+            req = "UPDATE `association` SET `nom`=?, `image`=?, `adresse`=?, `metier`=?, `responsable`=?  WHERE id='"+x+"'";
+            PreparedStatement ps = cnx.prepareStatement(req);
+            ps.setString(1, a.getNom());
+            ps.setString(2, a.getImage());
+            ps.setString(3, a.getAdresse());
+            ps.setString(4, a.getMetier());
+            ps.setString(5, a.getResponsable());
+         
+            ps.executeUpdate();
+            System.out.println("Association est modifié");
+            } catch (SQLException ex) {
+                System.out.println(ex.getMessage());
+    }
+    }
     
-     
     
 }

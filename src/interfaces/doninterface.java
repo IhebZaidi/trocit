@@ -1,22 +1,22 @@
 /*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
  */
 package interfaces;
+
 import models.Don;
 import java.util.List;
+
 /**
  *
  * @author barranihamza
  */
 public interface doninterface {
     
-     //CRUD
-    //1:Create
     public void ajoutDon(Don d);
     
   
-    //2: Read
     public List<Don> affichDon();
   
    

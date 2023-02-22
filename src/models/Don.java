@@ -1,60 +1,69 @@
 /*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
  */
 package models;
 
 import java.sql.Date;
-
 /**
  *
  * @author barranihamza
  */
 public class Don {
     
-    private int id ;
+    private int id_don ;
     private String produit ;
     private String image ;
     private String description;
     private Date date;
     private int jeton; 
     private String nom;
-//constructeur pa defaut
+    private association association;
 
     public Don() {
     }
 
-   
+    public Don(String produit, String image, String description, Date date, int jeton, String nom, association association) {
+        this.produit = produit;
+        this.image = image;
+        this.description = description;
+        this.date = date;
+        this.jeton = jeton;
+        this.nom = nom;
+        this.association = association;
+    }
+
+    public Don(int id_don, String produit, String image, String description, Date date, int jeton, String nom, association association) {
+        this.id_don = id_don;
+        this.produit = produit;
+        this.image = image;
+        this.description = description;
+        this.date = date;
+        this.jeton = jeton;
+        this.nom = nom;
+        this.association = association;
+    }
+
+    public Don(String produit, String description,  String nom) {
+        this.produit = produit;
+        this.description = description;
+        this.nom = nom;
+    }
+
     
- //constructeur avec id
 
-    public Don(int id, String produit, String image, String description, Date date, int jeton, String nom) {
-        this.id = id;
-        this.produit = produit;
-        this.image = image;
-        this.description = description;
-        this.date = date;
-        this.jeton = jeton;
-        this.nom = nom;
+    
+
+    
+    
+
+    public int getId_don() {
+        return id_don;
     }
 
-    //constructeur sans id
-
-    public Don(String produit, String image, String description, Date date, int jeton, String nom) {
-        this.produit = produit;
-        this.image = image;
-        this.description = description;
-        this.date = date;
-        this.jeton = jeton;
-        this.nom = nom;
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
+    public void setId_don(int id_don) {
+        this.id_don = id_don;
     }
 
     public String getProduit() {
@@ -105,13 +114,18 @@ public class Don {
         this.nom = nom;
     }
 
+    public association getAssociation() {
+        return association;
+    }
+
+    public void setAssociation(association association) {
+        this.association = association;
+    }
+
     @Override
     public String toString() {
-        return "Don{" + "id=" + id + ", produit=" + produit + ", image=" + image + ", description=" + description + ", date=" + date + ", jeton=" + jeton + ", nom=" + nom + '}';
+        return "Don{" + "id_don=" + id_don + ", produit=" + produit + ", image=" + image + ", description=" + description + ", date=" + date + ", jeton=" + jeton + ", nom=" + nom + ", association=" + association + '}';
     }
-   
-    
     
     
 }
-
