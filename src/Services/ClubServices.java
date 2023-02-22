@@ -6,6 +6,7 @@ package Services;
 
 import Interface.InterfaceClub;
 import Models.Club;
+import Models.Communaute;
 import Utilities.Connexion;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -26,6 +27,7 @@ public class ClubServices implements InterfaceClub{
     private Statement ste;
     @Override
     public void ajouterClub(Club c) {
+        Communaute cc = new Communaute();
         String req;
         req = "INSERT INTO `club`(`Club_name`,`Manager_name`, `Capacity`, `Location`,`Id_communaute`) VALUES (?,?,?,?,?)";
         try {
@@ -175,6 +177,5 @@ public class ClubServices implements InterfaceClub{
     }
 
 
-    
     
 }

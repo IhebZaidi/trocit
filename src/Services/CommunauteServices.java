@@ -5,6 +5,7 @@
 package Services;
 import Interface.InterfaceCommunaute;
 import Models.Communaute;
+
 import Utilities.Connexion;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -15,6 +16,9 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.ArrayList;
+import javafx.scene.control.ListCell;
+import javafx.scene.control.ListView;
+import javafx.util.Callback;
 /**
  *
  * @author Iheb
@@ -172,6 +176,17 @@ public class CommunauteServices implements InterfaceCommunaute  {
     }
     }
 
+    public void afficherCommunaute(Callback<? extends ListView<?>, ? extends ListCell<?>> cellFactory) {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
 
+    public void afficherCommunaute(ListView<?> Affichage) {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
+    
+
+
+
+    
     
 }

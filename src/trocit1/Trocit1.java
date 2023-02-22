@@ -1,32 +1,39 @@
 /*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Project/Maven2/JavaApp/src/main/java/${packagePath}/${mainClassName}.java to edit this template
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
  */
+package trocit1;
 
-package com.mycompany.trocit;
-
+/**
+ *
+ * @author Iheb
+ */
 import Models.Communaute;
 import Models.Club;
-import Services.CommunauteServices ;
+import Services.CommunauteServices;
 import Services.ClubServices;
 import java.sql.Date;
+import java.time.LocalDate;
 
 
 
-public class Trocit {
+public class Trocit1 {
 
     public static void main(String[] args) {
        CommunauteServices  ps = new CommunauteServices ();
-       Date date = new Date(2022,12,02);
-        Communaute c = new Communaute ("BigData","AAAAAAAA", "IT","tunis",date);
-        Communaute c1 = new Communaute ("Informatiqu","BBB", "Science","Médenine",date);
-        Communaute c2 = new Communaute ("BigData","ccCCC", "Gestion","Sousse",date);
+       LocalDate localDate = LocalDate.now();
+       //Date date = new Date(2022,12,02);
+        Communaute c = new Communaute ("BigData","AAAAAAAA", "IT","tunis",Date.valueOf(localDate));
+        Communaute c1 = new Communaute ("Informatiqu","BBB", "Science","Médenine",Date.valueOf(localDate));
+        Communaute c2 = new Communaute ("BigData","ccCCC", "Gestion","Sousse",Date.valueOf(localDate));
        
         //ps.ajouterCommunaute(c);
         //ps.ajouterCommunaute(c1);
         //ps.ajouterCommunaute(c2);
         System.out.println("///////////////////////");
-        //ps.afficherCommunaute().forEach(System.out::println);
+        ps.afficherCommunaute().forEach(System.out::println);
+       
         System.out.println("///////////////////////");
         //ps.trie().forEach(System.out::println);
           //System.out.println("///////////////////////");
@@ -37,13 +44,19 @@ public class Trocit {
        //ps.supprimerCommunaute(11);
        //ps.supprimerCommunaute(12);
        //ps.supprimerCommunaute(4);
-       System.out.println("///////////////////////");
-      ps.modifierCommunaute(c2, 13);
-      System.out.println("///////////////////////");
+       //System.out.println("///////////////////////");
+     // ps.modifierCommunaute(c2, 13);
+     // System.out.println("///////////////////////");
       
-      ps.afficherCommunaute().forEach(System.out::println);
-    // ps.modifierCommunaute(c1,11);
-     //ps.modifierCommunaute(c2, 12);
+      //ps.afficherCommunaute().forEach(System.out::println);
+     ps.modifierCommunaute(c1,11);
+     ps.modifierCommunaute(c2, 12);
+     ps.modifierCommunaute(c2, 13);
+     
+      System.out.println("///////////////////////");
+        ps.afficherCommunaute().forEach(System.out::println);
+       
+        System.out.println("///////////////////////");
      
      ClubServices ps1 =new ClubServices();
      Club C =new Club("Innovation Geeks","Iheb_Zaidi",10,"FR",11);
@@ -51,7 +64,7 @@ public class Trocit {
 
      Club C2 =new Club("devops","Yassine",12,"FR",13);
      
-     //ps1.ajouterClub(C);
+     ps1.ajouterClub(C);
      //ps1.ajouterClub(C1);
      //ps1.ajouterClub(C2);
      //ps1.supprimerClub(3);
@@ -66,7 +79,7 @@ public class Trocit {
      
         
          
-        ps1.afficherClub().forEach(System.out::println);
+        //ps1.afficherClub().forEach(System.out::println);
         
     }
 }
