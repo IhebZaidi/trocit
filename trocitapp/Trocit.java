@@ -1,9 +1,16 @@
 /*
+<<<<<<< HEAD
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package trocitapp;
+
+/*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Project/Maven2/JavaApp/src/main/java/${packagePath}/${mainClassName}.java to edit this template
  */
 
-package trocitapp;
 import util.MaConnexion;
 import java.sql.*;
 import models.Offre;
@@ -13,12 +20,25 @@ import services.categorieService;
 import java.sql.Date;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
+
+import javafx.application.Application;
+import java.io.File;
+import java.net.URL;
+import java.util.ResourceBundle;
+import javafx.fxml.Initializable;
+import java.io.IOException;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+
+
 /**
  *
  * @author Root
  */
 public class Trocit {
 
+
+    
     public static void main(String[] args) {
  
         Date a = new Date(2020-1900,11-1,10);
@@ -65,3 +85,4 @@ public class Trocit {
     }
        
 }
+

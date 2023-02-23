@@ -1,8 +1,16 @@
 /*
+<<<<<<< HEAD
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package services;
+
+/*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package services;
+
 import interfaces.OffreInterface;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -23,6 +31,8 @@ import models.Categorie;
  */
 public class offreService implements OffreInterface {
     Connection cnx = MaConnexion.getInstance().getCnx();
+    categorieService cs = new categorieService(); 
+
     public offreService(){
         
     }
@@ -51,6 +61,23 @@ public class offreService implements OffreInterface {
         } catch (SQLException ex) {
         }
     }
+
+        private Offre ajouteroffre(ResultSet rs) {
+        Offre o = new Offre();
+            try {
+           
+            o.setId(rs.getInt(1));
+            o.setTitre(rs.getString(2));
+            o.setType(rs.getString(3));
+            o.setDescription(rs.getString(4));
+            o.setDate(rs.getDate(5));
+            o.setCategorie(cs.CategorieGetById(rs.getString(6)));
+        } catch (SQLException ex) {
+            Logger.getLogger(offreService.class.getName()).log(Level.SEVERE, null, ex);
+        }
+            return o ; 
+    }
+
 @Override
     public List<Offre> afficherOffre() {
       List<Offre> o = new ArrayList<>();
@@ -59,45 +86,88 @@ public class offreService implements OffreInterface {
             String req = "SELECT * FROM offre";
             Statement st = cnx.createStatement();
             ResultSet rs = st.executeQuery(req);
-           //  String req2="SELECT `nom` from categorie where nom=?";
+
+                         
+                
+              
+          //  String req2="SELECT `nom` from categorie where nom=?";
             while (rs.next()) {                
                 Offre o1  = new Offre();
                // Categorie c = new Categorie();   
-                
+              
                 o1.setId(rs.getInt(1));
                 o1.setTitre(rs.getString(2));
                 o1.setType(rs.getString(3));
                 o1.setDescription(rs.getString(4));
                 o1.setDate(rs.getDate(5));
              //   o1.getCategorie().setNom(rs.getString(6));
+               o1= ajouteroffre(rs); 
                 o.add(o1);
+
             }
             
         } catch (SQLException ex) {
             ex.printStackTrace();
         }
         
+
+        
         return o;
     }
+  /*public List<Offre>afficherOffreInterface(){
+       List<Offre> o = new ArrayList<>();
+        try {
+            
+            String req = "SELECT `titre`,`type`,`description`,`nom_categorie` FROM offre";
+            Statement st = cnx.createStatement();
+            ResultSet rs = st.executeQuery(req);
+             Offre o1 = new Offre();
+            while (rs.next()) {                
+                
+             o1.setTitre(rs.getString(1));
+            o1.setType(rs.getString(2));
+            o11.setDescription(rs.getString(3));
+            o.setDate(rs.getDate(5));
+            o.setCategorie(cs.CategorieGetById(rs.getString(6)));
+               
+               o.add(o1);
+            }
+            
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        }
+        
+        
+        return o;
+  }  */
+
+    public void modifierOffre(Offre o,int id  ){
+        Connection cnx = MaConnexion.getInstance().getCnx(); 
+        //Offre o = new Offre(); 
+        String req = "UPDATE offre set titre=?,type=?,description=?,date=?,nom_categorie=? where id=? "; 
+           
+            
+        try {
+            PreparedStatement ps = cnx.prepareStatement(req);
+            ps.setString(1, o.getTitre());
+            ps.setString(2, o.getType());
+            ps.setString(3,o.getDescription());
+            ps.setDate(4, convert((Date)o.getDate()));
+            ps.setString(5, o.getCategorie().getNom());
+            ps.setInt(6,id );
+            ps.executeUpdate();
+            System.out.println("Offre modifier avec succée");
+        } catch (SQLException ex) {
+            Logger.getLogger(offreService.class.getName()).log(Level.SEVERE, null, ex);
+        }
+           
+           
+            }
+        
+        
     
-    public String whofn (String w){
-        String req="a"; 
-          if (w.equals("titre")){
-             req ="UPDATE `offre` SET `titre`= ? WHERE id = ?";
-             }
-            else if (w.equals("type")){
-             req ="UPDATE `offre` SET `type`= ? WHERE id = ?";    
-            }
-             else if (w.equals("description")){
-             req ="UPDATE `offre` SET `description`= ? WHERE id = ?";    
-            }
-             else if (w.equals("date")){
-             req ="UPDATE `offre` SET `date`= ? WHERE id = ?";    
-            }
-          return req ; 
-          
-    }
-    public void modifierOffre(int id , String who , String valeur){
+    
+    /*public void modifierOffre(int id , String who , String valeur){
         Connection cnx = MaConnexion.getInstance().getCnx(); 
         Offre o = new Offre(); 
         String req = whofn(who); 
@@ -127,6 +197,9 @@ public class offreService implements OffreInterface {
         
     }
     
+       */ 
+    
+
     public void supprimerOffre(int id){
         Offre o = new Offre(); 
         Connection cnx = MaConnexion.getInstance().getCnx(); 
@@ -141,11 +214,13 @@ public class offreService implements OffreInterface {
             Logger.getLogger(offreService.class.getName()).log(Level.SEVERE, null, ex);
             
         }
-      
-        
+       
         
     }
-        public String whofn1 (String w){
+
+        public String whofn (String w){
+
+
         String req="a"; 
           if (w.equals("titre")){
              req ="SELECT * from `offre` WHERE titre=?";
@@ -156,16 +231,16 @@ public class offreService implements OffreInterface {
              else if (w.equals("description")){
              req ="SELECT * from `offre` WHERE description=?";   
             }
-            else if (w.equals("date")){
-             req ="UPDATE `offre` SET `date`= ? WHERE id = ?";    
-            }
+
           return req ; 
           
     }
         @Override
     public List<Offre> ChercherOffre(String who, String valeur){
         List<Offre> o = new ArrayList<>(); 
-        String req= whofn1(who);  
+
+        String req= whofn(who);  
+
         if (!req.equals("a")){
         try {
             
@@ -195,7 +270,16 @@ public class offreService implements OffreInterface {
         }
         return o ; 
     }
+
+   /* public List<Offre> afficherOffreUtilisateur(){
+    
+        
+    }*/
+    
+   /* public List<Offre> OffreGetById(int id ){
+=======
     public List<Offre> OffreGetById(int id ){
+>>>>>>> d556461376fc1240599623f9d26863882383bc97
           List<Offre> o = new ArrayList<>(); 
  
         try {
@@ -221,7 +305,30 @@ public class offreService implements OffreInterface {
         
            
         return o;
-    }
+<<<<<<< HEAD
+    }*/
+
+    public Offre OffreGetById(int id){
+    Offre o = new Offre();      
+    try {
+                
+                  String req="SELECT * FROM offre where id=?";
+                PreparedStatement ps = cnx.prepareStatement(req); 
+                ps.setInt(1, id);
+                ResultSet rs=ps.executeQuery();
+                while(rs.next()){
+                    o= ajouteroffre(rs);
+                    
+                } 
+            } catch (SQLException ex) {
+                Logger.getLogger(categorieService.class.getName()).log(Level.SEVERE, null, ex);
+                
+            }
+              return o ;
+        }
+
+    
+
     public List<Offre> trierOffre(){
         // par date ; 
         List<Offre> o = new ArrayList<>(); 
@@ -247,6 +354,27 @@ public class offreService implements OffreInterface {
         
         return o ; 
     }
+
+        public List<Integer> afficherOffreId(){
+            Connection cnx = MaConnexion.getInstance().getCnx();
+            List<Integer> liste = new ArrayList<>();
+            try {
+           
+            String req = "SELECT id FROM offre";
+            Statement st = cnx.createStatement();
+            ResultSet rs = st.executeQuery(req);
+            while(rs.next()){
+                liste.add(rs.getInt(1));
+            }
+            
+            return liste; 
+        } catch (SQLException ex) {
+            Logger.getLogger(offreService.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        return liste; 
+    }
+ 
+
 
 
     

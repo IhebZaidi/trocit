@@ -1,8 +1,17 @@
 /*
+<<<<<<< HEAD
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package services;
+
+/*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package services;
+
+
 import interfaces.CategorieInterface;
 import java.util.List;
 import models.Categorie;
@@ -25,7 +34,9 @@ public class categorieService implements CategorieInterface {
     public categorieService() {
     }
 
+
     @Override
+
     public void ajouterCategorie(Categorie c) {
                 try {
             String req = "INSERT INTO `categorie`(`nom`, `description`) VALUES (?,?)";
@@ -41,7 +52,24 @@ public class categorieService implements CategorieInterface {
         }
     }
 
+public Categorie ajoutercategorie(ResultSet rs){
+     Categorie c = new Categorie();        
+    try {
+               
+                c.setNom(rs.getString(1));
+                c.setDescription(rs.getString(2));
+            } catch (SQLException ex) {
+                Logger.getLogger(categorieService.class.getName()).log(Level.SEVERE, null, ex);
+            }
+    
+    
+    return c; 
+}
+    
+
+
     @Override
+
     public List<Categorie> afficherCategorie() {
         List<Categorie> c = new ArrayList<>();
         try {
@@ -63,6 +91,9 @@ public class categorieService implements CategorieInterface {
         return c; 
     }
 
+
+    
+
     @Override
     public void modifierCategorie(String nom, String descriptionValeur) {
         Connection cnx = MaConnexion.getInstance().getCnx(); 
@@ -79,6 +110,8 @@ public class categorieService implements CategorieInterface {
         }
     }
 
+
+
     @Override
     public void supprimerCategorie(String nom) {
         Connection cnx = MaConnexion.getInstance().getCnx(); 
@@ -94,7 +127,9 @@ public class categorieService implements CategorieInterface {
     }
     
 
+
         @Override
+
     public List<Categorie> ChercherCategorie(String nom){
         List<Categorie> c = new ArrayList<>(); 
         String req = "SELECT * from categorie where nom=?"; 
@@ -119,8 +154,31 @@ public class categorieService implements CategorieInterface {
         return c ; 
         }
 
+public Categorie CategorieGetById(String nom){
+    Categorie c = new Categorie();       
+    try {
+                
+                String req="SELECT * FROM categorie where nom=?";
+                PreparedStatement ps = cnx.prepareStatement(req); 
+                ps.setString(1, nom);
+                ResultSet rs=ps.executeQuery();
+                while(rs.next()){
+                    c= ajoutercategorie(rs);
+                    
+                } 
+              
+            } catch (SQLException ex) {
+                Logger.getLogger(categorieService.class.getName()).log(Level.SEVERE, null, ex);
+            }
+              return c ;
+}
+       
+  /*  public List<Categorie> CategorieGetById(String nom ){
+
+
        
     public List<Categorie> CategorieGetById(String nom ){
+
           List<Categorie> c = new ArrayList<>(); 
  
         
@@ -147,7 +205,11 @@ public class categorieService implements CategorieInterface {
         
            
         return c;
-    }
+
+    }*/
+
+    
+
       public List<Categorie> trierCategorie(){
      
         List<Categorie> c = new ArrayList<>(); 
@@ -168,8 +230,31 @@ public class categorieService implements CategorieInterface {
         
         
         return c ; 
+}
+
+      @Override
+             public List<String> affichercategorieId(){
+                Connection cnx = MaConnexion.getInstance().getCnx();
+                List<String> liste = new ArrayList<>();
+                 try {
+                
+                String req = "SELECT nom FROM categorie";
+                Statement st = cnx.createStatement();
+                ResultSet rs = st.executeQuery(req);
+                while(rs.next()){
+                    liste.add(rs.getString(1));
+                    
+                } 
+                return liste;
+            } catch (SQLException ex) {
+                Logger.getLogger(categorieService.class.getName()).log(Level.SEVERE, null, ex);
+            }
+            return liste;
     }
+
 
   
     
 }
+
+

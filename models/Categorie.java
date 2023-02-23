@@ -1,6 +1,12 @@
 /*
+<<<<<<< HEAD
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+=======
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+>>>>>>> d556461376fc1240599623f9d26863882383bc97
  */
 package models;
 
@@ -45,7 +51,9 @@ public class Categorie {
 
     @Override
     public String toString() {
-        return "Categorie{" + "nom=" + nom + ", description=" + description + '}'+"\n";
+        return "Categorie{description=" + description + '}'+"\n";
+
+       
     }
     
     
