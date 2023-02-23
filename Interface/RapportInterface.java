@@ -5,6 +5,7 @@
 package Interface;
 
 
+import Models.Expertise;
 import Models.Rapport;
 import java.util.List;
 
@@ -15,7 +16,8 @@ import java.util.List;
 public interface RapportInterface {
     //CRUD
     //1:Create
-    public void ajouterapport(Rapport r);  
+    public void ajouterapport(Rapport r,Expertise e);  
+ 
     //2: Read
     public List<Rapport> afficherrapport();
     //3:Delete
@@ -28,5 +30,6 @@ public interface RapportInterface {
        public List<Rapport> trie();
        //getbyid
         public List<Rapport> getbyid(int reference);
+        public List<Integer> afficherRapportRef();
     
 }

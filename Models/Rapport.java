@@ -15,25 +15,25 @@ public class Rapport {
     private String titre_rapport;
     private String description_produit;
     private Date date_rapport;
-    private String image;
+    private Expertise expertise;
 
     public Rapport() {
     }
 
-    public Rapport(int reference, String titre_rapport, String description_produit, Date date_rapport, String image) {
+    public Rapport(int reference, String titre_rapport, String description_produit, Date date_rapport, Expertise expertise) {
         this.reference = reference;
         this.titre_rapport = titre_rapport;
         this.description_produit = description_produit;
-        this.date_rapport = date_rapport;
-        this.image = image;
+        this.date_rapport = date_rapport;        
+        this.expertise =  expertise;
     }
 
     
-    public Rapport(String titre_rapport, String description_produit, Date date_rapport, String image) {
+    public Rapport(String titre_rapport, String description_produit, Date date_rapport,Expertise expertise) {
         this.titre_rapport = titre_rapport;
         this.description_produit = description_produit;
         this.date_rapport = date_rapport;
-        this.image = image;
+        this. expertise =  expertise;
     }
 
     public int getReference() {
@@ -52,8 +52,10 @@ public class Rapport {
         return date_rapport;
     }
 
-    public String getImage() {
-        return image;
+    
+    
+      public Expertise getExpertise() {
+        return expertise;
     }
 
     public void setReference(int reference) {
@@ -72,16 +74,18 @@ public class Rapport {
         this.date_rapport = date_rapport;
     }
 
-    public void setImage(String image) {
-        this.image = image;
+    
+     public void setExpertise( Expertise expertise) {
+        this.expertise = expertise;
     }
 
     @Override
     public String toString() {
-        return "Rapport{" + "reference=" + reference + ", titre_rapport=" + titre_rapport + ", description_produit=" + description_produit + ", date_rapport=" + date_rapport + ", image=" + image + '}';
+        return "Rapport{" + "reference=" + reference + ", titre_rapport=" + titre_rapport + ", description_produit=" + description_produit + ", date_rapport=" + date_rapport + ", expertise=" + expertise + '}';
     }
+
     
-    
+
     
     
 }

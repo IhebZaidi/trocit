@@ -27,8 +27,9 @@ public interface ExpertiseInterface {
      //Sort
        public List<Expertise> trie();
        //getbyid
-        public List<Expertise> getbyid(int id);
+        public List<Expertise> getbyid(int id_expertise);
+        
 
-   
+     public List<Integer> afficherexpertiseId();
     
 }

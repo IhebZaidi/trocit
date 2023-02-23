@@ -6,6 +6,7 @@ package Services;
 
 
 import Interface.RapportInterface;
+import Models.Expertise;
 import Models.Rapport;
 import java.sql.Date;
 import java.sql.PreparedStatement;
@@ -26,18 +27,26 @@ public class RapportService implements RapportInterface  {
      Connection cnx = Connexion.getInstance().getCnx();
 
     @Override
-    public void ajouterapport(Rapport r) {
+    public void ajouterapport(Rapport r,Expertise e) {
        
   String req;
-        req = "INSERT INTO `rapport`(`titre_rapport`, `description_produit`,`date_rapport`, `image`) VALUES (?,?,?,?)";
+        req = "INSERT INTO `rapport`(`titre_rapport`, `description_produit`,`date_rapport`,`id_expertise`) VALUES (?,?,?,?)";
         try {
             PreparedStatement rs = cnx.prepareStatement(req);
             rs.setString(1, r.getTitre_rapport());
             rs.setString(2, r.getDescription_produit());
             rs.setDate(3, (Date) r.getDate_rapport());
-            rs.setString(4, r.getImage());
-            
-           
+            rs.setInt(4,e.getId_expertise());
+            // Vérifier si id_troc existe dans la table troc
+        String selectReq = "SELECT * FROM `expertise` WHERE `id_expertise` = ?";
+        PreparedStatement selectPs = cnx.prepareStatement(selectReq);
+        selectPs.setInt(1, e.getId_expertise());
+        ResultSet rt = selectPs.executeQuery();
+        if (!rt.next()) {
+            // Si le résultat est vide, le troc n'existe pas, afficher une erreur
+            System.err.println("L'expertise correspondant à id_expertise n'existe pas.");
+            return;
+        }
             rs.executeUpdate();
             System.out.println("Rapport ajouté avec success via prepared Statement!!!");
         } catch (SQLException ex) {
@@ -54,8 +63,16 @@ public class RapportService implements RapportInterface  {
             Statement st = cnx.createStatement();
             ResultSet rs = st.executeQuery(request);
             while(rs.next()){
-                Rapport r = new Rapport(rs.getInt(1),rs.getString("titre_rapport"),rs.getString("description_produit"),rs.getDate("date_rapport"),rs.getString("image"));
-       
+                Rapport r = new Rapport();
+                Expertise e = new Expertise();
+                r.setReference(rs.getInt(1));
+                e.setId_expertise(rs.getInt("id_expertise"));
+                r.setTitre_rapport(rs.getString("titre_rapport"));
+                r.setDescription_produit(rs.getString("description_produit"));
+                r.setDate_rapport(rs.getDate("date_rapport"));
+                
+                r.setExpertise(e);
+                
                 personnes.add(r);
             }
         } catch (SQLException ex) {
@@ -82,12 +99,12 @@ public class RapportService implements RapportInterface  {
     public void modifierrapport(Rapport r, int y) {
         try {
             String req ; 
-            req = "UPDATE `rapport` SET `titre_rapport`=?,`description_produit`=?,`date_rapport`=?,`image`=? WHERE refernence='"+y+"'";
+            req = "UPDATE `rapport` SET `titre_rapport`=?,`description_produit`=?,`date_rapport`=?,`id_expertise`=? WHERE refernence='"+y+"'";
             PreparedStatement rs = cnx.prepareStatement(req);
             rs.setString(1, r.getTitre_rapport());
             rs.setString(2, r.getDescription_produit());
             rs.setDate(3, (Date)r.getDate_rapport());
-            rs.setString(4,  r.getImage());
+            
            
            
          
@@ -112,7 +129,8 @@ public class RapportService implements RapportInterface  {
                 r.setTitre_rapport(rs.getString("titre"));
                 r.setDescription_produit(rs.getString("description"));
                r.setDate_rapport( rs.getDate("date_rapport"));
-                r.setImage( rs.getString("image"));
+                
+               
                 
               
                 //
@@ -138,8 +156,8 @@ public class RapportService implements RapportInterface  {
                r.setTitre_rapport(rs.getString("titre"));
                r.setDescription_produit(rs.getString("description"));
                r.setDate_rapport( rs.getDate("date_rapport"));
-               r.setImage( rs.getString("image"));
                
+              
           
                 
                 //
@@ -165,7 +183,8 @@ public class RapportService implements RapportInterface  {
                r.setTitre_rapport(rs.getString("titre"));
                r.setDescription_produit(rs.getString("description"));
                r.setDate_rapport( rs.getDate("date_rapport"));
-               r.setImage( rs.getString("image"));
+               
+                
                 //
                 personnes.add(r);
             }
@@ -174,6 +193,26 @@ public class RapportService implements RapportInterface  {
         }
         return personnes;
     }
+
+    @Override
+    public List<Integer> afficherRapportRef() {
+           Connection cnx = Connexion.getInstance().getCnx();
+        List<Integer> listrapport = new ArrayList<>();    
+            try {
+                String req = "SELECT reference FROM rapport";
+                Statement st = cnx.createStatement();
+                ResultSet rs = st.executeQuery(req);
+                while(rs.next()){
+                    listrapport.add(rs.getInt(1));
+                }
+            } catch (SQLException ex) {
+                Logger.getLogger(RapportService.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        return listrapport;
+    }
+
+   
+   
     }
 
 

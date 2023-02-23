@@ -29,17 +29,18 @@ public class ExpertiseService implements ExpertiseInterface {
     @Override
     public void ajouterexpertise(Expertise e) {
        String req;
-        req = "INSERT INTO `expertise`(`description`, `titre`, `date`) VALUES (?,?,?,?)";
+        req = "INSERT INTO `expertise`(`description`, `titre`, `date`) VALUES (?,?,?)";
         try {
             PreparedStatement es = cnx.prepareStatement(req);
             es.setString(1, e.getdescription());
+         
             es.setString(2, e.gettitre());
            
-            es.setDate(4, (Date) e.getdate());
+            es.setDate(3, (Date) e.getdate());
             
            
             es.executeUpdate();
-            System.out.println("Personne ajouté avec success via prepared Statement!!!");
+            System.out.println("Expertise ajouté avec success via prepared Statement!!!");
         } catch (SQLException ex) {
             Logger.getLogger(ExpertiseService.class.getName()).log(Level.SEVERE, null, ex);
         }
@@ -68,13 +69,13 @@ public class ExpertiseService implements ExpertiseInterface {
 
     @Override
     public void supprimerexpertise(int x) {
-         String req = "DELETE FROM expertise WHERE id = '"+x+"'";
+         String req = "DELETE FROM expertise WHERE id_expertise = '"+x+"'";
         try {
              PreparedStatement ps = cnx.prepareStatement(req);
 
               ps.executeUpdate(req);
 
-            System.out.println("Personne supprimé avec success via prepared Statement!!!");
+            System.out.println("Expertise supprimé avec success via prepared Statement!!!");
         } catch (SQLException ex) {
             Logger.getLogger(ExpertiseService.class.getName()).log(Level.SEVERE, null, ex);
         }
@@ -85,12 +86,12 @@ public class ExpertiseService implements ExpertiseInterface {
         
            try {
             String req ; 
-            req = "UPDATE `expertise` SET `description`=?,`titre`=?,`date`=? WHERE id='"+x+"'";
+            req = "UPDATE `expertise` SET `description`=?,`titre`=?,`date`=? WHERE id_expertise=?";
             PreparedStatement es = cnx.prepareStatement(req);
             es.setString(1, e.getdescription());
             es.setString(2, e.gettitre());
             es.setDate(3, (Date) e.getdate());
-           
+           es.setInt(4,x);
            
          
             es.executeUpdate();
@@ -110,7 +111,7 @@ public class ExpertiseService implements ExpertiseInterface {
             ResultSet es = st.executeQuery(request);
             while(es.next()){
                 Expertise e = new Expertise();
-                e.setId(es.getInt(1));
+                e.setId_expertise(es.getInt(1));
                 e.setdescription(es.getString("description"));
                 e.settitre(es.getString("titre"));
                 e.setdate( es.getDate("date"));
@@ -137,7 +138,7 @@ public class ExpertiseService implements ExpertiseInterface {
             ResultSet es = st.executeQuery(request);
             while(es.next()){
                 Expertise e = new Expertise();
-                e.setId(es.getInt(1));
+                e.setId_expertise(es.getInt(1));
                 e.setdescription(es.getString("description"));
                 e.settitre(es.getString("titre"));
                 e.setdate(es.getDate("date"));
@@ -164,7 +165,7 @@ public class ExpertiseService implements ExpertiseInterface {
             ResultSet es = st.executeQuery(request);
             while(es.next()){
                 Expertise e = new Expertise();
-                e.setId(es.getInt(1));
+                e.setId_expertise(es.getInt(1));
                 e.setdescription(es.getString("description"));
                 e.settitre(es.getString("titre"));
                 e.setdate(es.getDate("date"));
@@ -177,8 +178,28 @@ public class ExpertiseService implements ExpertiseInterface {
         }
         return personnes;
     }
-        
+
+   
+    @Override
+    public List<Integer> afficherexpertiseId() {
+            Connection cnx = Connexion.getInstance().getCnx();
+        List<Integer> listexpertise = new ArrayList<>();    
+            try {
+                String req = "SELECT id_expertise FROM expertise";
+                Statement st = cnx.createStatement();
+                ResultSet rs = st.executeQuery(req);
+                while(rs.next()){
+                    listexpertise.add(rs.getInt(1));
+                }
+            } catch (SQLException ex) {
+                Logger.getLogger(ExpertiseService.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        return listexpertise;
     }
+    
+    
+    }
+
 
    
     
