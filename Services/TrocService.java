@@ -45,7 +45,7 @@ String req;
             ps.setString(9, t.getDescription());
 
             ps.executeUpdate();
-            System.out.println("Personne ajouté avec success via prepared Statement!!!");
+            System.out.println("TROC ajouté avec success via prepared Statement!!!");
         } catch (SQLException ex) {
             Logger.getLogger(TrocService.class.getName()).log(Level.SEVERE, null, ex);
         }    }
@@ -217,8 +217,40 @@ List<Troc> trocs = new ArrayList<>();
         return trocs;
     }
 
-    
+    @Override
+    public List<Troc> refreshTroc() {
+        
+        List<Troc> trocs = new ArrayList<>();
+        String request;
+       request = "SELECT * FROM troc";
+        try {
+            Statement st = cnx.createStatement();
+            ResultSet rs = st.executeQuery(request);
+            while(rs.next()){
+                Troc t = new Troc();
+                t.setId_troc(rs.getInt(1));
+                t.setProduit1ref(rs.getInt("produit1ref"));
+                t.setProduit2ref(rs.getInt("produit2ref"));
+                t.setNumtel1(rs.getInt("numtel1"));
+                t.setNumtel2(rs.getInt("numtel2"));
+                t.setNom1(rs.getString("nom1"));
+                t.setNom2(rs.getString("nom2"));
+                t.setShipping_adress1(rs.getString("shipping_adress1"));
+                t.setShipping_adress2(rs.getString("shipping_adress2"));
+                t.setDescription(rs.getString("description"));
 
+                
+                //
+                trocs.add(t);
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(TrocService.class.getName()).log(Level.SEVERE, null, ex);
+            
+        }
+              return trocs;
+
+    }
+    
     }
     
    

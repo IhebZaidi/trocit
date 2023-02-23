@@ -22,6 +22,8 @@ public interface TrocInterface {
     //remove
     public void RemoveTroc(int t);
     
+    public List<Troc> refreshTroc();
+    
     public void modifierTroc(Troc t,int x) ;
     
     public List<Troc> recherche(String nom);
@@ -29,9 +31,7 @@ public interface TrocInterface {
     public List<Troc> getbyid(int id);
     
     public List<Troc> trie();
-
-
-
+           
 
     
     

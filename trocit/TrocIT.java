@@ -30,17 +30,17 @@ public class TrocIT {
          
         TrocService  ps = new TrocService ();
         Troc t,t1;
-        t = new Troc(3,3451,2456,27305737,96458508,"HaithemMeddeb","fedi","arianasoghra","fedi","test");
-        t1 = new Troc(1,3456,2456,27305737,96458508,"uccef","ala","Ghazla","esprit","test");
+        //t = new Troc(3451,2456,27305737,96458508,"HaithemMeddeb","testvalidatin","arianasoghra","fedi","test");
+        t1 = new Troc(3456,2456,27305737,96458508,"uccef","ala","Ghazla","esprit","test");
         LivraisonService  test = new LivraisonService ();
         Livraison l1,l2;
-        l1 = new Livraison(t1,20,date_c,date_l,"Livré");
+        l1 = new Livraison(1,20,date_c,date_l,"En Attente");
         
         
         
-        test.addLivraison(l1,t);
-        // test.fetchLivraisons().forEach(System.out::println); 
-        //test.RemoveLivraison(3);
+        //test.addLivraison(l1);
+       // test.fetchLivraisons().forEach(System.out::println); 
+      //  test.RemoveLivraison(6);
          //test.modifierLivraison(l1,1);
         //test.recherche("Livré").forEach(System.out::println);
         //test.getbyid(2).forEach(System.out::println);   
@@ -50,7 +50,7 @@ public class TrocIT {
       // ps.addTroc(t);
         //ps.fetchTrocs().forEach(System.out::println);   
        //ps.RemoveTroc(3);
-        //ps.modifierTroc(t1,4);
+        ps.modifierTroc(t1,19);
          //ps.recherche("HaithemMeddeb").forEach(System.out::println);
         //ps.getbyid(4).forEach(System.out::println);   
         //ps.trie().forEach(System.out::println);

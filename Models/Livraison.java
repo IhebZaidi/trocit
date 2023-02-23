@@ -16,6 +16,7 @@ public class Livraison {
     private Date date_demande,date_livraison;
     private String etat;
     private Troc troc;
+    private int Id_troc;
 
     public Livraison() {
     }
@@ -29,12 +30,13 @@ public class Livraison {
         this.troc = troc;
     }
 
-    public Livraison( Troc troc,int id_livreur, Date date_demande, Date date_livraison, String etat) {
+    public Livraison( int Id_troc,int id_livreur, Date date_demande, Date date_livraison, String etat) {
         this.id_livreur = id_livreur;
         this.date_demande = date_demande;
         this.date_livraison = date_livraison;
         this.etat = etat;
         this.troc = troc;
+        this.Id_troc=Id_troc;
     }
 
     public int getId_livraison() {
@@ -84,6 +86,16 @@ public class Livraison {
     public void setTroc(Troc troc) {
         this.troc = troc;
     }
+
+    public int getId_troc() {
+        return Id_troc;
+    }
+
+    public void setId_troc(int Id_troc) {
+        this.Id_troc = Id_troc;
+    }
+    
+    
 
     @Override
     public String toString() {

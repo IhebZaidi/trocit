@@ -29,20 +29,24 @@ public class LivraisonService implements LivraisonInterface {
     Connection cnx = Connexion.getInstance().getCnx();
 
     @Override
-   public void addLivraison(Livraison l,Troc t) {
+   public void addLivraison(Livraison l) {
+       
+              Troc t = new Troc();
+
     String req = "INSERT INTO `livraison`(`id_troc`,`id_livreur`, `date_demande`, `date_livraison`, `etat_livraison`) VALUES (?,?,?,?,?)";
     try {
         PreparedStatement ps = cnx.prepareStatement(req);
-        ps.setInt(1, t.getId_troc());
+        ps.setInt(1, l.getId_troc());
         ps.setInt(2, l.getId_livreur());
         ps.setDate(3, l.getDate_demande());
         ps.setDate(4, l.getDate_livraison());
         ps.setString(5, l.getEtat());
 
+
         // Vérifier si id_troc existe dans la table troc
         String selectReq = "SELECT * FROM `troc` WHERE `id_troc` = ?";
         PreparedStatement selectPs = cnx.prepareStatement(selectReq);
-        selectPs.setInt(1, t.getId_troc());
+        selectPs.setInt(1, l.getId_troc());
         ResultSet rs = selectPs.executeQuery();
         if (!rs.next()) {
             // Si le résultat est vide, le troc n'existe pas, afficher une erreur
@@ -74,6 +78,7 @@ List<Livraison> livraisons = new ArrayList<>();
                 l.setDate_demande(rs.getDate("date_demande"));
                 l.setDate_livraison(rs.getDate("date_livraison"));
                 l.setEtat(rs.getString("etat_livraison"));
+                l.setTroc(t);
                 
 
                 
@@ -133,8 +138,6 @@ try {
                 l.setDate_demande(rs.getDate("date_demande"));
                 l.setDate_livraison(rs.getDate("date_livraison"));
                 l.setEtat(rs.getString("etat_livraison"));
-                
-
                 
                 //
                 livraisons.add(l);

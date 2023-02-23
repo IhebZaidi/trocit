@@ -15,7 +15,7 @@ import java.util.List;
  */
 public interface LivraisonInterface {
     
-     public void addLivraison(Livraison l,Troc t);    
+     public void addLivraison(Livraison l);    
     //list : select
     public List<Livraison> fetchLivraisons();
     
