@@ -27,12 +27,14 @@ public class Userservices implements Userinterface {
  //var
    private Statement ste;
    Connection cnx = Connexion.getInstance().getCnx();
+   Walletservices ws = new Walletservices();
+   
+   
     @Override
-    public void ajouteruser(User p) {
-        String req;
-        req = "INSERT INTO `user`(`prenom`, `nom`, `numero`, `email`, `adresse`, `password`, `genre`, `role`) VALUES (?,?,?,?,?,?,?,?)";
-        try {
-            PreparedStatement ps = cnx.prepareStatement(req);
+   public void ajouteruser(User p) {
+        String req = "INSERT INTO `user`(`prenom`, `nom`, `numero`, `email`, `adresse`, `password`, `genre`, `role` ,`id_wallet`) VALUES (?,?,?,?,?,?,?,?,?)";
+    try {
+        PreparedStatement ps = cnx.prepareStatement(req);
             ps.setString(1, p.getPrenom());
             ps.setString(2, p.getNom());
             ps.setInt(3, p.getNumero());
@@ -41,39 +43,33 @@ public class Userservices implements Userinterface {
             ps.setString(6, p.getPassword());
             ps.setString(7, p.getGenre());
             ps.setString(8, p.getRole());
-          
-            
-            ps.executeUpdate();
-            System.out.println("Personne ajouté avec success via prepared Statement!!!");
-        } catch (SQLException ex) {
-            Logger.getLogger(Userservices.class.getName()).log(Level.SEVERE, null, ex);
-        }
+            ps.setInt(9, p.getWallet().getId_wallet());
         
+
+       
+
+        ps.executeUpdate();
+        System.out.println("User ajouté avec success !");
+    } catch (SQLException ex) {
+        Logger.getLogger(Userservices.class.getName()).log(Level.SEVERE, null, ex);
     }
+}
+   
+   
 
     @Override
     public List<User> afficheruser() {
         
        List<User> personnes = new ArrayList<>();
         String request = "SELECT * FROM user "   ;
+       
         try {
             Statement st = cnx.createStatement();
             ResultSet rs = st.executeQuery(request);
-            while(rs.next()){
-                User p = new User();
-                p.setId(rs.getInt(1));
-                p.setPrenom(rs.getString("prenom"));
-                p.setNom(rs.getString("nom"));
-                p.setNumero(rs.getInt("Numero"));
-                p.setEmail(rs.getString("email"));
-                p.setAdresse(rs.getString("adresse"));
-                p.setPassword(rs.getString("password"));
-                p.setGenre(rs.getString("genre"));
-                p.setRole(rs.getString("role"));
-                
-                
+            while (rs.next()) {
+                User c = adduser(rs);
                 //
-                personnes.add(p);
+                personnes.add(c);
             }
         } catch (SQLException ex) {
             Logger.getLogger(Userservices.class.getName()).log(Level.SEVERE, null, ex);
@@ -81,6 +77,8 @@ public class Userservices implements Userinterface {
         return personnes;
         
     }
+    
+    
 
     @Override
     public void supprimeruser(int p) {
@@ -95,11 +93,11 @@ public class Userservices implements Userinterface {
     }
 
     @Override
-    public void modifieruser(User p,int x) {
+    public void modifieruser(User p , int x) {
        
         try {
             String req ; 
-            req = "UPDATE `user` SET `prenom`=?,`nom`=?,`numero`=?,`email`=?,`adresse`=?,`password`=?,`genre`=?,`role`=? WHERE id='"+x+"'";
+            req = "UPDATE `user` SET `prenom`=?,`nom`=?,`numero`=?,`email`=?,`adresse`=?,`password`=?,`genre`=?,`role`=?, `id_wallet`=?  WHERE id='"+x+"'";
             PreparedStatement ps = cnx.prepareStatement(req);
             ps.setString(1, p.getPrenom());
             ps.setString(2, p.getNom());
@@ -109,12 +107,16 @@ public class Userservices implements Userinterface {
             ps.setString(6, p.getPassword());
             ps.setString(7, p.getGenre());
             ps.setString(8, p.getRole());
-         
+            ps.setInt(9, p.getWallet().getId_wallet());
+           
+           
             ps.executeUpdate();
             System.out.println("Utlisateur est modifié");
             } catch (SQLException ex) {
                 System.out.println(ex.getMessage());
     }
+        
+        
     }
 
     @Override
@@ -174,49 +176,104 @@ public class Userservices implements Userinterface {
         }
         return personnes;
     }
-   @Override
-     public List<User> getbyid_user(int id) {
-        List<User> personnes = new ArrayList<>();
-        String request;
-       request = "SELECT * FROM user WHERE id='"+id+"'";
+    
+    
+    //Méthode création User p utilisé lors des méthodes afficher
+    private User adduser(ResultSet rs) {
+        User p = new User();
         try {
+                p.setId(rs.getInt(1));
+                p.setPrenom(rs.getString(2));
+                p.setNom(rs.getString(3));
+                p.setNumero(rs.getInt(4));
+                p.setEmail(rs.getString(5));
+                p.setAdresse(rs.getString(6));
+                p.setPassword(rs.getString(7));
+                p.setGenre(rs.getString(8));
+                p.setRole(rs.getString(9));
+                p.setWallet(ws.getbyidwallet(rs.getInt(10)));
+        } catch (SQLException ex) {
+            Logger.getLogger(Userservices.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        return p;
+    }
+    
+    
+   @Override
+     public User getbyid_user(int id) {
+        User c = new User();
+        String request;
+       request = "SELECT * FROM user WHERE `id` =" + id + ";";
+       try {
             Statement st = cnx.createStatement();
             ResultSet rs = st.executeQuery(request);
-            while(rs.next()){
-                User p = new User();
-                p.setId(rs.getInt(1));
-                p.setPrenom(rs.getString("prenom"));
-                p.setNom(rs.getString("nom"));
-                p.setNumero(rs.getInt("Numero"));
-                p.setEmail(rs.getString("email"));
-                p.setAdresse(rs.getString("adresse"));
-                p.setPassword(rs.getString("password"));
-                p.setGenre(rs.getString("genre"));
-                p.setRole(rs.getString("role"));
-                
-                //
-                personnes.add(p);
+            while (rs.next()) {
+                c = adduser(rs);
             }
         } catch (SQLException ex) {
             Logger.getLogger(Userservices.class.getName()).log(Level.SEVERE, null, ex);
         }
-        return personnes;
+        return c;
     }
-
-    @Override
-    public void affecter(User p, Wallet t) {
+     
+     
+     @Override
+      public int Login(String email,String password){
+          int id ;
+            String req="SELECT * FROM user WHERE email ='"+email+"'AND password ='"+password+"' AND role='admin'" ;  
+          try {
+              ste=cnx.createStatement();
+             // ResultSet rs = st.executeQuery(request);
+             ResultSet rs= ste.executeQuery(req); 
+              rs.next();
+              id= rs.getInt(1);
+             
+              System.out.println(id);
+            return id; 
+          } catch (SQLException ex) {
+              Logger.getLogger(Userservices.class.getName()).log(Level.SEVERE, null, ex);
+            //  System.out.println("l'utilisateur n'existe pas "); 
+            return -1 ;
+          }
+           
+         }
+      
+      public boolean test_used_email(User u1)
+            {
+            int a;
+            String req="select id from user WHERE email = '"+u1.getEmail()+"'"; 
         try {
-            String req ="UPDATE `user` SET `id_wallet`= ? WHERE id = ?";
-            PreparedStatement ps = cnx.prepareStatement(req);
-            ps.setInt(1, t.getId_wallet());
-            ps.setInt(2, p.getId());
-            ps.executeUpdate();
-            System.out.println("user updated successfully!");
+            ste=cnx.createStatement();
+             ResultSet rs= ste.executeQuery(req); 
+              rs.next();
+             a = rs.getInt("id");
+        return false;
         } catch (SQLException ex) {
-            ex.printStackTrace();
+            System.out.println(ex.getMessage());
         }
-        
+        return true;
+            }
+      
+       public User getbyemail_user(String a) {
+        User c = new User();
+        String request;
+       request = "SELECT * FROM user WHERE email ='"+a+"'";
+       try {
+            Statement st = cnx.createStatement();
+            ResultSet rs = st.executeQuery(request);
+            while (rs.next()) {
+                c = adduser(rs);
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(Userservices.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        return c;
     }
+       
+       
+       
+
+    
     }
 
     

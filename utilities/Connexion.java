@@ -1,6 +1,7 @@
 /*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
  */
 package utilities;
 import java.sql.Connection;
@@ -14,7 +15,7 @@ public class Connexion {
     //DB Credentials
     final String USERNAME = "root";
     final String PASSWORD = "";
-    final String URL = "jdbc:mysql://127.0.0.1:3306/trocit";
+    final String URL = "jdbc:mysql://127.0.0.1:3306/trocit2";
 //var
     Connection cnx;
     //1 privatisation du constructeur
@@ -52,3 +53,4 @@ public class Connexion {
         this.cnx = cnx;
     }
 }
+

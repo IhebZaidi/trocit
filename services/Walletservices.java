@@ -120,31 +120,35 @@ public class Walletservices implements Walletinterface  {
         return wallet;
     }
 
-   
+   //Méthode création User p utilisé lors des méthodes afficher
+    private Wallet addwallet(ResultSet rs) {
+        Wallet p = new Wallet();
+        try {
+                p.setId_wallet(rs.getInt(1));
+                p.setNb_jeton(rs.getInt(2));
+                p.setNb_transaction(rs.getInt(3));
+                p.setDate_transaction(rs.getString(4));
+        } catch (SQLException ex) {
+            Logger.getLogger(Walletservices.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        return p;
+    }
 
     @Override
-    public List<Wallet> getbyid_wallet(int id) {
-        
-          List<Wallet> wallet = new ArrayList<>();
-        String request = "SELECT * FROM wallet WHERE id_wallet='"+id+"'";
-        try {
+    public Wallet getbyidwallet(int id) {
+        Wallet c = new Wallet();
+        String request;
+       request = "SELECT * FROM wallet WHERE `id_wallet` =" + id + ";";
+       try {
             Statement st = cnx.createStatement();
             ResultSet rs = st.executeQuery(request);
-            while(rs.next()){
-                Wallet w = new Wallet();
-                w.setId_wallet(rs.getInt(1));
-                w.setNb_jeton(rs.getInt("nb_jeton"));
-                w.setNb_transaction(rs.getInt("nb_transaction"));
-                w.setDate_transaction(rs.getString("date_transaction"));
-               
-                
-                //
-                wallet.add(w);
+            while (rs.next()) {
+                c = addwallet(rs);
             }
         } catch (SQLException ex) {
-            Logger.getLogger(Userservices.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(Walletservices.class.getName()).log(Level.SEVERE, null, ex);
         }
-        return wallet;
+        return c;
        
     }
 

@@ -18,6 +18,7 @@ public class User {
     private String Password;
     private String genre;
     private String role;
+    private Wallet wallet;
 
     
     
@@ -39,10 +40,11 @@ public class User {
         this.Password = Password;
         this.genre = genre;
         this.role = role;
+        this.wallet = wallet ;
         
     }
 
-    public User(String prenom, String nom, int Numero, String Email, String Adresse, String Password, String genre, String role ) {
+    public User(String prenom, String nom, int Numero, String Email, String Adresse, String Password, String genre, String role , Wallet wallet) {
         this.prenom = prenom;
         this.nom = nom;
         this.Numero = Numero;
@@ -51,8 +53,13 @@ public class User {
         this.Password = Password;
         this.genre = genre;
         this.role = role;
-        
+       this.wallet = wallet ;
+       
     }
+
+  
+
+    
 
     
 
@@ -129,10 +136,22 @@ public class User {
         this.role = role;
     }
 
+    public Wallet getWallet() {
+        return wallet;
+    }
+
+    public void setWallet(Wallet wallet) {
+        this.wallet = wallet;
+    }
+
     @Override
     public String toString() {
-        return "User{" + "id=" + id + ", prenom=" + prenom + ", nom=" + nom + ", Numero=" + Numero + ", Email=" + Email + ", Adresse=" + Adresse + ", Password=" + Password + ", genre=" + genre + ", role=" + role + '}';
+        return "User{" + "id=" + id + ", prenom=" + prenom + ", nom=" + nom + ", Numero=" + Numero + ", Email=" + Email + ", Adresse=" + Adresse + ", Password=" + Password + ", genre=" + genre + ", role=" + role + ", wallet=" + wallet + '}';
     }
+
+    
+
+    
 
    
     

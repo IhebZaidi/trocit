@@ -14,7 +14,7 @@ public interface Userinterface {
     
      
     
-    public void ajouteruser(User p);
+    public void ajouteruser(User p );
     
     public List<User> afficheruser();
     
@@ -22,11 +22,12 @@ public interface Userinterface {
      
      public List<User> recherche_user(String nom);
      
-     public List<User> getbyid_user(int id);
+     public User getbyid_user(int id);
     
     public void supprimeruser(int p) ;
     
-    public void modifieruser(User p,int x) ;
-     public void affecter(User p, Wallet t);
+    public void modifieruser(User p , int x) ;
+    public int Login(String email,String password);
+   
     
 }

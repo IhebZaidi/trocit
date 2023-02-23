@@ -19,7 +19,7 @@ public interface Walletinterface {
     
     public List<Wallet> trie_wallet();
      
-    public List<Wallet> getbyid_wallet(int id);
+    public Wallet getbyidwallet(int id);
     
     public void supprimerwallet(int x) ;
     
