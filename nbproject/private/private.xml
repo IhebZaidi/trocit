@@ -4,16 +4,20 @@
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
             <file>file:/C:/Users/Iheb/Documents/NetBeansProjects/trocit1/src/Services/ClubServices.java</file>
-            <file>file:/C:/Users/Iheb/Documents/NetBeansProjects/trocit1/src/GUI/ModifierFXML.fxml</file>
             <file>file:/C:/Users/Iheb/Documents/NetBeansProjects/trocit1/src/GUI/ModifierFXMLController.java</file>
-            <file>file:/C:/Users/Iheb/Documents/NetBeansProjects/trocit1/src/Models/Club.java</file>
-            <file>file:/C:/Users/Iheb/Documents/NetBeansProjects/trocit1/src/GUI/NewFXMain.java</file>
-            <file>file:/C:/Users/Iheb/Documents/NetBeansProjects/trocit1/src/Services/CommunauteServices.java</file>
-            <file>file:/C:/Users/Iheb/Documents/NetBeansProjects/trocit1/src/GUI/AfficherFXML.fxml</file>
+            <file>file:/C:/Users/Iheb/Documents/NetBeansProjects/trocit1/src/GUI/ModifierClubController.java</file>
+            <file>file:/C:/Users/Iheb/Documents/NetBeansProjects/trocit1/src/GUI/SupprimerClubController.java</file>
             <file>file:/C:/Users/Iheb/Documents/NetBeansProjects/trocit1/src/GUI/SupprimerFXMLController.java</file>
             <file>file:/C:/Users/Iheb/Documents/NetBeansProjects/trocit1/src/GUI/AjouterFXMLController.java</file>
-            <file>file:/C:/Users/Iheb/Documents/NetBeansProjects/trocit1/src/Models/Communaute.java</file>
+            <file>file:/C:/Users/Iheb/Documents/NetBeansProjects/trocit1/src/GUI/ModifierClub.fxml</file>
+            <file>file:/C:/Users/Iheb/Documents/NetBeansProjects/trocit1/src/GUI/AfficherClub.fxml</file>
             <file>file:/C:/Users/Iheb/Documents/NetBeansProjects/trocit1/src/GUI/AfficherFXMLController.java</file>
+            <file>file:/C:/Users/Iheb/Documents/NetBeansProjects/trocit1/src/GUI/SupprimerClub.fxml</file>
+            <file>file:/C:/Users/Iheb/Documents/NetBeansProjects/trocit1/src/GUI/AjouterClub.fxml</file>
+            <file>file:/C:/Users/Iheb/Documents/NetBeansProjects/trocit1/src/Models/Club.java</file>
+            <file>file:/C:/Users/Iheb/Documents/NetBeansProjects/trocit1/src/GUI/NewFXMain.java</file>
+            <file>file:/C:/Users/Iheb/Documents/NetBeansProjects/trocit1/src/GUI/AjouterClubController.java</file>
+            <file>file:/C:/Users/Iheb/Documents/NetBeansProjects/trocit1/src/GUI/AfficherClubController.java</file>
         </group>
     </open-files>
 </project-private>

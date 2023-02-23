@@ -28,9 +28,10 @@ public class NewFXMain extends Application {
     @Override
     public void start(Stage primaryStage){
          try {
-            Parent root = FXMLLoader.load(getClass().getResource("AfficherFXML.fxml"));
+            Parent root = FXMLLoader.load(getClass().getResource("AfficherClub.fxml"));
              Scene scene = new Scene(root);
-              primaryStage.setTitle("Afficher Communaute");
+              primaryStage.setTitle("Afficher Club");
+              //primaryStage.setTitle("Afficher Communaute");
             primaryStage.setScene(scene);
             primaryStage.show();
         } catch (IOException ex) {

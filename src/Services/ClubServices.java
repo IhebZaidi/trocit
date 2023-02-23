@@ -151,7 +151,7 @@ public class ClubServices implements InterfaceClub{
          try {
             ste = cnx.prepareStatement(req);
             ste.executeUpdate(req);
-            System.out.println("Communauté est supprime");
+            System.out.println("Club est supprime");
         } catch (SQLException ex) {
             System.out.println(ex);
         }
@@ -162,7 +162,7 @@ public class ClubServices implements InterfaceClub{
        
         try {
             String req ; 
-            req = "UPDATE `club` SET `Club_name`=?,`Manager_Club`=?,`Capacity`=?,`Location`=?,`Id_communaute` WHERE Id='"+x+"'";
+            req = "UPDATE `club` SET `Club_name`=?,`Manager_name`=?,`Capacity`=?,`Location`=?,`Id_communaute`=? WHERE Id='"+x+"'";
             PreparedStatement ps = cnx.prepareStatement(req);
             ps.setString(1, c.getClub_name());
             ps.setString(2, c.getManager_name());
@@ -170,7 +170,7 @@ public class ClubServices implements InterfaceClub{
             ps.setString(4, c.getLocation());
             ps.setInt(5, c.getId_communaute());
             ps.executeUpdate();
-            System.out.println("Communuté est modifié");
+            System.out.println("Club est modifié");
             } catch (SQLException ex) {
                 System.out.println(ex.getMessage());
     }

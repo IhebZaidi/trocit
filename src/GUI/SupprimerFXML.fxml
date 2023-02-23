@@ -10,7 +10,7 @@
 
 <AnchorPane id="AnchorPane" prefHeight="429.0" prefWidth="762.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="GUI.SupprimerFXMLController">
    <children>
-      <TextField fx:id="Id" layoutX="157.0" layoutY="110.0" prefHeight="31.0" prefWidth="166.0" />
+      <TextField fx:id="Id" layoutX="157.0" layoutY="110.0" prefHeight="31.0" prefWidth="166.0" promptText="Id" />
       <Button layoutX="188.0" layoutY="184.0" mnemonicParsing="false" onAction="#Supprimer" prefHeight="31.0" prefWidth="97.0" text="Supprimer">
          <font>
             <Font name="System Bold" size="12.0" />
@@ -23,6 +23,11 @@
       <Label layoutX="8.0" layoutY="116.0" text="Donner L'ID Supprimer :">
          <font>
             <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <Label layoutX="202.0" layoutY="21.0" prefHeight="45.0" prefWidth="363.0" text="Supprimer Communaute">
+         <font>
+            <Font name="System Bold" size="30.0" />
          </font>
       </Label>
    </children>

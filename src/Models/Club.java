@@ -105,7 +105,7 @@ public class Club {
 
     @Override
     public String toString() {
-        return "Club{" + "Id=" + Id + ", Club_name=" + Club_name + ", Manager_name=" + Manager_name + ", Capacity=" + Capacity + ", Location=" + Location + ", Id_communaute=" + Id_communaute + ", communaute=" + communaute + '}';
+        return "Club{" + ", Club_name=" + Club_name + ", Manager_name=" + Manager_name + ", Capacity=" + Capacity + ", Location=" + Location + ", Id_communaute=" + Id_communaute +  '}';
     }
     
     

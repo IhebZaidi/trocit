@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="GUI.ModifierClubController">
+   <children>
+      <TextField fx:id="Club_name" layoutX="124.0" layoutY="123.0" promptText="Club_name" />
+      <TextField fx:id="Manager_name" layoutX="125.0" layoutY="158.0" promptText="Manager_name" />
+      <TextField fx:id="Capacity" layoutX="126.0" layoutY="193.0" promptText="Capacity" />
+      <TextField fx:id="Location" layoutX="124.0" layoutY="228.0" promptText="Location" />
+      <Button layoutX="147.0" layoutY="301.0" mnemonicParsing="false" onAction="#Modifier" prefHeight="31.0" prefWidth="73.0" text="Modifier" textFill="#1b1a1a">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Button>
+      <ImageView fitHeight="218.0" fitWidth="341.0" layoutX="259.0" layoutY="85.0">
+         <image>
+            <Image url="@TROCIT.png" />
+         </image>
+      </ImageView>
+      <Label layoutX="27.0" layoutY="126.0" text="Club_name:">
+         <font>
+            <Font name="System Bold Italic" size="12.0" />
+         </font>
+      </Label>
+      <Label layoutX="25.0" layoutY="162.0" text="Manager_name :">
+         <font>
+            <Font name="System Bold Italic" size="12.0" />
+         </font>
+      </Label>
+      <Label layoutX="25.0" layoutY="197.0" text="Capacity :">
+         <font>
+            <Font name="System Bold Italic" size="12.0" />
+         </font>
+      </Label>
+      <Label layoutX="26.0" layoutY="232.0" text="Location :">
+         <font>
+            <Font name="System Bold Italic" size="12.0" />
+         </font>
+      </Label>
+      <Label layoutX="192.0" layoutY="29.0" prefHeight="45.0" prefWidth="210.0" text="Modifier Club">
+         <font>
+            <Font name="System Bold" size="30.0" />
+         </font>
+      </Label>
+      <TextField fx:id="Id_communaute" layoutX="124.0" layoutY="262.0" promptText="Id_communaute" />
+      <Label layoutX="25.0" layoutY="266.0" text="Id_communaute :">
+         <font>
+            <Font name="System Bold Italic" size="12.0" />
+         </font>
+      </Label>
+      <TextField fx:id="Id" layoutX="125.0" layoutY="89.0" promptText="Id" />
+      <Label layoutX="32.0" layoutY="92.0" text="Id :">
+         <font>
+            <Font name="System Bold Italic" size="12.0" />
+         </font>
+      </Label>
+   </children>
+</AnchorPane>

@@ -10,10 +10,10 @@
 
 <AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="583.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="GUI.AjouterFXMLController">
    <children>
-      <TextField fx:id="Nom" layoutX="82.0" layoutY="103.0" />
-      <TextField fx:id="Description" layoutX="80.0" layoutY="138.0" />
-      <TextField fx:id="Type" layoutX="79.0" layoutY="173.0" />
-      <TextField fx:id="Location" layoutX="78.0" layoutY="208.0" />
+      <TextField fx:id="Nom" layoutX="82.0" layoutY="103.0" promptText="Nom" />
+      <TextField fx:id="Description" layoutX="80.0" layoutY="138.0" promptText="Description" />
+      <TextField fx:id="Type" layoutX="79.0" layoutY="173.0" promptText="Type" />
+      <TextField fx:id="Location" layoutX="78.0" layoutY="208.0" promptText="Location" />
       <Button layoutX="127.0" layoutY="253.0" mnemonicParsing="false" onAction="#Ajouter" prefHeight="31.0" prefWidth="73.0" text="Ajouter" textFill="#1b1a1a">
          <font>
             <Font name="System Bold" size="12.0" />
