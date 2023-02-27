@@ -27,7 +27,7 @@ public class RapportService implements RapportInterface  {
      Connection cnx = Connexion.getInstance().getCnx();
 
     @Override
-    public void ajouterapport(Rapport r,Expertise e) {
+    public void ajouterapport(Rapport r) {
        
   String req;
         req = "INSERT INTO `rapport`(`titre_rapport`, `description_produit`,`date_rapport`,`id_expertise`) VALUES (?,?,?,?)";
@@ -36,11 +36,11 @@ public class RapportService implements RapportInterface  {
             rs.setString(1, r.getTitre_rapport());
             rs.setString(2, r.getDescription_produit());
             rs.setDate(3, (Date) r.getDate_rapport());
-            rs.setInt(4,e.getId_expertise());
+            rs.setInt(4,r.getId_expertise());
             // Vérifier si id_troc existe dans la table troc
         String selectReq = "SELECT * FROM `expertise` WHERE `id_expertise` = ?";
         PreparedStatement selectPs = cnx.prepareStatement(selectReq);
-        selectPs.setInt(1, e.getId_expertise());
+        selectPs.setInt(1, r.getId_expertise());
         ResultSet rt = selectPs.executeQuery();
         if (!rt.next()) {
             // Si le résultat est vide, le troc n'existe pas, afficher une erreur
@@ -99,7 +99,7 @@ public class RapportService implements RapportInterface  {
     public void modifierrapport(Rapport r, int y) {
         try {
             String req ; 
-            req = "UPDATE `rapport` SET `titre_rapport`=?,`description_produit`=?,`date_rapport`=?,`id_expertise`=? WHERE refernence='"+y+"'";
+            req = "UPDATE `rapport` SET `titre_rapport`=?,`description_produit`=?,`date_rapport`=? WHERE reference='"+y+"'";
             PreparedStatement rs = cnx.prepareStatement(req);
             rs.setString(1, r.getTitre_rapport());
             rs.setString(2, r.getDescription_produit());

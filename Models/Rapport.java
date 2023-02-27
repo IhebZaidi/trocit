@@ -15,26 +15,38 @@ public class Rapport {
     private String titre_rapport;
     private String description_produit;
     private Date date_rapport;
+    private int id_expertise;
     private Expertise expertise;
 
     public Rapport() {
     }
 
-    public Rapport(int reference, String titre_rapport, String description_produit, Date date_rapport, Expertise expertise) {
+    public Rapport(int reference, String titre_rapport, String description_produit, Date date_rapport,int id_expertise, Expertise expertise) {
         this.reference = reference;
         this.titre_rapport = titre_rapport;
         this.description_produit = description_produit;
-        this.date_rapport = date_rapport;        
+        this.date_rapport = date_rapport;  
+        this.id_expertise= id_expertise;
         this.expertise =  expertise;
     }
 
     
-    public Rapport(String titre_rapport, String description_produit, Date date_rapport,Expertise expertise) {
+    public Rapport(String titre_rapport, String description_produit, Date date_rapport,int id_expertise,Expertise expertise) {
         this.titre_rapport = titre_rapport;
         this.description_produit = description_produit;
         this.date_rapport = date_rapport;
+        this.id_expertise= id_expertise;
         this. expertise =  expertise;
+        
     }
+
+    public Rapport(String titre_rapport, String description_produit, Date date_rapport, int id_expertise) {
+        this.titre_rapport = titre_rapport;
+        this.description_produit = description_produit;
+        this.date_rapport = date_rapport;
+        this.id_expertise = id_expertise;
+    }
+    
 
     public int getReference() {
         return reference;
@@ -79,9 +91,18 @@ public class Rapport {
         this.expertise = expertise;
     }
 
+    public int getId_expertise() {
+        return id_expertise;
+    }
+
+    public void setId_expertise(int id_expertise) {
+        this.id_expertise = id_expertise;
+    }
+    
+
     @Override
     public String toString() {
-        return "Rapport{" + "reference=" + reference + ", titre_rapport=" + titre_rapport + ", description_produit=" + description_produit + ", date_rapport=" + date_rapport + ", expertise=" + expertise + '}';
+        return "Rapport{" + " titre_rapport=" + titre_rapport + ", description_produit=" + description_produit + ", date_rapport=" + date_rapport +",id_expertise=" + id_expertise + '}';
     }
 
     

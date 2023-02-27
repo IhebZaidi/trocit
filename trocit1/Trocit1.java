@@ -34,8 +34,8 @@ public class Trocit1 {
       
       //////////////////////////////////////////////////////////////
      RapportService rs = new RapportService ();
-       Rapport r = new Rapport("un titre", "gdsgds",Date.valueOf(localDate),e);
-       rs.ajouterapport(r,e);
+       Rapport r = new Rapport("un titre", "gdsgds",Date.valueOf(localDate),24);
+       rs.ajouterapport(r);
          //rs.afficherrapport().forEach(System.out::println); 
       //rs.supprimerrapport(2);
       // rs.modifierexpertise(r, );

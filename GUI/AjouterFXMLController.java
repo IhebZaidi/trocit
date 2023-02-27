@@ -19,6 +19,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TabPane;
@@ -106,7 +107,11 @@ public class AjouterFXMLController implements Initializable {
     @FXML
     private void Supprimer(ActionEvent event) {
         
-      
+       Alert alert = new Alert(AlertType.INFORMATION);
+		alert.setTitle("Supprimer Expertise");
+		alert.setHeaderText(null);
+		alert.setContentText("Expertise supprimé avec succès ! !");
+		alert.showAndWait();
         es.supprimerexpertise(CHOICEBOX.getValue());
 
    
@@ -117,6 +122,11 @@ public class AjouterFXMLController implements Initializable {
     private void Modifier(ActionEvent event) {
         
 LocalDate localDate = LocalDate.now(); 
+ Alert alert = new Alert(AlertType.INFORMATION);
+		alert.setTitle("Modifier Expertise");
+		alert.setHeaderText(null);
+		alert.setContentText("Expertise Modifié avec succès ! !");
+		alert.showAndWait();
            
         Expertise e = new Expertise(TitreTf.getText(),DescriptionTF.getText(),Date.valueOf(localDate));  
            es.modifierexpertise(e, CHOICEBOX2.getValue());

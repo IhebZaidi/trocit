@@ -26,9 +26,9 @@ public class NewFXMain extends Application {
     
     @Override
     
-         public void start(Stage primaryStage){
+         public void start(Stage primaryStage){ 
          try {
-            Parent root = FXMLLoader.load(getClass().getResource("RapportFXML.FXML"));
+            Parent root = FXMLLoader.load(getClass().getResource("RapportFXML.fxml"));
              Scene scene = new Scene(root);
               primaryStage.setTitle("Expertise");
             primaryStage.setScene(scene);
