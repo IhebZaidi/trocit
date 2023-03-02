@@ -16,9 +16,17 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Properties;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-
+import javax.mail.Authenticator;
+import javax.mail.Message;
+import javax.mail.MessagingException;
+import javax.mail.PasswordAuthentication;
+import javax.mail.Session;
+import javax.mail.Transport;
+import javax.mail.internet.InternetAddress;
+import javax.mail.internet.MimeMessage;
 /**
  *
  * @author Youssef
@@ -197,8 +205,119 @@ List<Livraison> livraisons = new ArrayList<>();
         } catch (SQLException ex) {
             Logger.getLogger(LivraisonService.class.getName()).log(Level.SEVERE, null, ex);
         }
+        return livraisons;
+
+    }
+    
+    @Override
+    public List<Livraison> refreshLivraison() {
+        
+        List<Livraison> livraisons = new ArrayList<>();
+       String request = "SELECT * FROM livraison";
+        try {
+            Statement st = cnx.createStatement();
+            ResultSet rs = st.executeQuery(request);
+            while(rs.next()){
+                Livraison l = new Livraison();
+                Troc t = new Troc();
+                l.setId_livraison(rs.getInt("id_livraison"));
+                t.setId_troc(rs.getInt("id_troc"));
+                l.setId_livreur(rs.getInt("id_livreur"));
+                l.setDate_demande(rs.getDate("date_demande"));
+                l.setDate_livraison(rs.getDate("date_livraison"));
+                l.setEtat(rs.getString("etat_livraison"));
+                l.setTroc(t);
+                
+                //
+                livraisons.add(l);
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(LivraisonService.class.getName()).log(Level.SEVERE, null, ex);
+        }
         return livraisons;    }
+            
+    
+    
+    
+       public static void email() {
+        String to = "user@example.com";// Adresse email du destinataire
+        String from = "user@example.com";// Adresse email de l'expéditeur
+        String password = "REMOVED";// Mot de passe de l'expéditeur
+
+        // Configuration de la propriété système pour l'envoi d'un e-mail via le serveur SMTP d'Outlook
+        Properties props = new Properties();
+        props.put("mail.smtp.host", "smtp.office365.com");
+        props.put("mail.smtp.port", "587");
+        props.put("mail.smtp.auth", "true");
+        props.put("mail.smtp.starttls.enable", "true");
+       
+      
+        
+
+
+        // Création d'une session pour l'authentification de l'expéditeur
+        Session session = Session.getDefaultInstance(props, new javax.mail.Authenticator() {
+            protected PasswordAuthentication getPasswordAuthentication() {
+                return new PasswordAuthentication(from, password);
+            }
+        });
+
+        try {
+            // Création d'un objet Message pour composer l'e-mail
+            Message message = new MimeMessage(session);
+            message.setFrom(new InternetAddress(from));
+            message.setRecipient(Message.RecipientType.TO, new InternetAddress(to));
+            message.setSubject("Test d'envoi de mail avec JavaMail");
+            message.setText("Bonjour, ceci est un test d'envoi de mail en utilisant JavaMail.");
+
+            // Envoi du message
+            Transport.send(message);
+
+            System.out.println("Le message a été envoyé avec succès.");
+
+        } catch (MessagingException e) {
+            System.out.println("Error sending email: " + e.getMessage());
+        }
+    }
+
+    @Override
+    public void Calcul_Livreur() {
+        String livreurAvecPlusGrandNombreDeCommandes = null;
+        int plusGrandNombreDeCommandes = 0;
+       String request = "SELECT id_livreur, COUNT(*) AS nombre_de_commandes FROM livraison GROUP BY id_livreur";
+        try {
+            Statement st = cnx.createStatement();
+            ResultSet rs = st.executeQuery(request);
+          
+            while(rs.next()){
+                String livreur = rs.getString("id_livreur");
+                int commandes = rs.getInt("nombre_de_commandes");
+                if (commandes > plusGrandNombreDeCommandes) {
+                 livreurAvecPlusGrandNombreDeCommandes = livreur;
+                 plusGrandNombreDeCommandes = commandes;
+    }
+                
+                //
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(LivraisonService.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        
+        if (livreurAvecPlusGrandNombreDeCommandes != null) {
+        System.out.println(livreurAvecPlusGrandNombreDeCommandes + " a le plus grand nombre de commandes : " + plusGrandNombreDeCommandes);
+    // Ajouter votre code pour attribuer un cadeau ou un badge spécial ici
+}
+    }
+}
+
+
+
+
+
+    
 
   
     
-}
+
+
+

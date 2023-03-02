@@ -13,30 +13,30 @@ import java.sql.Date;
  */
 public class Livraison {
     private int id_livraison,id_livreur;
-    private Date date_demande,date_livraison;
+    public Date date_demande;
+    private Date date_livraison;
     private String etat;
     private Troc troc;
-    private int Id_troc;
+    private int id_troc;
 
     public Livraison() {
     }
 
-    public Livraison(int id_livraison, Troc troc, int id_livreur, Date date_demande, Date date_livraison, String etat) {
+    public Livraison(int id_livraison, int id_troc , int id_livreur, Date date_demande, Date date_livraison, String etat) {
         this.id_livraison = id_livraison;
         this.id_livreur = id_livreur;
         this.date_demande = date_demande;
         this.date_livraison = date_livraison;
         this.etat = etat;
-        this.troc = troc;
+        this.id_troc = id_troc;
     }
 
-    public Livraison( int Id_troc,int id_livreur, Date date_demande, Date date_livraison, String etat) {
+    public Livraison( int id_troc,int id_livreur, Date date_demande, Date date_livraison, String etat) {
         this.id_livreur = id_livreur;
         this.date_demande = date_demande;
         this.date_livraison = date_livraison;
         this.etat = etat;
-        this.troc = troc;
-        this.Id_troc=Id_troc;
+        this.id_troc=id_troc;
     }
 
     public int getId_livraison() {
@@ -88,20 +88,22 @@ public class Livraison {
     }
 
     public int getId_troc() {
-        return Id_troc;
+        return id_troc;
     }
 
-    public void setId_troc(int Id_troc) {
-        this.Id_troc = Id_troc;
+    public void setId_troc(int id_troc) {
+        this.id_troc = id_troc;
     }
-    
-    
 
     @Override
     public String toString() {
-        return "Livraison{" + "id_livraison=" + id_livraison + ", id_livreur=" + id_livreur + ", date_demande=" + date_demande + ", date_livraison=" + date_livraison + ", etat=" + etat + ", troc=" + troc + '}';
+        return "Livraison{" + "id_livraison=" + id_livraison + ", id_troc=" + id_troc +", id_livreur=" + id_livreur + ", date_demande=" + date_demande + ", date_livraison=" + date_livraison + ", etat=" + etat + ", troc=" + troc + '}';
     }
     
+    
+
+ 
+     
     
     
     

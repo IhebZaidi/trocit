@@ -18,6 +18,8 @@ public interface LivraisonInterface {
      public void addLivraison(Livraison l);    
     //list : select
     public List<Livraison> fetchLivraisons();
+    public List<Livraison> refreshLivraison();
+
     
     //remove
     public void RemoveLivraison(int l);
@@ -29,5 +31,7 @@ public interface LivraisonInterface {
     public List<Livraison> getbyid(int id);
     
     public List<Livraison> trie();
+    
+    public void Calcul_Livreur();
     
 }

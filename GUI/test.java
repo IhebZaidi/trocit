@@ -26,7 +26,7 @@ public class test extends Application {
     @Override
     public void start(Stage primaryStage) {
           try {
-            Parent root = FXMLLoader.load(getClass().getResource("ajoutlivraison.fxml"));
+            Parent root = FXMLLoader.load(getClass().getResource("afficher.fxml"));
             
             Scene scene = new Scene(root);
             

@@ -17,6 +17,7 @@ import Models.Troc;
 import java.sql.ResultSet;
 import java.sql.Statement;
 import java.util.ArrayList;
+import java.util.Properties;
 
 
 /**
@@ -250,6 +251,11 @@ List<Troc> trocs = new ArrayList<>();
               return trocs;
 
     }
+    
+   
+    
+    
+
     
     }
     

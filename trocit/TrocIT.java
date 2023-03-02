@@ -34,28 +34,31 @@ public class TrocIT {
         t1 = new Troc(3456,2456,27305737,96458508,"uccef","ala","Ghazla","esprit","test");
         LivraisonService  test = new LivraisonService ();
         Livraison l1,l2;
-        l1 = new Livraison(1,20,date_c,date_l,"En Attente");
+        l1 = new Livraison(1,20,date_c,date_l,"en attente");
         
         
         
         //test.addLivraison(l1);
        // test.fetchLivraisons().forEach(System.out::println); 
       //  test.RemoveLivraison(6);
-         //test.modifierLivraison(l1,1);
+        // test.modifierLivraison(l1,17);
         //test.recherche("Livré").forEach(System.out::println);
         //test.getbyid(2).forEach(System.out::println);   
         //test.trie().forEach(System.out::println);
 
 
       // ps.addTroc(t);
-        //ps.fetchTrocs().forEach(System.out::println);   
+       // ps.fetchTrocs().forEach(System.out::println);   
+        
+       // test.email();
        //ps.RemoveTroc(3);
-        ps.modifierTroc(t1,19);
+        //ps.modifierTroc(t1,19);
          //ps.recherche("HaithemMeddeb").forEach(System.out::println);
         //ps.getbyid(4).forEach(System.out::println);   
         //ps.trie().forEach(System.out::println);
+        
 
-
+test.Calcul_Livreur();
 
     
     }
