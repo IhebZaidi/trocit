@@ -19,22 +19,44 @@ public class Don {
     private Date date;
     private int jeton; 
     private String nom;
+    private int id_association;
     private association association;
 
     public Don() {
     }
 
-    public Don(String produit, String image, String description, Date date, int jeton, String nom, association association) {
+    public Don(String produit, String image, String description, Date date, int jeton, String nom) {
         this.produit = produit;
         this.image = image;
         this.description = description;
         this.date = date;
         this.jeton = jeton;
         this.nom = nom;
+    }
+
+    public Don(String produit, String image, String description, Date date, int jeton, String nom, int id_association, association association) {
+        this.produit = produit;
+        this.image = image;
+        this.description = description;
+        this.date = date;
+        this.jeton = jeton;
+        this.nom = nom;
+        this.id_association = id_association;
         this.association = association;
     }
 
-    public Don(int id_don, String produit, String image, String description, Date date, int jeton, String nom, association association) {
+    public Don( String produit, String image, String description, Date date, int jeton, String nom, int id_association) {
+       
+        this.produit = produit;
+        this.image = image;
+        this.description = description;
+        this.date = date;
+        this.jeton = jeton;
+        this.nom = nom;
+        this.id_association = id_association;
+    }
+
+    public Don(int id_don, String produit, String image, String description, Date date, int jeton, String nom, int id_association, association association) {
         this.id_don = id_don;
         this.produit = produit;
         this.image = image;
@@ -42,21 +64,9 @@ public class Don {
         this.date = date;
         this.jeton = jeton;
         this.nom = nom;
+        this.id_association = id_association;
         this.association = association;
     }
-
-    public Don(String produit, String description,  String nom) {
-        this.produit = produit;
-        this.description = description;
-        this.nom = nom;
-    }
-
-    
-
-    
-
-    
-    
 
     public int getId_don() {
         return id_don;
@@ -114,6 +124,14 @@ public class Don {
         this.nom = nom;
     }
 
+    public int getId_association() {
+        return id_association;
+    }
+
+    public void setId_association(int id_association) {
+        this.id_association = id_association;
+    }
+
     public association getAssociation() {
         return association;
     }
@@ -124,8 +142,15 @@ public class Don {
 
     @Override
     public String toString() {
-        return "Don{" + "id_don=" + id_don + ", produit=" + produit + ", image=" + image + ", description=" + description + ", date=" + date + ", jeton=" + jeton + ", nom=" + nom + ", association=" + association + '}';
+        return "Don{" + "id_don=" + id_don + ", produit=" + produit + ", image=" + image + ", description=" + description + ", date=" + date + ", jeton=" + jeton + ", nom=" + nom + ", id_association=" + id_association + '}';
     }
+
+    
+   
+
+    
+
+    
     
     
 }

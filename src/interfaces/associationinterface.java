@@ -15,7 +15,8 @@ public interface associationinterface {
     
     public void ajoutAssociation(association a);
     
-  
+    public List<Integer> affichAssociationID();
+ 
     public List<association> affichAssociation();
   
    

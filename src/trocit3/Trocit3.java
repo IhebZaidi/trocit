@@ -29,7 +29,7 @@ public class Trocit3 {
         associationservice  as = new associationservice ();
         
         
-        association a  = new association( 5,"red", "125","aaaaa","vbeufdvbu","fedi");
+        association a  = new association("vert", "125","aaaaa","vbeufdvbu","fedi");
         as.ajoutAssociation(a);
        
 
@@ -37,14 +37,15 @@ public class Trocit3 {
         
        
        Date date = new Date(22,2,5);
-        Don d1  = new Don( "vvvv", "125","aaaaa",date,5,"fedi",a);
-        Don d2 = new Don( "ffff", "145","bbbbb",date,0,"iheb",a);
+        //Don d1  = new Don( "iheb", "125","aaaaa",date,5,"fedi",19);
+        //Don d2 = new Don( "hhhhh", "145","bbbbb",date,0,"iheb",a);
         
         
        
        
-        ds.ajoutDon(d1);
-        ds.ajoutDon(d2);
+        //ds.ajoutDon(d1 );
+        
+        //ds.ajoutDon(d2 );
              
         
         /* System.out.println("-----list des dons-----");

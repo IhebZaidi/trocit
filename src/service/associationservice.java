@@ -34,10 +34,13 @@ public class associationservice implements associationinterface{
         try {
             PreparedStatement as = cnx.prepareStatement(req); 
             as.setString(1, a.getNom());
-            as.setString(2, a.getImage());
-            as.setString(3, a.getAdresse());
-            as.setString(4, a.getMetier());
-            as.setString(5, a.getResponsable());
+            as.setString(2, a.getResponsable());
+            as.setString(3, a.getMetier());
+            as.setString(4, a.getAdresse());
+            as.setString(5, a.getImage());
+            
+          
+            
            
             
             
@@ -59,6 +62,7 @@ public class associationservice implements associationinterface{
             ResultSet rs = st.executeQuery(request);
             while(rs.next()){
                 association a = new association();
+                a.setId(rs.getInt("id"));
                 a.setNom(rs.getString("nom"));
                 a.setImage(rs.getString("image"));
                 a.setAdresse(rs.getString("adresse"));
@@ -190,6 +194,27 @@ public class associationservice implements associationinterface{
                 System.out.println(ex.getMessage());
     }
     }
+
+    @Override
+    public List<Integer> affichAssociationID() {
+  
+            Connection cnx = Connexion.getInstance().getCnx();
+        List<Integer> listeasso = new ArrayList<>();    
+            try {
+                String req = "SELECT id FROM association";
+                Statement st = cnx.createStatement();
+                ResultSet rs = st.executeQuery(req);
+                while(rs.next()){
+                    listeasso.add(rs.getInt(1));
+              }
+             
+        }
+             catch (SQLException ex) {
+            Logger.getLogger(associationservice.class.getName()).log(Level.SEVERE, null, ex);
+             }
+        return listeasso;  
+    }
     
     
 }
+

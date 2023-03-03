@@ -5,23 +5,11 @@
         <group>
             <file>file:/C:/Users/barranihamza/Documents/NetBeansProjects/trocit3/src/trocit3/Trocit3.java</file>
             <file>file:/C:/Users/barranihamza/Documents/NetBeansProjects/trocit3/src/models/Don.java</file>
+            <file>file:/C:/Users/barranihamza/Documents/NetBeansProjects/trocit3/src/controller/ItemController.java</file>
             <file>file:/C:/Users/barranihamza/Documents/NetBeansProjects/trocit3/src/controller/AjoutController.java</file>
-            <file>file:/C:/Users/barranihamza/Documents/NetBeansProjects/trocit3/src/controller/SupprimeController.java</file>
-            <file>file:/C:/Users/barranihamza/Documents/NetBeansProjects/trocit3/src/interfaces/doninterface.java</file>
-            <file>file:/C:/Users/barranihamza/Documents/NetBeansProjects/trocit3/src/gui/supprime.fxml</file>
-            <file>file:/C:/Users/barranihamza/Documents/NetBeansProjects/trocit3/src/gui/ajoutasso.fxml</file>
-            <file>file:/C:/Users/barranihamza/Documents/NetBeansProjects/trocit3/src/gui/modif.fxml</file>
-            <file>file:/C:/Users/barranihamza/Documents/NetBeansProjects/trocit3/src/gui/ajout.fxml</file>
-            <file>file:/C:/Users/barranihamza/Documents/NetBeansProjects/trocit3/src/controller/AjoutassoController.java</file>
-            <file>file:/C:/Users/barranihamza/Documents/NetBeansProjects/trocit3/src/interfaces/associationinterface.java</file>
-            <file>file:/C:/Users/barranihamza/Documents/NetBeansProjects/trocit3/src/service/associationservice.java</file>
-            <file>file:/C:/Users/barranihamza/Documents/NetBeansProjects/trocit3/src/utilities/Connexion.java</file>
-            <file>file:/C:/Users/barranihamza/Documents/NetBeansProjects/trocit3/src/gui/affiche.fxml</file>
-            <file>file:/C:/Users/barranihamza/Documents/NetBeansProjects/trocit3/src/controller/AfficheController.java</file>
-            <file>file:/C:/Users/barranihamza/Documents/NetBeansProjects/trocit3/src/service/Donservice.java</file>
-            <file>file:/C:/Users/barranihamza/Documents/NetBeansProjects/trocit3/src/controller/ModifController.java</file>
+            <file>file:/C:/Users/barranihamza/Documents/NetBeansProjects/trocit3/src/controller/MarketController.java</file>
+            <file>file:/C:/Users/barranihamza/Documents/NetBeansProjects/trocit3/src/views/market.fxml</file>
             <file>file:/C:/Users/barranihamza/Documents/NetBeansProjects/trocit3/src/trocit3/NewFXMainajout.java</file>
-            <file>file:/C:/Users/barranihamza/Documents/NetBeansProjects/trocit3/src/models/association.java</file>
         </group>
     </open-files>
 </project-private>

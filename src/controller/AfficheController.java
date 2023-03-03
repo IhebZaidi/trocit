@@ -17,9 +17,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.control.ListView;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
@@ -33,68 +31,54 @@ import service.associationservice;
  */
 public class AfficheController implements Initializable {
     
-    @FXML
-    private TableView<association> afficher;
+     @FXML
+    private ListView<association> listeview;
+     public static int k;
     
-    @FXML
-    private TableColumn<association, String> nom;
-    @FXML
-    private TableColumn<association, String> adresse;
-    @FXML
-    private TableColumn<association, String> metier;
-    @FXML
-    private TableColumn<association, String> image;
-    @FXML
-    private TableColumn<association, String> responsable;
-
-    /**
-     * Initializes the controller class.
-     */
+    associationservice as = new associationservice(); 
+    List<association> listassociation;
+    
+    private final ObservableList<String> data = FXCollections.observableArrayList();
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        
-        associationservice as = new associationservice(); 
-        List<association> listassociation;
-        listassociation = as.affichAssociation();
-        ObservableList<association> liste = FXCollections.observableList(listassociation);
-      
-        
-        nom.setCellValueFactory(new PropertyValueFactory<>("nom"));
-        adresse.setCellValueFactory(new PropertyValueFactory<>("adresse"));
-        metier.setCellValueFactory(new PropertyValueFactory<>("metier"));
-        image.setCellValueFactory(new PropertyValueFactory<>("image"));
-        responsable.setCellValueFactory(new PropertyValueFactory<>("responsable"));
-
-
-       
-        afficher.setItems(liste);
+        List<association> listDon = as.affichAssociation();
+        listeview.getItems().clear();
+        listeview.getItems().addAll(listDon);
     }    
 
-
-   
-
+    
+      
     @FXML
     private void supprime(MouseEvent event) {
         
-        try {
-            Parent root = FXMLLoader.load(getClass().getResource("../gui/supprime.fxml"));
-            
-            Scene scene = new Scene(root);
-            Stage stage = new Stage();
-            stage.setScene(scene);
-            stage.initStyle(StageStyle.UTILITY);
-            stage.show();
-        } catch (IOException ex) {
-            System.out.println(ex.getMessage());
-        }
+        int selectedIndex = listeview.getSelectionModel().getSelectedIndex();
         
+        if (selectedIndex >= 0) {
+            association r = listeview.getSelectionModel().getSelectedItem();
+             k=r.getId();
+             System.out.println(r.getId());
+       associationservice ass = new associationservice();
+        
+      
+        association a = new association();
+    
+         ass.supprimeAssociation(k);
+        System.out.println("Done!");
+    }
     }
 
     
 
     @FXML
     private void modif(MouseEvent event) {
+            
+        int selectedIndex = listeview.getSelectionModel().getSelectedIndex();
         
+        if (selectedIndex >= 0) {
+            association r = listeview.getSelectionModel().getSelectedItem();
+             k=r.getId();
+             System.out.println(r.getId());
+
         try {
             Parent root = FXMLLoader.load(getClass().getResource("../gui/modif.fxml"));
             
@@ -108,6 +92,50 @@ public class AfficheController implements Initializable {
         }
     }
     }
+
+    @FXML
+    private void ajout(MouseEvent event) {
+        
+        try {
+            Parent root = FXMLLoader.load(getClass().getResource("../gui/ajoutasso.fxml"));
+            
+            Scene scene = new Scene(root);
+            Stage stage = new Stage();
+            stage.setScene(scene);
+            stage.initStyle(StageStyle.UTILITY);
+            stage.show();
+        } catch (IOException ex) {
+            System.out.println(ex.getMessage());
+        }
+    }
+
+    @FXML
+    private void ajoutDon(ActionEvent event) {
+        
+        int selectedIndex = listeview.getSelectionModel().getSelectedIndex();
+        
+        if (selectedIndex >= 0) {
+            association r = listeview.getSelectionModel().getSelectedItem();
+             k=r.getId();
+            
+            System.out.println(r.getId());
+          try {
+            Parent root = FXMLLoader.load(getClass().getResource("../gui/ajout.fxml"));
+            
+            Scene scene = new Scene(root);
+            Stage stage = new Stage();
+            stage.setScene(scene);
+            stage.initStyle(StageStyle.UTILITY);
+            stage.show();
+        } catch (IOException ex) {
+            System.out.println(ex.getMessage());
+        }
+        
+         
+    }
+    }
+    }
+    
 
     
     

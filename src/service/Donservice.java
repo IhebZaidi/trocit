@@ -31,9 +31,11 @@ public class Donservice implements doninterface{
     @Override
     public void ajoutDon(Don d) {
         
-        String req;
-        req = "INSERT INTO `don`(`produit`, `image`, `description`, `date`, `jeton` , `nom`, `id`) VALUES (?,?,?,?,?,?,?)";
+        
+       String req = "INSERT INTO `don`(`produit`, `image`, `description`, `date`, `jeton` , `nom`,`id_association`) VALUES (?,?,?,?,?,?,?)";
+        
         try {
+          
             PreparedStatement ps = cnx.prepareStatement(req); 
             ps.setString(1, d.getProduit());
             ps.setString(2, d.getImage());
@@ -41,7 +43,7 @@ public class Donservice implements doninterface{
             ps.setDate(4, d.getDate());
             ps.setInt(5, d.getJeton());
             ps.setString(6, d.getNom());
-            ps.setInt(7, d.getAssociation().getId());
+            ps.setInt(7, d.getId_association());
             
             
             
@@ -64,13 +66,14 @@ public class Donservice implements doninterface{
             ResultSet rs = st.executeQuery(request);
             while(rs.next()){
                 Don d = new Don();
+                d.setId_don(rs.getInt("id"));
                 d.setProduit(rs.getString("produit"));
                 d.setImage(rs.getString("image"));
                 d.setDescription(rs.getString("description"));
                 d.setJeton(rs.getInt("jeton"));
                 d.setNom(rs.getString("nom"));
                 d.setDate(rs.getDate("date"));
-                
+                d.setId_association(rs.getInt("Id_association"));                
 
                 //
                 dons.add(d);
@@ -174,7 +177,7 @@ public class Donservice implements doninterface{
     @Override
     public void supprimeDon(int x) {
         
-        String req = "DELETE FROM `don` WHERE id_don='"+x+"'";
+        String req = "DELETE FROM `don` WHERE id='"+x+"'";
          try {
             ste = cnx.prepareStatement(req);
             ste.executeUpdate(req);
@@ -189,7 +192,7 @@ public class Donservice implements doninterface{
         
         try {
             String req ; 
-            req = "UPDATE `don` SET `produit`=?,`nom`=?,`image`=?,`description`=?,`jeton`=?,`date`=?,`id`  WHERE id_don='"+x+"'";
+            req = "UPDATE `don` SET `produit`=?,`nom`=?,`image`=?,`description`=?,`jeton`=?,`date`=?,`id_association`=?  WHERE id='"+x+"'";
             PreparedStatement ps = cnx.prepareStatement(req);
             ps.setString(1, d.getProduit());
             ps.setString(2, d.getNom());
@@ -197,7 +200,7 @@ public class Donservice implements doninterface{
             ps.setString(4, d.getDescription());
             ps.setInt(5, d.getJeton());
             ps.setDate(6, d.getDate());
-            ps.setInt(7, d.getAssociation().getId());
+            ps.setInt(7, d.getId_association());
 
            
 

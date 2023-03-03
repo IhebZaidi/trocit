@@ -5,6 +5,7 @@
  */
 package controller;
 
+import static controller.AfficheController.k;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
@@ -22,8 +23,7 @@ import service.associationservice;
  */
 public class ModifController implements Initializable {
     
-    @FXML
-    private TextField id;
+    
     @FXML
     private TextField nom;
     @FXML
@@ -44,25 +44,17 @@ public class ModifController implements Initializable {
     @FXML
     private void modif(ActionEvent event) {
         
-		//DateTimeFormatter dtf= DateTimeFormatter.ofPattern("yyyy/mm/dd hh:mm");
-		if ( id.getText().isEmpty()){
-
-			Alert al = new Alert(Alert.AlertType.INFORMATION);
-			al.setTitle("Controle de saisie");
-			al.setHeaderText("Erreur de saisie !");
-			al.setContentText("Entrer l'ID et les champs qui veut modifier !");
-			al.show();
-		}else
+		
                 
                 {
 			//ID est un auto incremente il ne sera pas utulise dans la requete d'ajout
 			associationservice  as = new associationservice ();
                         
-                        association a = new association((id.getText()),nom.getText(),adresse.getText(),metier.getText(),responsable.getText());
+                        association a = new association(nom.getText(),"ggg",adresse.getText(),metier.getText(),responsable.getText());
                 
                 
 
-                        as.modifierAssociation(a,Integer.valueOf(id.getText()));
+                        as.modifierAssociation(a,k);
 
 		}
     }

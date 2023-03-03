@@ -5,6 +5,7 @@
  */
 package controller;
 
+import static controller.AfficheController.k;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
@@ -18,6 +19,10 @@ import models.association;
 import service.Donservice;
 import java.sql.Date;
 import java.time.LocalDate;
+import java.util.List;
+import javafx.scene.control.ChoiceBox;
+import service.associationservice;
+
 
 /**
  * FXML Controller class
@@ -25,6 +30,7 @@ import java.time.LocalDate;
  * @author barranihamza
  */
 public class AjoutController implements Initializable {
+    
 
     @FXML
     private TextField nom;
@@ -39,8 +45,11 @@ public class AjoutController implements Initializable {
     
     
      
-    @FXML
-    private Button valider;
+   
+    
+    
+    associationservice  as = new associationservice ();
+
 
 
     
@@ -50,7 +59,8 @@ public class AjoutController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+        
+        
     }    
 
     @FXML
@@ -68,9 +78,9 @@ public class AjoutController implements Initializable {
                 
                 {
 			//ID est un auto incremente il ne sera pas utulise dans la requete d'ajout
-                        association a  = new association( 5,"red", "125","aaaaa","vbeufdvbu","fedi");
-                        Don d = new Don(produit.getText(),"ggg",description.getText(),Date.valueOf(localDate),Integer.valueOf(jeton.getText()),nom.getText(),a);     
                         Donservice ds = new Donservice();
+                        Don d = new Don ((nom.getText()),(produit.getText()),(description.getText()),(Date.valueOf(localDate)),(Integer.valueOf(jeton.getText())),"gggg",k);
+                        
 
                         ds.ajoutDon(d);
                         System.out.println("Done!");

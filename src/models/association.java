@@ -30,6 +30,13 @@ public class association {
         this.responsable = responsable;
     }
 
+    public association(String nom, String adresse, String image, String responsable) {
+        this.nom = nom;
+        this.adresse = adresse;
+        this.image = image;
+        this.responsable = responsable;
+    }
+
     public association(int id, String nom, String adresse, String metier, String image, String responsable) {
         this.id = id;
         this.nom = nom;
@@ -91,6 +98,8 @@ public class association {
     public String toString() {
         return "association{" + "id=" + id + ", nom=" + nom + ", adresse=" + adresse + ", metier=" + metier + ", image=" + image + ", responsable=" + responsable + '}';
     }
+
+    
     
     
 }
