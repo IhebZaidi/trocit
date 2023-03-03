@@ -14,7 +14,7 @@ public interface Userinterface {
     
      
     
-    public void ajouteruser(User p );
+    public void ajouteruser(User p);
     
     public List<User> afficheruser();
     
@@ -28,6 +28,6 @@ public interface Userinterface {
     
     public void modifieruser(User p , int x) ;
     public int Login(String email,String password);
-   
+   public void sendsms(int x);
     
 }

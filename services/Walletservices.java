@@ -27,7 +27,9 @@ public class Walletservices implements Walletinterface  {
     @Override
     public void ajouterwallet(Wallet w) {
         String req;
+        
         req = "INSERT INTO `wallet`(`nb_jeton`, `nb_transaction`, `date_transaction`) VALUES (?,?,?)";
+        
         try {
             PreparedStatement ps = cnx.prepareStatement(req);
             ps.setInt(1, w.getNb_jeton());
@@ -82,11 +84,11 @@ public class Walletservices implements Walletinterface  {
     public void modifierwallet(Wallet w, int x) {
         try {
             String req ; 
-            req = "UPDATE `wallet` SET `nb_jeton`=?,`nb_transaction`=?,`date_transaction`=?  WHERE id_wallet='"+x+"'";
+            req = "UPDATE `wallet` SET `nb_jeton`=? WHERE id_wallet='"+x+"'";
             PreparedStatement ps = cnx.prepareStatement(req);
             ps.setInt(1, w.getNb_jeton());
-            ps.setInt(2, w.getNb_transaction());
-             ps.setString(3, w.getDate_transaction());
+            //ps.setInt(2, w.getNb_transaction());
+            // ps.setString(3, w.getDate_transaction());
          
             ps.executeUpdate();
             System.out.println("wallet est modifié");
@@ -152,5 +154,9 @@ public class Walletservices implements Walletinterface  {
        
     }
 
+    
+    
+    
+    
   
 }

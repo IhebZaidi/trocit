@@ -13,8 +13,8 @@
 <AnchorPane id="AnchorPane" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.WelcomeController">
    <children>
       <VBox prefHeight="600.0" prefWidth="400.0" style="-fx-background-color: #6DD100;" />
-      <TextField fx:id="email" layoutX="506.0" layoutY="227.0" prefHeight="26.0" prefWidth="214.0" promptText="Email" />
-      <PasswordField fx:id="password" layoutX="506.0" layoutY="283.0" prefHeight="26.0" prefWidth="214.0" promptText="Password" />
+      <TextField fx:id="email" layoutX="506.0" layoutY="190.0" prefHeight="26.0" prefWidth="214.0" promptText="Email" />
+      <PasswordField fx:id="password" layoutX="506.0" layoutY="246.0" prefHeight="26.0" prefWidth="214.0" promptText="Password" />
       <Button fx:id="login" layoutX="506.0" layoutY="391.0" mnemonicParsing="false" onAction="#login" prefHeight="40.0" prefWidth="214.0" style="-fx-background-color: #6DD100;" text="Log in" textFill="#efe4e4">
          <font>
             <Font name="Arial Bold" size="18.0" />
@@ -23,11 +23,6 @@
       <Label layoutX="506.0" layoutY="53.0" prefHeight="70.0" prefWidth="163.0" text="Welcome Back" textFill="#6dd100">
          <font>
             <Font name="Arial Black" size="18.0" />
-         </font>
-      </Label>
-      <Label layoutX="617.0" layoutY="337.0" prefHeight="18.0" prefWidth="103.0" text="Forget password ?" textFill="#6dd100">
-         <font>
-            <Font name="Arial Black" size="10.0" />
          </font>
       </Label>
       <Label layoutX="539.0" layoutY="485.0" prefHeight="22.0" prefWidth="94.0" text="New user ?" textFill="#6dd100">
@@ -46,5 +41,6 @@
             <Image url="@../img/logo%201.png" />
          </image>
       </ImageView>
+      <Button fx:id="forget" layoutX="543.0" layoutY="331.0" mnemonicParsing="false" onAction="#forget" prefHeight="26.0" prefWidth="142.0" style="-fx-background-color: #6DD100;" text="Forget Password" textFill="WHITE" />
    </children>
 </AnchorPane>

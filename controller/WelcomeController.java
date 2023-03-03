@@ -32,6 +32,7 @@ import services.Userservices;
  */
 public class WelcomeController implements Initializable {
 public static User v = new User();
+public static String az;
     
     @FXML
     private TextField email;
@@ -39,9 +40,11 @@ public static User v = new User();
     private TextField password;
     
     @FXML
-    private Button signup; 
+    private Button login; 
     @FXML
-    private Button login;
+    private Button signup;
+    @FXML
+    private Button forget;
     
     
     
@@ -73,6 +76,11 @@ public static User v = new User();
             
             
     }
+    
+    
+    
+    
+    
 
     @FXML
     private void login(ActionEvent event) throws IOException {
@@ -81,22 +89,35 @@ public static User v = new User();
        
         Userservices GS = new Userservices();
         int id;
-        
+        int id1;
+        id1=GS.Login1(email.getText().toString(), password.getText().toString());
         id = GS.Login(email.getText().toString(), password.getText().toString());
+        
         if (id!= (-1)){
             v = GS.getbyemail_user(email.getText().toString());
-            Parent root2 = FXMLLoader.load(getClass().getResource("../gui/profile.fxml"));
+            Parent root2 = FXMLLoader.load(getClass().getResource("../views/market.fxml"));
             Scene scene2 = new Scene(root2);
             Stage stage2;
             stage2 = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage2.setScene(scene2);
             stage2.show(); 
-        
+        //az=email.getText();
         
         
         }
         
+         if (id1!= (-1)){
+            v = GS.getbyemail_user(email.getText().toString());
+            Parent root2 = FXMLLoader.load(getClass().getResource("../sample/sample.fxml"));
+            Scene scene2 = new Scene(root2);
+            Stage stage2;
+            stage2 = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage2.setScene(scene2);
+            stage2.show(); 
+            az=email.getText();
         
+        
+        }
         
         
         else{
@@ -108,6 +129,26 @@ public static User v = new User();
        }
        
         }
+
+    @FXML
+    private void forget(ActionEvent event) {
+        
+        if (email.getText().isEmpty()   ) {
+        // Alert user to fill in all fields
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Erreur");
+        alert.setHeaderText(null);
+        alert.setContentText("Veuillez entrez votre mail");
+        alert.showAndWait();
+        return;
+    }
+        
+         Userservices GS = new Userservices();
+        
+           GS.Mdp_Oublie(email.getText().toString()); 
+        
+    }
+
         
         
     

@@ -4,18 +4,29 @@
  */
 package controller;
 
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.RadioButton;
 
 import javafx.scene.control.TextField;
+import javafx.scene.control.ToggleGroup;
+import javafx.stage.Stage;
 import models.User;
 import models.Wallet;
 import services.Userservices;
@@ -53,8 +64,18 @@ public class InscrirController implements Initializable {
     private Button ajouter;
     @FXML
     private TextField ConfirmPassword;
-           
+  
     
+    
+    User t =new User();
+    @FXML
+    private RadioButton homme;
+    @FXML
+    private ToggleGroup sexe;
+    @FXML
+    private RadioButton femme;
+    @FXML
+    private ComboBox<String> comb;
 
     /**
      * Initializes the controller class.
@@ -62,12 +83,46 @@ public class InscrirController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
+        
+        ObservableList<String> list = FXCollections.observableArrayList("troqeur","livreur","admin");
+        comb.setItems(list);
+        
     }    
-    
+        @FXML
+    private void Select(ActionEvent event) {
+        String s = comb.getSelectionModel().getSelectedItem().toString();
+       // label.setText(s);
+    }
+
+  public  String genree;
+
+    @FXML
+    private void getsexe(ActionEvent event) {
+           if(homme.isSelected()){
+       genree="homme";
+   }
+   else if(femme.isSelected()){
+      genree="femme";
+   }
+    }
+     
   
     
     @FXML
-    private void ajouter(ActionEvent event) {
+    private void ajouter(ActionEvent event) throws IOException {
+        if (nom.getText().isEmpty() || prenom.getText().isEmpty() || 
+            comb.getValue() == null || email.getText().isEmpty()||
+            password.getText().isEmpty() || ConfirmPassword.getText().isEmpty() || numero.getText().isEmpty()  || adresse.getText().isEmpty()  ) {
+        // Alert user to fill in all fields
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Erreur");
+        alert.setHeaderText(null);
+        alert.setContentText("Veuillez remplir tous les champs!");
+        alert.showAndWait();
+        return;
+    }
+        String s="";
+        s=(String) comb.getValue();
         String resProd1 = nom.getText();
         String resProd2 = prenom.getText();
         int resNom1 = Integer.valueOf(numero.getText());
@@ -75,14 +130,16 @@ public class InscrirController implements Initializable {
         String resNum1 = adresse.getText();
         String resNum2= password.getText();
         String resNum4= ConfirmPassword.getText();
-        String resAdress1 = genre.getText();
-        String resAdress2 = role.getText();
+        String resAdress1 = genree;
+        String resAdress2 = s;
         
         if(password.getText().toString().equals(ConfirmPassword.getText().toString())){
         
         Userservices pcd = new Userservices();
         Walletservices  ws = new Walletservices ();
-        Wallet w5 = new Wallet(2,100,1,"20/01/2023");
+        Wallet w5 = new Wallet(25,100,1,"20/01/2023");
+        
+        
         User t = new User(resProd1,resProd2,resNom1,resNom2,resNum1,resNum2,resAdress1,resAdress2,w5);
                  if (pcd.test_used_email(t)) {  pcd.ajouteruser(t);}
                  else {
@@ -94,7 +151,12 @@ public class InscrirController implements Initializable {
                  }
       
         System.out.println("Done!");
-        
+        Parent root2 = FXMLLoader.load(getClass().getResource("../gui/welcome.fxml"));
+            Scene scene2 = new Scene(root2);
+            Stage stage2;
+            stage2 = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage2.setScene(scene2);
+            stage2.show(); 
         
         }
         else {
@@ -114,7 +176,8 @@ public class InscrirController implements Initializable {
         
         
     }
-    
+
+
     
     
     
