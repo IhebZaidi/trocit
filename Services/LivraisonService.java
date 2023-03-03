@@ -19,14 +19,7 @@ import java.util.List;
 import java.util.Properties;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import javax.mail.Authenticator;
-import javax.mail.Message;
-import javax.mail.MessagingException;
-import javax.mail.PasswordAuthentication;
-import javax.mail.Session;
-import javax.mail.Transport;
-import javax.mail.internet.InternetAddress;
-import javax.mail.internet.MimeMessage;
+
 /**
  *
  * @author Youssef
@@ -256,7 +249,7 @@ List<Livraison> livraisons = new ArrayList<>();
 
 
         // Création d'une session pour l'authentification de l'expéditeur
-        Session session = Session.getDefaultInstance(props, new javax.mail.Authenticator() {
+       /* Session session = Session.getDefaultInstance(props, new javax.mail.Authenticator() {
             protected PasswordAuthentication getPasswordAuthentication() {
                 return new PasswordAuthentication(from, password);
             }
@@ -278,6 +271,7 @@ List<Livraison> livraisons = new ArrayList<>();
         } catch (MessagingException e) {
             System.out.println("Error sending email: " + e.getMessage());
         }
+*/
     }
 
     @Override

@@ -5,6 +5,8 @@
  */
 package Controller;
 
+import static Controller.AfficherLivraisonController.livraison;
+import static Controller.AfficherLivraisonController.x;
 import Models.Livraison;
 import Services.LivraisonService;
 import gui.MyListener1;
@@ -14,6 +16,8 @@ import java.sql.Date;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -34,6 +38,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 
 /**
  * FXML Controller class
@@ -84,6 +89,8 @@ public class LivraisonsController implements Initializable { @FXML
     private Pagination pagination;
     @FXML
     private Label id_livraison;
+    @FXML
+    private Button modifier;
 
     private List<Livraison> getData() {
         List<Livraison> fruits = new ArrayList<>();
@@ -114,7 +121,8 @@ public class LivraisonsController implements Initializable { @FXML
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        fruits.addAll(getData());
+        
+fruits.addAll(getData());
         if (fruits.size() > 0) {
             setChosenFruit(fruits.get(0));
             myListener = new MyListener1() {
@@ -152,21 +160,24 @@ public class LivraisonsController implements Initializable { @FXML
                 grid.setMinHeight(Region.USE_COMPUTED_SIZE);
                 grid.setPrefHeight(Region.USE_COMPUTED_SIZE);
                 grid.setMaxHeight(Region.USE_PREF_SIZE);
+                
 
                 GridPane.setMargin(anchorPane, new Insets(10));
             }
         } catch (IOException e) {
             e.printStackTrace();
         }
+         
     }
 
     @FXML
     private void supprimer(ActionEvent event) {
         
         gs.RemoveLivraison(Integer.valueOf(id_livraison.getText()));
+        fruits = getData();
+        refreshGrid();
         
         
-       
     }
 
     @FXML
@@ -180,5 +191,69 @@ public class LivraisonsController implements Initializable { @FXML
             stage7.show(); 
         
     }
+
+    @FXML
+    private void modifier(ActionEvent event) {
+        
+         FXMLLoader loader = new FXMLLoader ();
+                            loader.setLocation(getClass().getResource("../GUI/modifLivraison.fxml"));
+                            try {
+                                loader.load();
+                            } catch (IOException ex) {
+                                Logger.getLogger(AfficherController.class.getName()).log(Level.SEVERE, null, ex);
+                            }
+                            
+                            ModifLivraisonController ModifLivraisonController = loader.getController();
+                            ModifLivraisonController.setUpdate(true);
+                            ModifLivraisonController.setTextField(id_troc.getText(),id_livreur.getText(),etat.getText());
+                            Parent parent = loader.getRoot();
+                            Stage stage = new Stage();
+                            stage.setScene(new Scene(parent));
+                            stage.initStyle(StageStyle.UTILITY);
+                            stage.show();
+                            x = Integer.valueOf(id_livraison.getText());
+    }
+    
+    
+   private void refreshGrid() {
+    // Effacer toutes les lignes actuelles de la grille
+    grid.getChildren().clear();
+    grid.getRowConstraints().clear();
+    // Regénérer la grille avec les données mises à jour
+    int column = 0;
+    int row = 1;
+    try {
+        for (int i = 0; i < fruits.size(); i++) {
+            FXMLLoader fxmlLoader = new FXMLLoader();
+            fxmlLoader.setLocation(getClass().getResource("../views/livraisonItem.fxml"));
+            AnchorPane anchorPane = fxmlLoader.load();
+
+            LivraisonItemController livraisonitemController = fxmlLoader.getController();
+            livraisonitemController.setData(fruits.get(i),myListener);
+
+            if (column == 3) {
+                column = 0;
+                row++;
+            }
+
+            grid.add(anchorPane, column++, row); //(child,column,row)
+            //set grid width
+            grid.setMinWidth(Region.USE_COMPUTED_SIZE);
+            grid.setPrefWidth(Region.USE_COMPUTED_SIZE);
+            grid.setMaxWidth(Region.USE_PREF_SIZE);
+
+            //set grid height
+            grid.setMinHeight(Region.USE_COMPUTED_SIZE);
+            grid.setPrefHeight(Region.USE_COMPUTED_SIZE);
+            grid.setMaxHeight(Region.USE_PREF_SIZE);
+
+            GridPane.setMargin(anchorPane, new Insets(10));
+        }
+    } catch (IOException e) {
+        e.printStackTrace();
+    }
+}
+
+           
 
 }

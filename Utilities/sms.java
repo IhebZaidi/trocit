@@ -17,7 +17,7 @@ public class sms {
     public static final String ACCOUNT_SID = "REMOVED";
     public static final String AUTH_TOKEN = "REMOVED";
 
-    public static void sendsms() {
+    public static void sendsms(){
         Twilio.init(ACCOUNT_SID, AUTH_TOKEN);
         Message message = Message.creator(
                 new PhoneNumber("+21600000000"),
@@ -28,4 +28,3 @@ public class sms {
         System.out.println(message.getSid());
     }
 }
-

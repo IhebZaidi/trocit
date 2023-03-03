@@ -33,6 +33,7 @@ public class testlivraisonnewaffichage extends Application {
             primaryStage.setTitle("Hello World!");
             primaryStage.setScene(scene);
             primaryStage.show();
+            
         } catch (IOException ex) {
             System.out.println(ex.getMessage());
         }
