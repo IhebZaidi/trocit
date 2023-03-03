@@ -30,7 +30,7 @@ public class AffichageMain extends Application {
         try {
             
             Parent root = FXMLLoader.load(getClass().getResource("application.fxml"));
-            Scene scene = new Scene(root, 820,450);
+            Scene scene = new Scene(root, 865,470);
             
             primaryStage.setTitle("Trocit");
             primaryStage.setScene(scene);

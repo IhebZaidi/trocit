@@ -95,11 +95,11 @@ public class offreService implements OffreInterface {
                 Offre o1  = new Offre();
                // Categorie c = new Categorie();   
               
-                o1.setId(rs.getInt(1));
+              /*  o1.setId(rs.getInt(1));
                 o1.setTitre(rs.getString(2));
                 o1.setType(rs.getString(3));
                 o1.setDescription(rs.getString(4));
-                o1.setDate(rs.getDate(5));
+                o1.setDate(rs.getDate(5));*/
              //   o1.getCategorie().setNom(rs.getString(6));
                o1= ajouteroffre(rs); 
                 o.add(o1);

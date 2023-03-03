@@ -20,7 +20,7 @@ import services.categorieService;
 import java.sql.Date;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
-
+import services.clickService;
 import javafx.application.Application;
 import java.io.File;
 import java.net.URL;
@@ -41,7 +41,7 @@ public class Trocit {
     
     public static void main(String[] args) {
  
-        Date a = new Date(2020-1900,11-1,10);
+      /*  Date a = new Date(2020-1900,11-1,10);
        Categorie c = new Categorie("wa","testtest");  
        categorieService c1 = new categorieService(); 
        c1.ajouterCategorie(c);
@@ -51,13 +51,16 @@ public class Trocit {
      offreService o2 = new offreService(); 
      // o2.ajouterOffre(o,c);
         System.out.println(o2.afficherOffre());
-        
+      */  
+        clickService css = new clickService();
+        css.ajouterClick(17,1);
+        System.out.println(css.checkClick(11, 1));
         
        //o2.modifierOffre(1, "date", "1945-09-02");
        //System.out.println(o2.trierOffre());
        // System.out.println(o2.afficherOffre());
      // Offre o2 = new Offre("rgh","bien","description22","1990-12-3");
-    System.out.println(c1.afficherCategorie());
+    //System.out.println(c1.afficherCategorie());
 
 
      //   System.out.println(a);

@@ -27,7 +27,13 @@ import services.offreService;
 import models.Offre;
 import models.Categorie; 
 import services.categorieService;
-
+import javafx.scene.input.MouseEvent;
+import javafx.event.EventHandler;
+import javafx.animation.PauseTransition;
+import javafx.event.EventHandler;
+import javafx.scene.input.MouseEvent;
+import javafx.util.Duration;
+import services.clickService;
 /**
  * FXML Controller class
  *
@@ -83,6 +89,7 @@ public class ApplicationController implements Initializable {
     private TextField TFnomCategorie;
     categorieService cs = new categorieService(); 
     offreService os = new offreService();
+    clickService click = new clickService(); 
     
 
     /**
@@ -256,12 +263,38 @@ public class ApplicationController implements Initializable {
     @FXML
     private void afficher(ActionEvent event) {
         Offre o = new Offre(); 
-         
+        int userid=1; 
         List<Offre> listoffre = os.afficherOffre();
         ObservableList<Offre> liste = FXCollections.observableList(listoffre);
         listviewOffre.setItems(liste);
-        
+        listviewOffre.setOnMouseClicked(new EventHandler<MouseEvent>() {
+// metier 
+    public void handle(MouseEvent event) {
+        Offre offreSelected = listviewOffre.getSelectionModel().getSelectedItem();
+         if (offreSelected!= null) {
+            PauseTransition pause = new PauseTransition(Duration.seconds(5));
+            pause.setOnFinished(new EventHandler<ActionEvent>() {
+                
+                public void handle(ActionEvent event) {
+                    if (listviewOffre.getSelectionModel().getSelectedItem() == offreSelected) {
+                        //listView.getSelectionModel().clearSelection();
+                        if (!click.checkClick(offreSelected.getId(), userid)){
+                            click.ajouterClick(offreSelected.getId(), userid);
+                        }
+                        System.out.println(offreSelected);
+                        //System.out.println();
+                    }
+                }
+            });
+            pause.play();
+            
     }
+    }
+    });
+}
+                
+
+    
 
     @FXML
     private void ajouterCategorie(ActionEvent event) {
