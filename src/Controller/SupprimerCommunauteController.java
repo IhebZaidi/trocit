@@ -3,12 +3,10 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package GUI;
+package Controller;
 
-import Models.Club;
-import Services.ClubServices;
+import Services.CommunauteServices;
 import java.net.URL;
-import java.sql.Date;
 import java.time.LocalDate;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
@@ -22,18 +20,8 @@ import javafx.scene.control.TextField;
  *
  * @author Iheb
  */
-public class ModifierClubController implements Initializable {
+public class SupprimerCommunauteController implements Initializable {
 
-    @FXML
-    private TextField Club_name;
-    @FXML
-    private TextField Manager_name;
-    @FXML
-    private TextField Capacity;
-    @FXML
-    private TextField Location;
-    @FXML
-    private TextField Id_communaute;
     @FXML
     private TextField Id;
 
@@ -46,26 +34,29 @@ public class ModifierClubController implements Initializable {
     }    
 
     @FXML
-    private void Modifier(ActionEvent event) {
-            LocalDate localDate = LocalDate.now();
+    private void Supprimer(ActionEvent event) {
+        LocalDate localDate = LocalDate.now();
 		//DateTimeFormatter dtf= DateTimeFormatter.ofPattern("yyyy/mm/dd hh:mm");
-		if ( Id.getText().isEmpty()){
+		if ( Id.getText().isEmpty()) {
 
 			Alert al = new Alert(Alert.AlertType.INFORMATION);
 			al.setTitle("Controle de saisie");
 			al.setHeaderText("Erreur de saisie !");
-			al.setContentText("Entrer l'ID et les champs qui veut modifier !");
+			al.setContentText("L'id est vides !");
 			al.show();
 		}else
                 
                 {
 			//ID est un auto incremente il ne sera pas utulise dans la requete d'ajout
-			Club c = new Club(Club_name.getText(),Manager_name.getText(),Integer.valueOf(Capacity.getText()),Location.getText(),Integer.valueOf(Id_communaute.getText()));        	
-			ClubServices sp = new ClubServices();
+			//Communaute c = new Communaute(Integer.valueOf(Id.getText()));        	
+			CommunauteServices sp = new CommunauteServices();
 
-                        sp.modifierClub(c,Integer.valueOf(Id.getText()));
+                        sp.supprimerCommunaute(Integer.valueOf(Id.getText()));
 
 		}
+        
+        
+        
     }
     
 }

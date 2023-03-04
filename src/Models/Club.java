@@ -20,14 +20,20 @@ public class Club {
     public Club() {
     }
 
-    public Club(int Id, String Club_name, String Manager_name, int Capacity, String Location, int Id_communaute, Communaute communaute) {
-        this.Id = Id;
+    public Club(String Club_name, String Manager_name, int Capacity, String Location) {
+        this.Club_name = Club_name;
+        this.Manager_name = Manager_name;
+        this.Capacity = Capacity;
+        this.Location = Location;
+    }
+
+
+    public Club(String Club_name, String Manager_name, int Capacity, String Location, int Id_communaute) {
         this.Club_name = Club_name;
         this.Manager_name = Manager_name;
         this.Capacity = Capacity;
         this.Location = Location;
         this.Id_communaute = Id_communaute;
-        this.communaute = communaute;
     }
 
     public Club(String Club_name, String Manager_name, int Capacity, String Location, int Id_communaute, Communaute communaute) {
@@ -39,12 +45,14 @@ public class Club {
         this.communaute = communaute;
     }
 
-    public Club(String Club_name, String Manager_name, int Capacity, String Location, int Id_communaute) {
+    public Club(int Id, String Club_name, String Manager_name, int Capacity, String Location, int Id_communaute, Communaute communaute) {
+        this.Id = Id;
         this.Club_name = Club_name;
         this.Manager_name = Manager_name;
         this.Capacity = Capacity;
         this.Location = Location;
         this.Id_communaute = Id_communaute;
+        this.communaute = communaute;
     }
 
     public int getId() {
@@ -102,13 +110,13 @@ public class Club {
     public void setCommunaute(Communaute communaute) {
         this.communaute = communaute;
     }
-
     @Override
     public String toString() {
-        return "Club{" + ", Club_name=" + Club_name + ", Manager_name=" + Manager_name + ", Capacity=" + Capacity + ", Location=" + Location + ", Id_communaute=" + Id_communaute +  '}';
+        return "Club{" + "Id=" + Id + ", Club_name=" + Club_name + ", Manager_name=" + Manager_name + ", Capacity=" + Capacity + ", Location=" + Location + ", Id_communaute=" + Id_communaute +'}';
     }
-    
-    
-}
 
-    
+
+
+
+
+}

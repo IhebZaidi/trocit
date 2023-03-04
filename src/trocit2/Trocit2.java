@@ -3,22 +3,20 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package trocit1;
+package trocit2;
+
+import Models.Club;
+import Models.Communaute;
+import Services.ClubServices;
+import Services.CommunauteServices;
+import java.sql.Date;
+import java.time.LocalDate;
 
 /**
  *
  * @author Iheb
  */
-import Models.Communaute;
-import Models.Club;
-import Services.CommunauteServices;
-import Services.ClubServices;
-import java.sql.Date;
-import java.time.LocalDate;
-
-
-
-public class Trocit1 {
+public class Trocit2 {
 
     public static void main(String[] args) {
        CommunauteServices  ps = new CommunauteServices ();
@@ -83,4 +81,5 @@ public class Trocit1 {
         
     }
 }
+
 

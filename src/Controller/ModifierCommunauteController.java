@@ -3,10 +3,13 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package GUI;
+package Controller;
 
-import Services.ClubServices;
+import static Controller.AfficherCommunauteController.k;
+import Models.Communaute;
+import Services.CommunauteServices;
 import java.net.URL;
+import java.sql.Date;
 import java.time.LocalDate;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
@@ -20,10 +23,17 @@ import javafx.scene.control.TextField;
  *
  * @author Iheb
  */
-public class SupprimerClubController implements Initializable {
+public class ModifierCommunauteController implements Initializable {
 
     @FXML
-    private TextField Id;
+    private TextField Nom;
+    @FXML
+    private TextField Description;
+    @FXML
+    private TextField Type;
+    @FXML
+    private TextField Location;
+
 
     /**
      * Initializes the controller class.
@@ -34,31 +44,18 @@ public class SupprimerClubController implements Initializable {
     }    
 
     @FXML
-    private void Supprimer(ActionEvent event) {
+    private void Modifier(ActionEvent event) {
         
-        
-    LocalDate localDate = LocalDate.now();
-		//DateTimeFormatter dtf= DateTimeFormatter.ofPattern("yyyy/mm/dd hh:mm");
-		if ( Id.getText().isEmpty()) {
-
-			Alert al = new Alert(Alert.AlertType.INFORMATION);
-			al.setTitle("Controle de saisie");
-			al.setHeaderText("Erreur de saisie !");
-			al.setContentText("L'id est vides !");
-			al.show();
-		}else
-                
+        LocalDate localDate = LocalDate.now();
+		
                 {
 			//ID est un auto incremente il ne sera pas utulise dans la requete d'ajout
-			//Communaute c = new Communaute(Integer.valueOf(Id.getText()));        	
-			ClubServices sp = new ClubServices();
+			Communaute c = new Communaute(Nom.getText(),Description.getText(),Type.getText(),Location.getText(),Date.valueOf(localDate));        	
+			CommunauteServices sp = new CommunauteServices();
 
-                        sp.supprimerClub(Integer.valueOf(Id.getText()));
+                        sp.modifierCommunaute(c,k);
 
 		}
-        
-        
-        
     }
     
 }

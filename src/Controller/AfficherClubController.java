@@ -3,7 +3,7 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package GUI;
+package Controller;
 
 import Models.Club;
 import Services.ClubServices;
@@ -30,8 +30,10 @@ import javafx.stage.StageStyle;
  */
 public class AfficherClubController implements Initializable {
 
-    @FXML
+  public static int s;
+     @FXML
     private ListView<Club> listeview;
+      public static int m;
     
     ClubServices ds = new ClubServices(); 
     List<Club> listClub;
@@ -53,6 +55,15 @@ public class AfficherClubController implements Initializable {
 
     @FXML
     private void Modifier(MouseEvent event) {
+        
+           int selectedIndex = listeview.getSelectionModel().getSelectedIndex();
+        
+        if (selectedIndex >= 0) {
+            Club r = listeview.getSelectionModel().getSelectedItem();
+             m = r.getId();
+             s = r.getId_communaute();
+             System.out.println(r.getId());
+             System.out.println(r.getId_communaute());
         try {
             Parent root = FXMLLoader.load(getClass().getResource("../gui/ModifierClub.fxml"));
             
@@ -64,27 +75,31 @@ public class AfficherClubController implements Initializable {
         } catch (IOException ex) {
             System.out.println(ex.getMessage());
         }
+        }
     }
 
     @FXML
     private void Supprimer(MouseEvent event) {
-        try {
-            Parent root = FXMLLoader.load(getClass().getResource("../gui/SupprimerClub.fxml"));
-            
-            Scene scene = new Scene(root);
-            Stage stage = new Stage();
-            stage.setScene(scene);
-            stage.initStyle(StageStyle.UTILITY);
-            stage.show();
-        } catch (IOException ex) {
-            System.out.println(ex.getMessage());
-        }
+        int selectedIndex = listeview.getSelectionModel().getSelectedIndex();
+        
+        if (selectedIndex >= 0) {
+            Club r = listeview.getSelectionModel().getSelectedItem();
+             m = r.getId();
+             System.out.println(r.getId());
+             ClubServices dss = new ClubServices();
+        
+      
+        Club d = new Club();
+    
+         dss.supprimerClub(m);
+        System.out.println("Done!");
+    }
     }
 
     @FXML
     private void Ajouter(MouseEvent event) {
         try {
-            Parent root = FXMLLoader.load(getClass().getResource("../gui/AjouterClub.fxml"));
+            Parent root = FXMLLoader.load(getClass().getResource("../gui/AfficherCommunaute.fxml"));
             
             Scene scene = new Scene(root);
             Stage stage = new Stage();
@@ -95,5 +110,4 @@ public class AfficherClubController implements Initializable {
             System.out.println(ex.getMessage());
         }
     }
-    
 }

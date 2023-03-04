@@ -91,6 +91,8 @@ public class Communaute {
         return "Communaute{" + "Id=" + Id + ", Nom=" + Nom + ", Description=" + Description + ", Type=" + Type + ", Location=" + Location + ", Date=" + Date + '}';
     }
 
+   
+
   
 
 

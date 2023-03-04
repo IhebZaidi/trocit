@@ -3,7 +3,7 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package GUI;
+package trocit2;
 
 import java.io.IOException;
 import java.util.logging.Level;
@@ -25,10 +25,10 @@ import javafx.stage.Stage;
  */
 public class NewFXMain extends Application {
     
-    @Override
+   @Override
     public void start(Stage primaryStage){
          try {
-            Parent root = FXMLLoader.load(getClass().getResource("AfficherClub.fxml"));
+            Parent root = FXMLLoader.load(getClass().getResource("../GUI/AfficherClub.fxml"));
              Scene scene = new Scene(root);
               primaryStage.setTitle("Afficher Club");
               //primaryStage.setTitle("Afficher Communaute");

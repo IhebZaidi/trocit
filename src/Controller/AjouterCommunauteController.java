@@ -3,7 +3,7 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package GUI;
+package Controller;
 
 import Models.Communaute;
 import Services.CommunauteServices;
@@ -22,7 +22,7 @@ import javafx.scene.control.TextField;
  *
  * @author Iheb
  */
-public class AjouterFXMLController implements Initializable {
+public class AjouterCommunauteController implements Initializable {
 
     @FXML
     private TextField Nom;
@@ -43,7 +43,7 @@ public class AjouterFXMLController implements Initializable {
 
     @FXML
     private void Ajouter(ActionEvent event) {
-           LocalDate localDate = LocalDate.now();
+            LocalDate localDate = LocalDate.now();
 		//DateTimeFormatter dtf= DateTimeFormatter.ofPattern("yyyy/mm/dd hh:mm");
 		if ( Nom.getText().isEmpty()
 				|| Description.getText().isEmpty() || Type.getText().isEmpty() || Location.getText().isEmpty()) {

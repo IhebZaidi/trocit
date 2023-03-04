@@ -3,12 +3,13 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package GUI;
+package Controller;
 
+import static Controller.AfficherClubController.m;
+import static Controller.AfficherClubController.s;
 import Models.Club;
 import Services.ClubServices;
 import java.net.URL;
-import java.sql.Date;
 import java.time.LocalDate;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
@@ -22,7 +23,7 @@ import javafx.scene.control.TextField;
  *
  * @author Iheb
  */
-public class AjouterClubController implements Initializable {
+public class ModifierClubController implements Initializable {
 
     @FXML
     private TextField Club_name;
@@ -32,9 +33,6 @@ public class AjouterClubController implements Initializable {
     private TextField Capacity;
     @FXML
     private TextField Location;
-    @FXML
-    private TextField Id_communaute;
-
     /**
      * Initializes the controller class.
      */
@@ -44,25 +42,17 @@ public class AjouterClubController implements Initializable {
     }    
 
     @FXML
-    private void Ajouter(ActionEvent event) {
+    private void Modifier(ActionEvent event) {
+        
         LocalDate localDate = LocalDate.now();
-		//DateTimeFormatter dtf= DateTimeFormatter.ofPattern("yyyy/mm/dd hh:mm");
-		if ( Club_name.getText().isEmpty()
-				|| Manager_name.getText().isEmpty() || Capacity.getText().isEmpty() || Location.getText().isEmpty() || Id_communaute.getText().isEmpty()) {
-
-			Alert al = new Alert(Alert.AlertType.INFORMATION);
-			al.setTitle("Controle de saisie");
-			al.setHeaderText("Erreur de saisie !");
-			al.setContentText("Les données sont vides !");
-			al.show();
-		}else
+		
                 
                 {
 			//ID est un auto incremente il ne sera pas utulise dans la requete d'ajout
-			Club c = new Club(Club_name.getText(),Manager_name.getText(),Integer.valueOf(Capacity.getText()),Location.getText(),Integer.valueOf(Id_communaute.getText()));        	
+			Club c = new Club(Club_name.getText(),Manager_name.getText(),Integer.valueOf(Capacity.getText()),Location.getText(),s);        	
 			ClubServices sp = new ClubServices();
 
-                        sp.ajouterClub(c);
+                        sp.modifierClub(c,m);
 
 		}
     }

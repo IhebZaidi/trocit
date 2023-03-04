@@ -16,9 +16,6 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.ArrayList;
-import javafx.scene.control.ListCell;
-import javafx.scene.control.ListView;
-import javafx.util.Callback;
 /**
  *
  * @author Iheb
@@ -54,6 +51,7 @@ public class CommunauteServices implements InterfaceCommunaute  {
             ResultSet rs = st.executeQuery(request);
             while(rs.next()){
                 Communaute c = new Communaute();
+                c.setId(rs.getInt("Id"));
                 c.setNom(rs.getString("Nom"));
                 c.setDescription(rs.getString("Description"));
                 c.setType(rs.getString("Type"));
@@ -106,7 +104,7 @@ public class CommunauteServices implements InterfaceCommunaute  {
             while(rs.next()){
                 Communaute c = new Communaute();
                 c.setNom(rs.getString("Nom"));
-                c.setDescription(rs.getString("nom"));
+                c.setDescription(rs.getString("Description"));
                 c.setType(rs.getString("Type"));
                 c.setLocation(rs.getString("Location"));
                 c.setDate(rs.getDate("Date"));
@@ -174,14 +172,6 @@ public class CommunauteServices implements InterfaceCommunaute  {
             } catch (SQLException ex) {
                 System.out.println(ex.getMessage());
     }
-    }
-
-    public void afficherCommunaute(Callback<? extends ListView<?>, ? extends ListCell<?>> cellFactory) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
-    }
-
-    public void afficherCommunaute(ListView<?> Affichage) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
     }
     
 

@@ -3,12 +3,12 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package GUI;
+package Controller;
 
-import Models.Communaute;
-import Services.CommunauteServices;
+import static Controller.AfficherCommunauteController.k;
+import Models.Club;
+import Services.ClubServices;
 import java.net.URL;
-import java.sql.Date;
 import java.time.LocalDate;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
@@ -22,18 +22,17 @@ import javafx.scene.control.TextField;
  *
  * @author Iheb
  */
-public class ModifierFXMLController implements Initializable {
+public class AjouterClubController implements Initializable {
 
     @FXML
-    private TextField Nom;
+    private TextField Club_name;
     @FXML
-    private TextField Description;
+    private TextField Manager_name;
     @FXML
-    private TextField Type;
+    private TextField Capacity;
     @FXML
     private TextField Location;
-    @FXML
-    private TextField Id;
+   
 
     /**
      * Initializes the controller class.
@@ -44,26 +43,29 @@ public class ModifierFXMLController implements Initializable {
     }    
 
     @FXML
-    private void Modifier(ActionEvent event) {
-      LocalDate localDate = LocalDate.now();
+    private void Ajouter(ActionEvent event) {
+          LocalDate localDate = LocalDate.now();
 		//DateTimeFormatter dtf= DateTimeFormatter.ofPattern("yyyy/mm/dd hh:mm");
-		if ( Id.getText().isEmpty()){
+		if ( Club_name.getText().isEmpty()
+				|| Manager_name.getText().isEmpty() || Capacity.getText().isEmpty() || Location.getText().isEmpty() ) {
 
 			Alert al = new Alert(Alert.AlertType.INFORMATION);
 			al.setTitle("Controle de saisie");
 			al.setHeaderText("Erreur de saisie !");
-			al.setContentText("Entrer l'ID et les champs qui veut modifier !");
+			al.setContentText("Les données sont vides !");
 			al.show();
 		}else
                 
                 {
 			//ID est un auto incremente il ne sera pas utulise dans la requete d'ajout
-			Communaute c = new Communaute(Integer.valueOf(Id.getText()),Nom.getText(),Description.getText(),Type.getText(),Location.getText(),Date.valueOf(localDate));        	
-			CommunauteServices sp = new CommunauteServices();
+			Club c = new Club(Club_name.getText(),Manager_name.getText(),Integer.valueOf(Capacity.getText()),Location.getText(),k);        	
+			ClubServices sp = new ClubServices();
 
-                        sp.modifierCommunaute(c,Integer.valueOf(Id.getText()));
+                        sp.ajouterClub(c);
+                        System.out.println("Done!");
 
 		}
+        
     }
     
 }

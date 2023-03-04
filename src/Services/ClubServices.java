@@ -27,7 +27,7 @@ public class ClubServices implements InterfaceClub{
     private Statement ste;
     @Override
     public void ajouterClub(Club c) {
-        Communaute cc = new Communaute();
+        
         String req;
         req = "INSERT INTO `club`(`Club_name`,`Manager_name`, `Capacity`, `Location`,`Id_communaute`) VALUES (?,?,?,?,?)";
         try {
@@ -54,6 +54,7 @@ public class ClubServices implements InterfaceClub{
             ResultSet rs = st.executeQuery(request);
             while(rs.next()){
                 Club c =new Club();
+                c.setId(rs.getInt("Id"));
                 c.setClub_name(rs.getString("Club_name"));
                 c.setManager_name(rs.getString("Manager_name"));
                 c.setCapacity(rs.getInt("Capacity"));

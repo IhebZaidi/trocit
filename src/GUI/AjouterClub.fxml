@@ -6,54 +6,50 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="GUI.AjouterClubController">
+<AnchorPane id="AnchorPane" prefHeight="604.0" prefWidth="860.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.AjouterClubController">
    <children>
-      <TextField fx:id="Club_name" layoutX="114.0" layoutY="113.0" promptText="Club_name" />
-      <TextField fx:id="Manager_name" layoutX="115.0" layoutY="148.0" promptText="Manager_name" />
-      <TextField fx:id="Capacity" layoutX="116.0" layoutY="183.0" promptText="Capacity" />
-      <TextField fx:id="Location" layoutX="114.0" layoutY="218.0" promptText="Location" />
-      <Button layoutX="137.0" layoutY="291.0" mnemonicParsing="false" onAction="#Ajouter" prefHeight="31.0" prefWidth="73.0" text="Ajouter" textFill="#1b1a1a">
+      <TextField fx:id="Club_name" layoutX="592.0" layoutY="164.0" promptText="Club_name" />
+      <TextField fx:id="Manager_name" layoutX="592.0" layoutY="213.0" promptText="Manager_name" />
+      <TextField fx:id="Capacity" layoutX="594.0" layoutY="261.0" promptText="Capacity" />
+      <TextField fx:id="Location" layoutX="594.0" layoutY="309.0" promptText="Location" />
+      <Button layoutX="575.0" layoutY="415.0" mnemonicParsing="false" onAction="#Ajouter" prefHeight="39.0" prefWidth="114.0" style="-fx-background-color: #6DD100;" text="Ajouter" textFill="WHITE">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
       </Button>
-      <ImageView fitHeight="218.0" fitWidth="341.0" layoutX="249.0" layoutY="75.0">
-         <image>
-            <Image url="@TROCIT.png" />
-         </image>
-      </ImageView>
-      <Label layoutX="17.0" layoutY="116.0" text="Club_name:">
+      <Label layoutX="495.0" layoutY="167.0" text="Club_name:">
          <font>
             <Font name="System Bold Italic" size="12.0" />
          </font>
       </Label>
-      <Label layoutX="15.0" layoutY="152.0" text="Manager_name :">
+      <Label layoutX="492.0" layoutY="217.0" text="Manager_name :">
          <font>
             <Font name="System Bold Italic" size="12.0" />
          </font>
       </Label>
-      <Label layoutX="15.0" layoutY="187.0" text="Capacity :">
+      <Label layoutX="493.0" layoutY="265.0" text="Capacity :">
          <font>
             <Font name="System Bold Italic" size="12.0" />
          </font>
       </Label>
-      <Label layoutX="16.0" layoutY="222.0" text="Location :">
+      <Label layoutX="496.0" layoutY="313.0" text="Location :">
          <font>
             <Font name="System Bold Italic" size="12.0" />
          </font>
       </Label>
-      <Label layoutX="182.0" layoutY="19.0" prefHeight="45.0" prefWidth="194.0" text="Ajouter Club">
+      <Label layoutX="529.0" layoutY="17.0" prefHeight="45.0" prefWidth="194.0" text="Ajouter Club">
          <font>
             <Font name="System Bold" size="30.0" />
          </font>
       </Label>
-      <TextField fx:id="Id_communaute" layoutX="114.0" layoutY="252.0" promptText="Id_communaute" />
-      <Label layoutX="15.0" layoutY="256.0" text="Id_communaute :">
-         <font>
-            <Font name="System Bold Italic" size="12.0" />
-         </font>
-      </Label>
+      <VBox prefHeight="606.0" prefWidth="371.0" style="-fx-background-color: #6DD100;" />
+      <ImageView fitHeight="187.0" fitWidth="386.0" layoutX="-11.0" layoutY="203.0">
+         <image>
+            <Image url="@../Image/Trocit.png" />
+         </image>
+      </ImageView>
    </children>
 </AnchorPane>
