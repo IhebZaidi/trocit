@@ -40,9 +40,9 @@
             <Font name="System Bold Italic" size="12.0" />
          </font>
       </Label>
-      <Label layoutX="465.0" layoutY="20.0" prefHeight="45.0" prefWidth="311.0" text="Ajouter Communaute">
+      <Label layoutX="465.0" layoutY="20.0" prefHeight="45.0" prefWidth="311.0" text="Ajouter Communaute" textFill="DARKRED">
          <font>
-            <Font name="System Bold" size="30.0" />
+            <Font name="System Bold Italic" size="30.0" />
          </font>
       </Label>
       <VBox prefHeight="606.0" prefWidth="371.0" style="-fx-background-color: #6DD100;" />

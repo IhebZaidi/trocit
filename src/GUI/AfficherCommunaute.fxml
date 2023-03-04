@@ -26,9 +26,9 @@
             <Font name="System Bold" size="12.0" />
          </font>
       </Button>
-      <Label layoutX="458.0" layoutY="14.0" prefHeight="41.0" prefWidth="320.0" text="Afficher Communaute">
+      <Label layoutX="458.0" layoutY="14.0" prefHeight="41.0" prefWidth="320.0" text="Afficher Communaute" textFill="DARKRED">
          <font>
-            <Font name="System Bold" size="30.0" />
+            <Font name="System Bold Italic" size="30.0" />
          </font>
       </Label>
       <ListView fx:id="listeview" layoutX="413.0" layoutY="70.0" prefHeight="305.0" prefWidth="419.0" />
