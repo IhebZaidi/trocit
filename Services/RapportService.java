@@ -96,17 +96,14 @@ public class RapportService implements RapportInterface  {
     }
 
     @Override
-    public void modifierrapport(Rapport r, int y) {
+    public void modifierrapport(Rapport r) {
         try {
             String req ; 
-            req = "UPDATE `rapport` SET `titre_rapport`=?,`description_produit`=?,`date_rapport`=? WHERE reference='"+y+"'";
+            req = "UPDATE `rapport` SET `titre_rapport`=?,`description_produit`=?,`date_rapport`=? WHERE reference=?";
             PreparedStatement rs = cnx.prepareStatement(req);
             rs.setString(1, r.getTitre_rapport());
             rs.setString(2, r.getDescription_produit());
             rs.setDate(3, (Date)r.getDate_rapport());
-            
-           
-           
          
             rs.executeUpdate();
             System.out.println("Rapport est modifié");
@@ -209,6 +206,10 @@ public class RapportService implements RapportInterface  {
                 Logger.getLogger(RapportService.class.getName()).log(Level.SEVERE, null, ex);
             }
         return listrapport;
+    }
+
+    public void modifierrapport(Rapport r, int y) {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
     }
 
    

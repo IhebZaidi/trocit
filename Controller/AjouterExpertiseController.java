@@ -3,61 +3,57 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package GUI;
+package Controller;
 
 import Models.Expertise;
 import Services.ExpertiseService;
 import java.net.URL;
 import java.sql.Date;
 import java.time.LocalDate;
-import static java.time.temporal.TemporalQueries.localDate;
-import java.util.List;
 import java.util.ResourceBundle;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
-import javafx.scene.control.ChoiceBox;
-import javafx.scene.control.ListView;
+import javafx.scene.control.DatePicker;
 import javafx.scene.control.TabPane;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.AnchorPane;
 
 /**
  * FXML Controller class
  *
  * @author MSI
  */
-public class AjouterFXMLController implements Initializable {
+public class AjouterExpertiseController implements Initializable {
 
-    @FXML
-    private TabPane tab;
-    @FXML
-    private AnchorPane DateDP;
+  //  @FXML
+   // private TabPane tab;
+   // @FXML
+ //   private AnchorPane DateDP;
     @FXML
     private TextField TitreTf;
     @FXML
     private TextArea DescriptionTF;
     //var
        ExpertiseService es = new ExpertiseService();
+    @FXML
+    private TabPane tab;
+    @FXML
+    private DatePicker DateDP;
        
-       private final ObservableList<String> data = FXCollections.observableArrayList();
-    @FXML
-    private ListView<Expertise> listviewls;
-    @FXML
-    private ChoiceBox<Integer> CHOICEBOX;
-    @FXML
-    private ChoiceBox<Integer> CHOICEBOX2;
+     //  private final ObservableList<String> data = FXCollections.observableArrayList();
+   // @FXML
+   // private ListView<Expertise> listviewls;
+  /*
     @FXML
     private TextField DATETFM;
     @FXML
     private TextField DESCTFM;
     @FXML
     private TextField TITRETFM;
+       */
     /**
      * Initializes the controller class.
      * @param url
@@ -65,15 +61,13 @@ public class AjouterFXMLController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-         List<Integer> listexpertise =es.afficherexpertiseId(); 
-       CHOICEBOX.getItems().addAll(listexpertise);
-       CHOICEBOX2.getItems().addAll(listexpertise);
-       
+         
     }    
 
     @FXML
     private void ajouter(ActionEvent event) {
-       LocalDate localDate = LocalDate.now();
+       LocalDate localDate = DateDP.getValue();
+       Date resDate = Date.valueOf(localDate);
 		
 		if ( TitreTf.getText().isEmpty() || DescriptionTF.getText().isEmpty()) {
 
@@ -85,8 +79,13 @@ public class AjouterFXMLController implements Initializable {
 		}else
                 
                 {
+                    Alert alert = new Alert(AlertType.INFORMATION);
+		alert.setTitle("Ajouter Expertise");
+		alert.setHeaderText(null);
+		alert.setContentText("Expertise Ajouté avec succès ! !");
+		alert.showAndWait();
 			
-			Expertise e = new Expertise(TitreTf.getText(),DescriptionTF.getText(),Date.valueOf(localDate));        	
+			Expertise e = new Expertise(TitreTf.getText(),DescriptionTF.getText(),resDate);        	
 			
 
                         es.ajouterexpertise(e);
@@ -94,16 +93,8 @@ public class AjouterFXMLController implements Initializable {
 		}
     }
 
-    @FXML
-    private void afficher(ActionEvent event) {
-        
-        
-           List<Expertise> ls = es.afficherexpertise();
-         listviewls.getItems().clear();
-         listviewls.getItems().addAll(ls);
-       
-}
-
+   
+/*
     @FXML
     private void Supprimer(ActionEvent event) {
         
@@ -112,7 +103,7 @@ public class AjouterFXMLController implements Initializable {
 		alert.setHeaderText(null);
 		alert.setContentText("Expertise supprimé avec succès ! !");
 		alert.showAndWait();
-        es.supprimerexpertise(CHOICEBOX.getValue());
+     //   es.supprimerexpertise(CHOICEBOX.getValue());
 
    
         
@@ -129,7 +120,7 @@ LocalDate localDate = LocalDate.now();
 		alert.showAndWait();
            
         Expertise e = new Expertise(TitreTf.getText(),DescriptionTF.getText(),Date.valueOf(localDate));  
-           es.modifierexpertise(e, CHOICEBOX2.getValue());
+          // es.modifierexpertise(e, .getValue());
         
     }
 
@@ -138,6 +129,6 @@ LocalDate localDate = LocalDate.now();
   
     
     
-    
+  */  
     
 }

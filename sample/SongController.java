@@ -1,6 +1,6 @@
 package sample;
 
-import gui.MyListener;
+import Interface.MyListener10;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
@@ -24,11 +24,11 @@ public class SongController {
     
     
    
-    private MyListener myListener;
+    private MyListener10 myListener10;
 
-    public void setData(Expertise fruit, MyListener myListener) {
+    public void setData(Expertise fruit, MyListener10 myListener) {
         this.song = fruit;
-        this.myListener = myListener;
+        this.myListener10 = myListener;
       //  songName.setText(song.getNom());
        // artist.setText(song.getPrenom());
         

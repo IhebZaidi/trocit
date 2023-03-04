@@ -19,7 +19,7 @@ import java.time.LocalDate;
 public class Trocit1 {
     public static void main(String[] args) {
     LocalDate localDate = LocalDate.now();       
-    ExpertiseService  es = new ExpertiseService  ();
+  //  ExpertiseService  es = new ExpertiseService  ();
      Expertise e = new Expertise(1,"salam", "notre titre",Date.valueOf(localDate) );
        //  Expertise e1 = new Expertise(3,"JA ", "NO",date );
         
@@ -35,10 +35,10 @@ public class Trocit1 {
       //////////////////////////////////////////////////////////////
      RapportService rs = new RapportService ();
        Rapport r = new Rapport("un titre", "gdsgds",Date.valueOf(localDate),24);
-       rs.ajouterapport(r);
+     //  rs.ajouterapport(r);
          //rs.afficherrapport().forEach(System.out::println); 
       //rs.supprimerrapport(2);
-      // rs.modifierexpertise(r, );
+     rs.modifierrapport(r);
       //rs.recherche("No").forEach(System.out::println);
       // rs.trie().forEach(System.out::println);
        //es.getbyid().forEach(System.out::println); 

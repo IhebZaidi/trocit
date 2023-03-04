@@ -1,16 +1,14 @@
 package Controller;
-
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 
-import gui.MyListener;
+
+import Interface.MyListener10;
 import Models.Expertise;
 
-public class ItemController {
+public class ItemExpertiseController {
     @FXML
     private Label nameLabel;
 
@@ -22,15 +20,15 @@ public class ItemController {
 
     @FXML
     private void click(MouseEvent mouseEvent) {
-        myListener.onClickListener(fruit);
+        myListener10.onClickListener10(fruit);
     }
 
     private Expertise fruit;
-    private MyListener myListener;
+    private MyListener10 myListener10;
 
-    public void setData(Expertise fruit, MyListener myListener) {
+    public void setData(Expertise fruit, MyListener10 myListener10) {
         this.fruit = fruit;
-        this.myListener = myListener;
+        this.myListener10 = myListener10;
         nameLabel.setText(fruit.gettitre());
         priceLable.setText( fruit.getdescription());
         

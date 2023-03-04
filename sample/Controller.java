@@ -1,6 +1,6 @@
 package sample;
 
-import gui.MyListener;
+import Interface.MyListener10;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -23,7 +23,7 @@ public class Controller implements Initializable {
     @FXML
     private HBox favoriteContainer;
     Expertise song;
-     private MyListener myListener;
+     private MyListener10 myListener10;
     List<Expertise> recentlyPlayed;
     List<Expertise> favorites;
     ExpertiseService gs = new ExpertiseService();
@@ -39,7 +39,7 @@ public class Controller implements Initializable {
 
                 VBox vBox = fxmlLoader.load();
                 SongController songController = fxmlLoader.getController();
-                songController.setData(song,myListener);
+                songController.setData(song,myListener10);
 
                 recentlyPlayedContainer.getChildren().add(vBox);
             }
@@ -50,7 +50,7 @@ public class Controller implements Initializable {
 
                 VBox vBox = fxmlLoader.load();
                 SongController songController = fxmlLoader.getController();
-                songController.setData(song,myListener);
+                songController.setData(song,myListener10);
 
                 favoriteContainer.getChildren().add(vBox);
             }

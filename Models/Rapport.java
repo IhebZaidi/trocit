@@ -46,7 +46,12 @@ public class Rapport {
         this.date_rapport = date_rapport;
         this.id_expertise = id_expertise;
     }
-    
+
+    public Rapport(String un_titre, String gdsgds, Date valueOf) {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
+
+   
 
     public int getReference() {
         return reference;
@@ -102,7 +107,7 @@ public class Rapport {
 
     @Override
     public String toString() {
-        return "Rapport{" + " titre_rapport=" + titre_rapport + ", description_produit=" + description_produit + ", date_rapport=" + date_rapport +",id_expertise=" + id_expertise + '}';
+        return "Rapport{" + " titre_rapport=" + titre_rapport + ", description_produit=" + description_produit + ", date_rapport=" + date_rapport +'}';
     }
 
     

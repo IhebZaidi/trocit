@@ -3,7 +3,7 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package gui;
+package Interface;
 
 import Models.Expertise;
 
@@ -11,8 +11,8 @@ import Models.Expertise;
  *
  * @author ncib
  */
-public interface MyListener {
-    public void onClickListener(Expertise u);
+public interface MyListener10 {
+    public void onClickListener10(Expertise u);
 }
     
 

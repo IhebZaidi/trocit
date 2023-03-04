@@ -23,7 +23,7 @@ public interface RapportInterface {
     //3:Delete
     public void supprimerrapport(int y);
     //4:Modify
-    public void modifierrapport(Rapport r,int y) ;
+    public void modifierrapport(Rapport r) ;
     //Search
      public List<Rapport> recherche(String Titre_rapport);
      //Sort
