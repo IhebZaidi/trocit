@@ -11,6 +11,7 @@ import Services.LivraisonService;
 import Services.TrocService;
 import java.net.URL;
 import java.sql.Date;
+import java.time.LocalDate;
 import java.util.ResourceBundle;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -65,11 +66,14 @@ public class AjoutlivraisonController implements Initializable {
      
            Livraison l = new Livraison();
 
-        
+        LocalDate localDate = date_demande.getValue();
+                LocalDate localDate1 = date_livraison.getValue();
+
+
         int resIDTROC = Integer.valueOf(id_troc.getText());
         int resIDLIVREUE = Integer.valueOf(id_livreur.getText());
-        Date resDateDemande= new Date(date_demande.getValue().getYear(),date_demande.getValue().getMonthValue(),date_demande.getValue().getDayOfMonth());
-        Date resDateLivraison= new Date(date_livraison.getValue().getYear(),date_livraison.getValue().getMonthValue(),date_livraison.getValue().getDayOfMonth());
+Date resDateDemande = Date.valueOf(localDate);
+Date resDateLivraison = Date.valueOf(localDate1);
         String resEtat = etat_livraison.getValue();
 
        

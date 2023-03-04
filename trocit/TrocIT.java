@@ -10,6 +10,7 @@ import Models.Troc;
 import Services.LivraisonService;
 import Services.TrocService;
 import Utilities.Connexion;
+import Utilities.generateReferralCode;
 import Utilities.sms;
 import java.sql.Date;
 
@@ -59,9 +60,9 @@ public class TrocIT {
         //ps.trie().forEach(System.out::println);
         
 
-test.Calcul_Livreur();
+//test.Calcul_Livreur();
       //  sms.sendsms();
-
+        generateReferralCode.genererCodeParrainage();
     
     }
     
