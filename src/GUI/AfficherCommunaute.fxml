@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane id="AnchorPane" prefHeight="604.0" prefWidth="860.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.AfficherCommunauteController">
+   <children>
+      <Button layoutX="622.0" layoutY="452.0" mnemonicParsing="false" onMouseClicked="#Modifier" prefHeight="39.0" prefWidth="114.0" style="-fx-background-color: #6DD100;" text="Modifier" textFill="WHITE">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Button>
+      <Button layoutX="743.0" layoutY="452.0" mnemonicParsing="false" onMouseClicked="#Supprimer" prefHeight="39.0" prefWidth="114.0" style="-fx-background-color: #6DD100;" text="Supprimer" textFill="WHITE">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Button>
+      <Button layoutX="498.0" layoutY="452.0" mnemonicParsing="false" onMouseClicked="#Ajouter" prefHeight="39.0" prefWidth="114.0" style="-fx-background-color: #6DD100;" text="Ajouter" textFill="WHITE">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Button>
+      <Label layoutX="458.0" layoutY="14.0" prefHeight="41.0" prefWidth="320.0" text="Afficher Communaute" textFill="DARKRED">
+         <font>
+            <Font name="System Bold Italic" size="30.0" />
+         </font>
+      </Label>
+      <ListView fx:id="listeview" layoutX="413.0" layoutY="70.0" prefHeight="305.0" prefWidth="419.0" />
+      <Button layoutX="374.0" layoutY="452.0" mnemonicParsing="false" onMouseClicked="#AjouterClub" prefHeight="39.0" prefWidth="114.0" style="-fx-background-color: #6DD100;" text="AjouterClub" textFill="WHITE">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Button>
+      <VBox layoutX="-1.0" prefHeight="606.0" prefWidth="371.0" style="-fx-background-color: #6DD100;" />
+      <ImageView fitHeight="187.0" fitWidth="386.0" layoutX="-12.0" layoutY="202.0">
+         <image>
+            <Image url="@../Image/Trocit.png" />
+         </image>
+      </ImageView>
+   </children>
+</AnchorPane>

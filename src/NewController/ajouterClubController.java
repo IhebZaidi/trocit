@@ -56,9 +56,9 @@ public class ajouterClubController implements Initializable {
     private void annulerclub(ActionEvent event) throws IOException {
          anchorme.setVisible(false);
         
-                           FXMLLoader load = new FXMLLoader(getClass().getResource("../NewGui/communauteview.fxml"));
+                           FXMLLoader load = new FXMLLoader(getClass().getResource("../NewGui/AfficherCommunauteUser.fxml"));
                            Parent root =load.load();
-                           communauteviewController c2=  load.getController();
+                           AfficherCommunauteUserController c2=  load.getController();
                            Scene ss= new Scene(root);
                            Stage s= new Stage();
                            s=(Stage)((Node)event.getSource()).getScene().getWindow();
@@ -80,9 +80,9 @@ public class ajouterClubController implements Initializable {
                 a.show();
                             anchorme.setVisible(false);
         
-                           FXMLLoader load = new FXMLLoader(getClass().getResource("../NewGui/communauteview.fxml"));
+                           FXMLLoader load = new FXMLLoader(getClass().getResource("../NewGui/AfficherCommunauteUser.fxml"));
                            Parent root =load.load();
-                           communauteviewController c2=  load.getController();
+                           AfficherCommunauteUserController c2=  load.getController();
                            Scene ss= new Scene(root);
                            Stage s= new Stage();
                            s=(Stage)((Node)event.getSource()).getScene().getWindow();
