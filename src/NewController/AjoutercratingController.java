@@ -51,9 +51,9 @@ public class AjoutercratingController implements Initializable {
         
            anchorme.setVisible(false);
         
-                           FXMLLoader load = new FXMLLoader(getClass().getResource("../NewGui/communauteview.fxml"));
+                           FXMLLoader load = new FXMLLoader(getClass().getResource("../NewGui/AfficherCommunauteUser.fxml"));
                            Parent root =load.load();
-                           communauteviewController c2=  load.getController();
+                           AfficherCommunauteUserController c2=  load.getController();
                            Scene ss= new Scene(root);
                            Stage s= new Stage();
                            s=(Stage)((Node)event.getSource()).getScene().getWindow();
@@ -71,13 +71,13 @@ public class AjoutercratingController implements Initializable {
           int i=0;
 
             c.ajouterRating(new Models.Rating(i,namecamp.getText(),(int) rating.getRating(),rate.getId_comm(),rate.getId_utilisateur()));
-                Alert a = new Alert(Alert.AlertType.INFORMATION, "your communaute add success");
+                Alert a = new Alert(Alert.AlertType.INFORMATION, "your Avis add success");
                 a.show();
                             anchorme.setVisible(false);
         
-                           FXMLLoader load = new FXMLLoader(getClass().getResource("../NewGui/communauteview.fxml"));
+                           FXMLLoader load = new FXMLLoader(getClass().getResource("../NewGui/AfficherCommunauteUser.fxml"));
                            Parent root =load.load();
-                           communauteviewController c2=  load.getController();
+                           AfficherCommunauteUserController c2=  load.getController();
                            Scene ss= new Scene(root);
                            Stage s= new Stage();
                            s=(Stage)((Node)event.getSource()).getScene().getWindow();

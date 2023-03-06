@@ -265,17 +265,7 @@ public class AfficherCommunauteUserController implements Initializable {
                               anchorforedit.setVisible(true);   
     }
 
-    private void gotorate(MouseEvent event) throws IOException {
-        
-           FXMLLoader load = new FXMLLoader(getClass().getResource("../NewGui/ratingview.fxml"));
-                           Parent root =load.load();
-                           rateviewController c2=  load.getController();
-                           Scene ss= new Scene(root);
-                           Stage se= new Stage();
-                           se=(Stage)((Node)event.getSource()).getScene().getWindow();
-                           se.setScene(ss);
-                           se.show();
-    }
+  
 
     @FXML
     private void rechercher(KeyEvent event) throws SQLException {

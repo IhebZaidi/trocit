@@ -126,10 +126,10 @@ public class AfficherClubUserController implements Initializable {
         try {
             for (int i = 0; i < campings.size(); i++) {
                 FXMLLoader fxmlLoader = new FXMLLoader();
-                fxmlLoader.setLocation(getClass().getResource("../NewGui/oneclubview.fxml"));
+                fxmlLoader.setLocation(getClass().getResource("../NewGui/oneclubviewuser.fxml"));
                 AnchorPane anchorPane = fxmlLoader.load();
 
-                OneclubviewController OneclubviewController = fxmlLoader.getController();
+                OneclubviewuserController OneclubviewController = fxmlLoader.getController();
                 OneclubviewController.setData(campings.get(i),myListener);
 
                 if (column == 2) {
@@ -241,9 +241,9 @@ public class AfficherClubUserController implements Initializable {
         s.supprimerClub(currentcamp.getId());
         Alert a = new Alert(Alert.AlertType.INFORMATION, "your club has been deleted");
                 a.show();
-                           FXMLLoader load = new FXMLLoader(getClass().getResource("../NewGui/clubview.fxml"));
+                           FXMLLoader load = new FXMLLoader(getClass().getResource("../NewGui/AfficherClubUser.fxml"));
                            Parent root =load.load();
-                           clubviewController c2=  load.getController();
+                           AfficherClubUserController c2=  load.getController();
                            Scene ss= new Scene(root);
                            Stage se= new Stage();
                            se=(Stage)((Node)event.getSource()).getScene().getWindow();
