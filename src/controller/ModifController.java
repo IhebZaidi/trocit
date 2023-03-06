@@ -55,7 +55,8 @@ public class ModifController implements Initializable {
                 
 
                         as.modifierAssociation(a,Controller.ExpertiseADMINController.x);
-
+                        Alert c = new Alert(Alert.AlertType.INFORMATION, "Association modifier avec succes");
+                        c.show();
 		}
                 
     }

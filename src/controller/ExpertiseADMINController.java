@@ -201,7 +201,7 @@ public class ExpertiseADMINController implements Initializable {
        Alert alert = new Alert(AlertType.INFORMATION);
 		alert.setTitle("Supprimer Expertise");
 		alert.setHeaderText(null);
-		alert.setContentText("Expertise supprimé avec succès ! !");
+		alert.setContentText("Association supprimé avec succès ! !");
 		alert.showAndWait();
        gs.supprimeAssociation(ExpertiseADMINController.x);
     }

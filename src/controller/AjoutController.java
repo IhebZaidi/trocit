@@ -85,7 +85,7 @@ public class AjoutController implements Initializable {
 
                         ds.ajoutDon(d);
                         Mail.sendMail("user@example.com", 1);
-                        Alert a = new Alert(Alert.AlertType.INFORMATION, "your don add success");
+                        Alert a = new Alert(Alert.AlertType.INFORMATION, "Don ajouter avec succes");
                         a.show();
                         System.out.println("Done!");
 

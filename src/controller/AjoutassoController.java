@@ -10,6 +10,7 @@ import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
 import models.association;
 import service.associationservice;
@@ -63,5 +64,8 @@ public class AjoutassoController implements Initializable {
         a = new association(resEtat,resEtat2,resEtat1,resEtat3,"gggg");
                 
         as.ajoutAssociation(a);
+        Alert b = new Alert(Alert.AlertType.INFORMATION, "Association ajouter avec succes");
+        b.show();
+        
     }
 }
