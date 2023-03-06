@@ -23,7 +23,7 @@ public class NewFXMainajout extends Application {
     public void start(Stage primaryStage) {
         
         try {
-            Parent root = FXMLLoader.load(getClass().getResource("../views/market.fxml"));
+            Parent root = FXMLLoader.load(getClass().getResource("../gui/admincagnotte.fxml"));
             
             Scene scene = new Scene(root);
             

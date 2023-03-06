@@ -57,6 +57,18 @@ public class ModifController implements Initializable {
                         as.modifierAssociation(a,Controller.ExpertiseADMINController.x);
 
 		}
+                
     }
+    
+    public void setTextField(String n, String genre, String price, String r) {
+
+        nom.setText(n);
+        adresse.setText(genre);
+        metier.setText(price);
+        responsable.setText(r);
+
+
+    }
+
     
 }

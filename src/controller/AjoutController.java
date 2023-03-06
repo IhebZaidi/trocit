@@ -21,6 +21,7 @@ import java.sql.Date;
 import java.time.LocalDate;
 import java.util.List;
 import javafx.scene.control.ChoiceBox;
+import service.Mail;
 import service.associationservice;
 
 
@@ -64,7 +65,7 @@ public class AjoutController implements Initializable {
     }    
 
     @FXML
-    private void valider(ActionEvent event) {
+    private void valider(ActionEvent event) throws Exception {
            LocalDate localDate = LocalDate.now();
 		//DateTimeFormatter dtf= DateTimeFormatter.ofPattern("yyyy/mm/dd hh:mm");
 		if ( nom.getText().isEmpty() || produit.getText().isEmpty() || jeton.getText().isEmpty() || description.getText().isEmpty()) {
@@ -83,6 +84,9 @@ public class AjoutController implements Initializable {
                         
 
                         ds.ajoutDon(d);
+                        Mail.sendMail("user@example.com", 1);
+                        Alert a = new Alert(Alert.AlertType.INFORMATION, "your don add success");
+                        a.show();
                         System.out.println("Done!");
 
 		}

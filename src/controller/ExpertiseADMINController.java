@@ -12,6 +12,8 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -30,6 +32,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 import models.association;
 import service.associationservice;
 
@@ -161,12 +164,22 @@ public class ExpertiseADMINController implements Initializable {
 
     @FXML
     private void ModfierExpertise(ActionEvent event) throws IOException {
-        Parent root2 = FXMLLoader.load(getClass().getResource("../gui/modif.fxml"));
-            Scene scene2 = new Scene(root2);
-            Stage stage2;
-            stage2 = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage2.setScene(scene2);
-            stage2.show(); 
+           FXMLLoader loader = new FXMLLoader ();
+          loader.setLocation(getClass().getResource("../gui/modif.fxml"));
+        try {
+            loader.load();
+        } catch (IOException ex) {
+            Logger.getLogger(MarketController.class.getName()).log(Level.SEVERE, null, ex);
+        }
+                            
+                            controller.ModifController ModifController = loader.getController();
+                            ModifController.setTextField(adresse.getText(),metier.getText(),nom.getText(),responsable.getText());
+                            Parent parent = loader.getRoot();
+                            Stage stage = new Stage();
+                            stage.setScene(new Scene(parent));
+                            stage.initStyle(StageStyle.UTILITY);
+                            stage.show();
+            
     }
 
 

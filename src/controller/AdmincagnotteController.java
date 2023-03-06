@@ -14,6 +14,7 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
@@ -63,7 +64,9 @@ public class AdmincagnotteController implements Initializable {
         cagnotteservice ds = new cagnotteservice();
         familleservice fs = new familleservice();
         System.out.print(fs.calculerPriorite(Integer.valueOf(id_famille.getText()))*(cs.calculateSum()/(fs.getTotalID()*3)));
-
+        String resultat = Integer.toString(fs.calculerPriorite(Integer.valueOf(id_famille.getText()))*(cs.calculateSum()/(fs.getTotalID()*3)));
+        Alert a = new Alert(Alert.AlertType.INFORMATION, resultat);
+        a.show();
     }
 
     
