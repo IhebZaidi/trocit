@@ -17,7 +17,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="710.0" prefWidth="1366.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.MarketController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1300.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.ExpertiseADMINController">
    <children>
       <BorderPane layoutX="6.0" prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <left>
@@ -32,8 +32,14 @@
                         </ImageView>
                      </children>
                   </HBox>
-                  <Pane prefHeight="57.0" prefWidth="435.0" VBox.vgrow="ALWAYS" />
-                  <VBox fx:id="chosenFruitCard" alignment="CENTER" prefHeight="500.0" prefWidth="250.0" stylesheets="@../values/style.css">
+                  <Pane prefHeight="64.0" prefWidth="510.0" VBox.vgrow="ALWAYS">
+                     <children>
+                        <Button layoutX="60.0" layoutY="18.0" mnemonicParsing="false" onAction="#ajouterR" prefHeight="24.0" prefWidth="107.0" style="-fx-background-color: #6DD100;" styleClass="search-box" stylesheets="@../values/style.css" text="Ajouter " textFill="WHITE" />
+                        <Button layoutX="355.0" layoutY="15.0" mnemonicParsing="false" onAction="#ModfierExpertise" prefHeight="30.0" prefWidth="100.0" style="-fx-background-color: #6DD100;" styleClass="search-box" stylesheets="@../values/style.css" text="Modfier " textFill="WHITE" />
+                        <Button fx:id="supprimerE" layoutX="189.0" layoutY="46.0" mnemonicParsing="false" onAction="#supprimerE" prefHeight="26.0" prefWidth="138.0" style="-fx-background-color: #6DD100;" styleClass="search-box" stylesheets="@../values/style.css" text="Supprimer" textFill="WHITE" />
+                        <Button fx:id="ajoutDon" layoutX="189.0" layoutY="1.0" mnemonicParsing="false" onAction="#ajoutDon" prefHeight="26.0" prefWidth="138.0" style="-fx-background-color: #6DD100;" styleClass="search-box" stylesheets="@../values/style.css" text="Ajout Don " textFill="WHITE" />
+                     </children></Pane>
+                  <VBox fx:id="chosenFruitCard" alignment="CENTER" prefHeight="412.0" prefWidth="410.0" stylesheets="@../values/style.css">
                      <VBox.margin>
                         <Insets left="50.0" right="50.0" />
                      </VBox.margin>
@@ -41,10 +47,13 @@
                         <String fx:value="chosen-fruit-card" />
                         <String fx:value="shadow" />
                      </styleClass>
+                     <children>
+                        <Label fx:id="id" text="Label" textFill="#6dd100" />
+                     </children>
                   </VBox>
                   <Pane prefHeight="57.0" prefWidth="435.0" VBox.vgrow="ALWAYS">
                      <children>
-                        <Button fx:id="supprimer" layoutX="194.0" layoutY="3.0" mnemonicParsing="false" onAction="#supprimer" prefHeight="26.0" prefWidth="101.0" styleClass="search-box" stylesheets="@../values/style.css" text="Supprimer" />
+                        <Button fx:id="cagnottE" layoutX="165.0" layoutY="18.0" mnemonicParsing="false" onAction="#cagnottE" prefHeight="26.0" prefWidth="138.0" style="-fx-background-color: #f44336;" styleClass="search-box" stylesheets="@../values/style.css" text="cagnotte" textFill="WHITE" />
                      </children></Pane>
                </children>
             </VBox>
@@ -57,10 +66,11 @@
                         <Pane prefHeight="84.0" prefWidth="96.0" />
                         <Pane prefHeight="84.0" prefWidth="96.0" HBox.hgrow="ALWAYS">
                            <children>
-                              <TextField layoutX="169.0" layoutY="41.0" prefHeight="25.0" prefWidth="202.0" styleClass="search-box" stylesheets="@../values/style.css" />
-                              <Button layoutX="350.0" layoutY="40.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="86.0" styleClass="search-button" stylesheets="@../values/style.css" text="Search" textFill="WHITE" />
+                              <TextField layoutX="83.0" layoutY="27.0" prefHeight="25.0" prefWidth="202.0" styleClass="search-box" stylesheets="@../values/style.css" />
+                              <Button layoutX="304.0" layoutY="22.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="86.0" styleClass="search-button" stylesheets="@../values/style.css" text="Search" textFill="WHITE" />
+                              <Pane layoutX="356.0" layoutY="29.0" prefHeight="84.0" prefWidth="96.0" />
+                              <Button fx:id="profile" layoutX="431.0" layoutY="13.0" mnemonicParsing="false" onAction="#profile" prefHeight="26.0" prefWidth="154.0" styleClass="search-button" stylesheets="@../values/style.css" text="Mon profile" textFill="WHITE" />
                            </children></Pane>
-                        <Pane prefHeight="84.0" prefWidth="96.0" />
                      </children>
                      <VBox.margin>
                         <Insets left="20.0" right="20.0" top="10.0" />
@@ -86,63 +96,47 @@
             </VBox>
          </center>
       </BorderPane>
-      <Label fx:id="nom" layoutX="250.0" layoutY="200.0" text="Nom" textFill="WHITE">
+      <Label fx:id="id" layoutX="250.0" layoutY="250.0" opacity="0.0" text="Label" textFill="WHITE">
          <font>
             <Font name="Cambria" size="24.0" />
          </font>
       </Label>
-      <Label fx:id="prenom" layoutX="250.0" layoutY="425.0" prefHeight="30.0" prefWidth="158.0" text="Date" textFill="WHITE">
+      <Label fx:id="metier" layoutX="250.0" layoutY="450.0" text="Label" textFill="WHITE">
          <font>
             <Font name="Cambria" size="24.0" />
          </font>
       </Label>
-      <Label fx:id="jeton" layoutX="250.0" layoutY="275.0" text="Produit" textFill="WHITE">
-         <font>
-            <Font name="Cambria" size="24.0" />
-         </font>
-      </Label>
-      <Label fx:id="nom" layoutX="250.0" layoutY="350.0" text="Description" textFill="WHITE">
-         <font>
-            <Font name="Cambria" size="24.0" />
-         </font>
-      </Label>
-      <Label fx:id="adresse" layoutX="250.0" layoutY="500.0" prefHeight="30.0" prefWidth="326.0" text="Jeton" textFill="WHITE">
-         <font>
-            <Font name="Cambria" size="24.0" />
-         </font>
-      </Label>
-      <Label fx:id="email" layoutX="250.0" layoutY="575.0" text="Image" textFill="WHITE">
-         <font>
-            <Font name="Cambria" size="24.0" />
-         </font>
-      </Label>
-      <Button fx:id="profile" layoutX="1200.0" layoutY="10.0" mnemonicParsing="false" onAction="#profile" prefHeight="26.0" prefWidth="154.0" styleClass="search-button" stylesheets="@../values/style.css" text="Mon profile" textFill="WHITE" />
-      <Label fx:id="nom" layoutX="100.0" layoutY="200.0" prefHeight="24.0" prefWidth="86.0" text="Nom" textFill="WHITE">
+      <Label layoutX="100.0" layoutY="450.0" prefHeight="24.0" prefWidth="118.0" text="metier" textFill="WHITE">
          <font>
             <Font name="Cambria" size="20.0" />
          </font>
       </Label>
-      <Label fx:id="produit" layoutX="100.0" layoutY="275.0" text="Produit" textFill="WHITE">
+      <Label layoutX="100.0" layoutY="525.0" prefHeight="24.0" prefWidth="86.0" text="adresse" textFill="WHITE">
          <font>
             <Font name="Cambria" size="20.0" />
          </font>
       </Label>
-      <Label fx:id="description" layoutX="100.0" layoutY="350.0" text="Description" textFill="WHITE">
+      <Label layoutX="100.0" layoutY="300.0" prefHeight="70.0" prefWidth="86.0" text="nom" textFill="WHITE">
          <font>
             <Font name="Cambria" size="20.0" />
          </font>
       </Label>
-      <Label fx:id="date" layoutX="100.0" layoutY="425.0" text="date" textFill="WHITE">
+      <Label fx:id="adresse" layoutX="250.0" layoutY="525.0" text="Label" textFill="WHITE">
          <font>
-            <Font name="Cambria" size="20.0" />
+            <Font name="Cambria" size="24.0" />
          </font>
       </Label>
-      <Label fx:id="jeton" layoutX="100.0" layoutY="500.0" text="jeton" textFill="WHITE">
+      <Label fx:id="responsable" layoutX="250.0" layoutY="390.0" text="Label" textFill="WHITE">
          <font>
-            <Font name="Cambria" size="20.0" />
+            <Font name="Cambria" size="24.0" />
          </font>
       </Label>
-      <Label fx:id="image" layoutX="100.0" layoutY="575.0" text="image" textFill="WHITE">
+      <Label fx:id="nom" layoutX="250.0" layoutY="320.0" text="Label" textFill="WHITE">
+         <font>
+            <Font name="Cambria" size="24.0" />
+         </font>
+      </Label>
+      <Label layoutX="100.0" layoutY="375.0" prefHeight="53.0" prefWidth="116.0" text="responsable" textFill="WHITE">
          <font>
             <Font name="Cambria" size="20.0" />
          </font>

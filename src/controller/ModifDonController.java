@@ -5,9 +5,6 @@
  */
 package controller;
 
-import static controller.AfficheController.k;
-import static controller.AfficheDonController.m;
-import static controller.AfficheDonController.s;
 import java.net.URL;
 import java.sql.Date;
 import java.util.ResourceBundle;
@@ -57,11 +54,11 @@ public class ModifDonController implements Initializable {
                         associationservice  as = new associationservice ();
                         
                         
-                        Don d = new Don((produit.getText()),"ggg",(description.getText()),date,Integer.valueOf(jeton.getText()),nom.getText(),s);
+                        Don d = new Don((produit.getText()),"ggg",(description.getText()),date,Integer.valueOf(jeton.getText()),nom.getText(),Controller.MarketController.h);
                 
                 
 
-                        ds.modifierDon(d,m);
+                        ds.modifierDon(d,Controller.MarketController.f);
 
 		}
     }

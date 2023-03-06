@@ -50,11 +50,11 @@ public class ModifController implements Initializable {
 			//ID est un auto incremente il ne sera pas utulise dans la requete d'ajout
 			associationservice  as = new associationservice ();
                         
-                        association a = new association(nom.getText(),"ggg",adresse.getText(),metier.getText(),responsable.getText());
+                        association a = new association(nom.getText(),adresse.getText(),metier.getText(),"ggg",responsable.getText());
                 
                 
 
-                        as.modifierAssociation(a,k);
+                        as.modifierAssociation(a,Controller.ExpertiseADMINController.x);
 
 		}
     }

@@ -79,7 +79,7 @@ public class AjoutController implements Initializable {
                 {
 			//ID est un auto incremente il ne sera pas utulise dans la requete d'ajout
                         Donservice ds = new Donservice();
-                        Don d = new Don ((nom.getText()),(produit.getText()),(description.getText()),(Date.valueOf(localDate)),(Integer.valueOf(jeton.getText())),"gggg",k);
+                        Don d = new Don ((produit.getText()),"gggg",(description.getText()),(Date.valueOf(localDate)),(Integer.valueOf(jeton.getText())),(nom.getText()),Controller.ExpertiseADMINController.x);
                         
 
                         ds.ajoutDon(d);

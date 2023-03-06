@@ -1,5 +1,6 @@
 package Controller;
 
+import static Controller.ExpertiseADMINController.x;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -18,6 +19,8 @@ import models.Don;
 
 import java.io.IOException;
 import java.net.URL;
+import java.sql.Date;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
@@ -25,6 +28,8 @@ import javafx.event.ActionEvent;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
 import service.Donservice;
@@ -33,11 +38,7 @@ public class MarketController implements Initializable {
     @FXML
     private VBox chosenFruitCard;
     @FXML
-    private Button supprimer;
-    @FXML
     private Button profile;
-    @FXML
-    private Label role;
     @FXML
     private ScrollPane scroll;
     @FXML
@@ -52,22 +53,31 @@ public class MarketController implements Initializable {
     private MyListener myListener;
     Donservice gs = new Donservice();
     @FXML
-    private Label prenom;
-    @FXML
     private Label jeton;
     @FXML
     private Label nom;
     @FXML
-    private Label adresse;
-    @FXML
-    private Label email;
-    @FXML
     private Label produit;
     @FXML
-    private Label description;
+    private Button supprimerE;
+    @FXML
+    private Label id;
+    
+    @FXML
+    private Label id_association;
     @FXML
     private Label date;
+    @FXML
+    private Label discription;
     
+    public static int f;
+        public static int h;
+
+    
+    LocalDate localDate = LocalDate.now();
+    @FXML
+    private Button ModfierExpertise;
+
     
     private List<Don> getData() {
         
@@ -81,13 +91,18 @@ public class MarketController implements Initializable {
 
     private void setChosenFruit(Don fruit) {
         nom.setText(fruit.getNom());
-       jeton.setText(String.valueOf(fruit.getJeton()));
-      //image = new Image(getClass().getResourceAsStream(fruit.getImgSrc()));
-        //fruitImg.setImage(image);
-        produit.setText(fruit.getNom());
-        description.setText(fruit.getDescription());
+        id.setText(String.valueOf(fruit.getId_don()));
+        produit.setText(fruit.getProduit());
+        discription.setText(fruit.getDescription());
         image.setText(fruit.getImage());
-        adresse.setText(fruit.getNom());
+        id_association.setText(String.valueOf(fruit.getId_association()));
+        jeton.setText(String.valueOf(fruit.getJeton()));
+        date.setText(localDate.toString()); 
+        f = Integer.valueOf(id.getText());
+        h = Integer.valueOf(id_association.getText());
+
+
+       
     }
 
     @Override
@@ -138,9 +153,6 @@ public class MarketController implements Initializable {
         }
     }
 
-    @FXML
-    private void supprimer(ActionEvent event) {
-    }
 
     @FXML
     private void profile(ActionEvent event) throws IOException {
@@ -152,6 +164,28 @@ public class MarketController implements Initializable {
             stage7.setScene(scene7);
             stage7.show(); 
         
+    }
+
+
+    @FXML
+    private void ModfierExpertise(ActionEvent event) throws IOException {
+        Parent root2 = FXMLLoader.load(getClass().getResource("../gui/modifDon.fxml"));
+            Scene scene2 = new Scene(root2);
+            Stage stage2;
+            stage2 = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage2.setScene(scene2);
+            stage2.show(); 
+    }
+
+    @FXML
+    private void supprimerE(ActionEvent event) {
+        Donservice ds = new Donservice();
+       Alert alert = new Alert(AlertType.INFORMATION);
+		alert.setTitle("Supprimer Expertise");
+		alert.setHeaderText(null);
+		alert.setContentText("Expertise supprimé avec succès ! !");
+		alert.showAndWait();
+       gs.supprimeDon(ExpertiseADMINController.x);
     }
 
 }
