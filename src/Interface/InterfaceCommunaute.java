@@ -28,5 +28,8 @@ public interface InterfaceCommunaute {
     
     public void modifierCommunaute(Communaute c,int x) ;
     
+    
+    
+    
 }
     

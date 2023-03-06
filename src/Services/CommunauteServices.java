@@ -97,7 +97,7 @@ public class CommunauteServices implements InterfaceCommunaute  {
     public List<Communaute> recherche(String Nom) {
         List<Communaute> communautes = new ArrayList<>();
         String request;
-       request = "SELECT * FROM communauté WHERE Nom='"+Nom+"'";
+       request = "SELECT * FROM communauté WHERE Nom like '%"+Nom+"%' or Description like '%"+Nom+"%' or  Type like '%"+Nom+"%' or Location like '%"+Nom+"%'";
         try {
             Statement st = cnx.createStatement();
             ResultSet rs = st.executeQuery(request);
@@ -160,19 +160,20 @@ public class CommunauteServices implements InterfaceCommunaute  {
        
         try {
             String req ; 
-            req = "UPDATE `communauté` SET `Nom`=?,`Description`=?,`Type`=?,`Location`=?,`Date`=? WHERE Id='"+x+"'";
+            req = "UPDATE `communauté` SET `Nom`=?,`Description`=?,`Type`=?,`Location`=? WHERE Id='"+x+"'";
             PreparedStatement ps = cnx.prepareStatement(req);
             ps.setString(1, c.getNom());
             ps.setString(2, c.getDescription());
             ps.setString(3, c.getType());
             ps.setString(4, c.getLocation());
-            ps.setDate(5, c.getDate());
+      
             ps.executeUpdate();
             System.out.println("Communuté est modifié");
             } catch (SQLException ex) {
                 System.out.println(ex.getMessage());
     }
     }
+    
     
 
 

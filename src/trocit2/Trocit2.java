@@ -20,19 +20,24 @@ public class Trocit2 {
 
     public static void main(String[] args) {
        CommunauteServices  ps = new CommunauteServices ();
+        ClubServices  pss = new ClubServices ();
        LocalDate localDate = LocalDate.now();
        //Date date = new Date(2022,12,02);
         Communaute c = new Communaute ("BigData","AAAAAAAA", "IT","tunis",Date.valueOf(localDate));
         Communaute c1 = new Communaute ("Informatiqu","BBB", "Science","Médenine",Date.valueOf(localDate));
         Communaute c2 = new Communaute ("BigData","ccCCC", "Gestion","Sousse",Date.valueOf(localDate));
-       
+       Club C =new Club("Innovation Geeks","Iheb_Zaidi",10,"FR");
         //ps.ajouterCommunaute(c);
         //ps.ajouterCommunaute(c1);
         //ps.ajouterCommunaute(c2);
         System.out.println("///////////////////////");
-        ps.afficherCommunaute().forEach(System.out::println);
+        //ps.afficherCommunaute().forEach(System.out::println);
        
+        
+        pss.Calcul_Comunaute();
+        
         System.out.println("///////////////////////");
+        //pss.modifierClub(C, 10);
         //ps.trie().forEach(System.out::println);
           //System.out.println("///////////////////////");
        //ps.recherche("BigData").forEach(System.out::println);
@@ -47,22 +52,20 @@ public class Trocit2 {
      // System.out.println("///////////////////////");
       
       //ps.afficherCommunaute().forEach(System.out::println);
-     ps.modifierCommunaute(c1,11);
-     ps.modifierCommunaute(c2, 12);
-     ps.modifierCommunaute(c2, 13);
+   //  ps.modifierCommunaute(c1,11);
+   ////  ps.modifierCommunaute(c2, 13);
      
-      System.out.println("///////////////////////");
-        ps.afficherCommunaute().forEach(System.out::println);
+    //  System.out.println("///////////////////////");
+    //    ps.afficherCommunaute().forEach(System.out::println);
        
-        System.out.println("///////////////////////");
+      //  System.out.println("///////////////////////");
      
-     ClubServices ps1 =new ClubServices();
-     Club C =new Club("Innovation Geeks","Iheb_Zaidi",10,"FR",11);
-     Club C1 =new Club("algobrain","Iheb Zaidi",10,"TN",12);
+   ///  Club C =new Club("Innovation Geeks","Iheb_Zaidi",10,"FR",11);
+    // Club C1 =new Club("algobrain","Iheb Zaidi",10,"TN",12);
 
-     Club C2 =new Club("devops","Yassine",12,"FR",13);
+    // Club C2 =new Club("devops","Yassine",12,"FR",13);
      
-     ps1.ajouterClub(C);
+    // ps1.ajouterClub(C);
      //ps1.ajouterClub(C1);
      //ps1.ajouterClub(C2);
      //ps1.supprimerClub(3);

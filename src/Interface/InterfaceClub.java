@@ -28,4 +28,6 @@ public interface InterfaceClub {
     
     public void modifierClub(Club c,int x) ;
     
+    public String Calcul_Comunaute();
+    
 }

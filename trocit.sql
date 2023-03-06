@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1
--- Généré le : mer. 15 fév. 2023 à 15:01
+-- Généré le : dim. 05 mars 2023 à 17:03
 -- Version du serveur : 10.4.27-MariaDB
 -- Version de PHP : 8.2.0
 
@@ -41,9 +41,7 @@ CREATE TABLE `club` (
 --
 
 INSERT INTO `club` (`Id`, `Club_name`, `Manager_name`, `Capacity`, `Location`, `Id_communaute`) VALUES
-(3, 'Innovation Geeks', 'Iheb_Zaidi', 10, 'FR', 8),
-(4, 'dev', 'Yassine_Boulares', 10, 'TN', 9),
-(5, 'devops', 'Hama', 12, 'FR', 10);
+(10, 'DEVOPS', 'Iheb Zaidi', 12, 'France', 17);
 
 -- --------------------------------------------------------
 
@@ -65,9 +63,13 @@ CREATE TABLE `communauté` (
 --
 
 INSERT INTO `communauté` (`Id`, `Nom`, `Description`, `Type`, `Location`, `Date`) VALUES
-(8, 'BigData', 'aaaa', 'IT', 'tunis', '3923-01-02'),
-(9, 'Informatique', 'bbbb', 'Science', 'Médenine', '3923-01-02'),
-(10, 'BigData', 'cccc', 'Gestion', 'Sousse', '3923-01-02');
+(11, 'IT', '', '', '', '2023-02-22'),
+(12, 'HKVLH', 'UOGJGKJG', 'JLVJ?./', 'LJJ', '2023-02-22'),
+(13, 'BigData', 'ccCCC', 'Gestion', 'Sousse', '2023-02-22'),
+(14, 'NOM', 'YUFIDTC', 'LUHIK', 'AAA', '2023-02-22'),
+(17, 'AA', 'AA', 'AA', 'AA', '2023-02-22'),
+(18, 'Big Data', 'Hello', 'IT', 'Médenine', '2023-02-22'),
+(20, 'IT', 'DEVOPES', 'informatique', 'France', '2023-02-23');
 
 --
 -- Index pour les tables déchargées
@@ -94,13 +96,13 @@ ALTER TABLE `communauté`
 -- AUTO_INCREMENT pour la table `club`
 --
 ALTER TABLE `club`
-  MODIFY `Id` int(250) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `Id` int(250) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
 
 --
 -- AUTO_INCREMENT pour la table `communauté`
 --
 ALTER TABLE `communauté`
-  MODIFY `Id` int(250) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `Id` int(250) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
 
 --
 -- Contraintes pour les tables déchargées

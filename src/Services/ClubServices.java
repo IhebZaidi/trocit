@@ -89,6 +89,7 @@ public class ClubServices implements InterfaceClub{
                 
                 //
                 clubs.add(c);
+                          
             }
         } catch (SQLException ex) {
             Logger.getLogger(ClubServices.class.getName()).log(Level.SEVERE, null, ex);
@@ -100,7 +101,7 @@ public class ClubServices implements InterfaceClub{
     public List<Club> recherche(String Club_name) {
         List<Club> clubs = new ArrayList<>();
         String request;
-       request = "SELECT * FROM club WHERE Club_name='"+Club_name+"'";
+       request = "SELECT * FROM communauté WHERE Club_name like '%"+Club_name+"%' or Manager_name like '%"+Club_name+"%' or  Capacity like '%"+Club_name+"%' or Location like '%"+Club_name+"%' or Id_communaute like '%"+Club_name+"%'";
         try {
             Statement st = cnx.createStatement();
             ResultSet rs = st.executeQuery(request);
@@ -160,23 +161,51 @@ public class ClubServices implements InterfaceClub{
 
     @Override
     public void modifierClub(Club c,int x) {
-       
+        System.out.println(c.toString());System.out.println(x);
         try {
             String req ; 
-            req = "UPDATE `club` SET `Club_name`=?,`Manager_name`=?,`Capacity`=?,`Location`=?,`Id_communaute`=? WHERE Id='"+x+"'";
+            req = "UPDATE `club` SET `Club_name`=?,`Manager_name`=?,`Capacity`=?,`Location`=? WHERE Id='"+x+"'";
             PreparedStatement ps = cnx.prepareStatement(req);
             ps.setString(1, c.getClub_name());
             ps.setString(2, c.getManager_name());
             ps.setInt(3, c.getCapacity());
             ps.setString(4, c.getLocation());
-            ps.setInt(5, c.getId_communaute());
+          
             ps.executeUpdate();
             System.out.println("Club est modifié");
             } catch (SQLException ex) {
                 System.out.println(ex.getMessage());
     }
     }
-
+@Override
+    public String Calcul_Comunaute() {
+        String livreurAvecPlusGrandNombreDeCommandes = null;
+        int plusGrandNombreDeCommandes = 0;
+       String request = "SELECT Id_communaute, COUNT(*) AS nombre_de_commuanute FROM club GROUP BY Id_communaute";
+        try {
+            Statement st = cnx.createStatement();
+            ResultSet rs = st.executeQuery(request);
+          
+            while(rs.next()){
+                String commuanute = rs.getString("Id_communaute");
+                int commandes = rs.getInt("nombre_de_commuanute");
+                if (commandes > plusGrandNombreDeCommandes) {
+                 livreurAvecPlusGrandNombreDeCommandes = commuanute;
+                 plusGrandNombreDeCommandes = commandes;
+    }
+                
+                //
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(ClubServices.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        
+        if (livreurAvecPlusGrandNombreDeCommandes != null) {
+        System.out.println(livreurAvecPlusGrandNombreDeCommandes + " a le plus grand nombre de Communaute : " + plusGrandNombreDeCommandes);
+    // Ajouter votre code pour attribuer un cadeau ou un badge spécial ici
+}
+            return livreurAvecPlusGrandNombreDeCommandes + " a le plus grand nombre de Communaute : " + plusGrandNombreDeCommandes ;
+    }
 
     
 }
