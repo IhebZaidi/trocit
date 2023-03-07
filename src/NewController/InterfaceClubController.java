@@ -3,33 +3,30 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package com.edu.project.Controller;
+package NewController;
 
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.AnchorPane;
+import javafx.scene.text.Text;
 
 /**
  * FXML Controller class
  *
  * @author Iheb
  */
-public class AjoutertransportController implements Initializable {
+public class InterfaceClubController implements Initializable {
 
     @FXML
-    private AnchorPane anchorme;
+    private TextField utilisateurTextField;
     @FXML
-    private TextField nameclub;
+    private PasswordField motDePasseTextField;
     @FXML
-    private TextField Managerclub;
-    @FXML
-    private TextField capaiteclub;
-    @FXML
-    private TextField locationclub;
+    private Text messageErreur;
 
     /**
      * Initializes the controller class.
@@ -40,11 +37,7 @@ public class AjoutertransportController implements Initializable {
     }    
 
     @FXML
-    private void annulerclub(ActionEvent event) {
-    }
-
-    @FXML
-    private void ajouterclub(ActionEvent event) {
+    private void seConnecterBtnHandler(ActionEvent event) {
     }
     
 }

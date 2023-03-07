@@ -16,10 +16,10 @@
    <children>
       <ImageView fitHeight="150.0" fitWidth="200.0" layoutX="353.0" layoutY="33.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../Image/Trocit.png" />
+            <Image url="@../Image/Rate.png" />
          </image>
       </ImageView>
-      <Label layoutX="389.0" layoutY="133.0" text="Rating" textFill="#ae1818">
+      <Label layoutX="367.0" layoutY="131.0" text="Rating" textFill="#ae1818">
          <font>
             <Font name="Cambria Bold Italic" size="42.0" />
          </font>

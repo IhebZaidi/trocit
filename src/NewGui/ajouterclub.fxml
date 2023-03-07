@@ -13,9 +13,9 @@
 
 <AnchorPane id="AnchorPane" fx:id="anchorme" prefHeight="618.0" prefWidth="874.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="NewController.ajouterClubController">
    <children>
-      <ImageView fitHeight="119.0" fitWidth="228.0" layoutX="340.0" layoutY="87.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fitHeight="119.0" fitWidth="143.0" layoutX="363.0" layoutY="87.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../Image/Trocit.png" />
+            <Image url="@../Image/club.png" />
          </image>
       </ImageView>
       <TextField fx:id="nameclub" layoutX="109.0" layoutY="242.0" promptText="club name">

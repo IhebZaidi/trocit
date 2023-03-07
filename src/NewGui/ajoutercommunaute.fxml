@@ -15,7 +15,7 @@
    <children>
       <ImageView fitHeight="124.0" fitWidth="257.0" layoutX="310.0" layoutY="105.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../Image/Trocit.png" />
+            <Image url="@../Image/Communaute.png" />
          </image>
       </ImageView>
       <Label layoutX="229.0" layoutY="22.0" text="Ajouter Communaute" textFill="#ae1818">

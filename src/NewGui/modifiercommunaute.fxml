@@ -23,9 +23,9 @@
             <String fx:value="shadow" />
          </styleClass>
       </TextField>
-      <ImageView fitHeight="91.0" fitWidth="210.0" layoutX="366.0" layoutY="66.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fitHeight="91.0" fitWidth="169.0" layoutX="367.0" layoutY="71.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../Image/Trocit.png" />
+            <Image url="@../Image/Communaute.png" />
          </image>
       </ImageView>
       <TextField fx:id="descriptioncomm" layoutX="261.0" layoutY="243.0" promptText="description" stylesheets="@../values/style.css">

@@ -296,10 +296,10 @@ public class communauteviewController implements Initializable {
         
          anchorforedit.setVisible(true);
            
-                fxml = FXMLLoader.load(getClass().getResource("../NewGui/ajouterrating.fxml"));
-                         FXMLLoader load = new FXMLLoader(getClass().getResource("../NewGui/ajouterrating.fxml"));
+                fxml = FXMLLoader.load(getClass().getResource("../NewGui/AjouterratingAdmin.fxml"));
+                         FXMLLoader load = new FXMLLoader(getClass().getResource("../NewGui/AjouterratingAdmin.fxml"));
                            Parent root =load.load();
-                           AjoutercratingController c2=  load.getController();
+                           AjouterratingAdminController c2=  load.getController();
                            Rating r = new Rating();
                            r.setId_comm(currentcamp.getId());
                            r.setId_utilisateur(1);

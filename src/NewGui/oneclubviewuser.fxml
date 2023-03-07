@@ -15,9 +15,9 @@
       <String fx:value="shadow" />
    </styleClass>
    <children>
-      <ImageView fitHeight="150.0" fitWidth="200.0" layoutX="221.0" layoutY="7.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fitHeight="121.0" fitWidth="137.0" layoutX="243.0" layoutY="7.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../Image/Trocit.png" />
+            <Image url="@../Image/club.png" />
          </image>
       </ImageView>
       <Label fx:id="Club_name" layoutX="260.0" layoutY="148.0" text="Club_name">
