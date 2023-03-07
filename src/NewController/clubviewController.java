@@ -262,5 +262,102 @@ public class clubviewController implements Initializable {
         a.show();
     }
 
+    @FXML
+    private void rechercher(KeyEvent event) throws SQLException {
+        
+        
+        
+         campings.clear();
+               campings.addAll(getData(searchbox.getText()));
+        if (campings.size() > 0) {
+              grid.getChildren().clear();
+            setChosenCamping(campings.get(0));
+            myListener = new MyListener() {
+           
+
+            
+
+          
+                @Override
+                public void onClickListener(Club club) {
+                   setChosenCamping(club);
+                }
+
+                  @Override
+                  public void onClickListener(Communaute communaute) {
+                      throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+                  }
+
+                  @Override
+                  public void onClickListener(Rating rate) {
+                      throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+                  }
+
+      
+            };
+        }
+        int column = 0;
+        int row = 1;
+        try {
+            for (int i = 0; i < campings.size(); i++) {
+                FXMLLoader fxmlLoader = new FXMLLoader();
+                fxmlLoader.setLocation(getClass().getResource("../NewGui/oneclubview.fxml"));
+                AnchorPane anchorPane = fxmlLoader.load();
+
+                OneclubviewController OneclubviewController = fxmlLoader.getController();
+                OneclubviewController.setData(campings.get(i),myListener);
+
+                if (column == 2) {
+                    column = 0;
+                    row++;
+                }
+
+                grid.add(anchorPane, column++, row); //(child,column,row)
+                //set grid width
+                grid.setMinWidth(Region.USE_COMPUTED_SIZE);
+                grid.setPrefWidth(Region.USE_COMPUTED_SIZE);
+                grid.setMaxWidth(Region.USE_PREF_SIZE);
+
+                //set grid height
+                grid.setMinHeight(Region.USE_COMPUTED_SIZE);
+                grid.setPrefHeight(Region.USE_COMPUTED_SIZE);
+                grid.setMaxHeight(Region.USE_PREF_SIZE);
+
+                GridPane.setMargin(anchorPane, new Insets(10));
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
     
+    
+    
+    
+      private List<Club> getData(String recherche) throws SQLException {
+      
+            List<Club> campings = new ArrayList<>();
+        ClubServices s = new ClubServices();
+        Club camp1;
+
+        for (int i = 0; i < s.recherche(recherche).size(); i++) {
+            Club get = s.recherche(recherche).get(i);
+            
+            
+            camp1 = new Club();
+            camp1.setId(get.getId());
+            camp1.setClub_name(get.getClub_name());
+            camp1.setManager_name(get.getManager_name());
+            camp1.setCapacity(get.getCapacity());
+            camp1.setLocation(get.getLocation());
+         
+           
+            
+         
+            campings.add(camp1);
+        }
+    
+
+      
+        return campings;
+    }
 }

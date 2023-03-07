@@ -28,7 +28,7 @@ public class NewFXMain extends Application {
    @Override
     public void start(Stage primaryStage){
          try {
-            Parent root = FXMLLoader.load(getClass().getResource("../NewGui/AfficherClubUser.fxml"));
+            Parent root = FXMLLoader.load(getClass().getResource("../NewGui/clubview.fxml"));
              Scene scene = new Scene(root);
               primaryStage.setTitle("Afficher Club");
               //primaryStage.setTitle("Afficher Communaute");

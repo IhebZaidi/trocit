@@ -9,6 +9,7 @@ import Models.Club;
 import Models.Communaute;
 import Services.ClubServices;
 import Services.CommunauteServices;
+import com.edu.project.services.Mail;
 import java.io.IOException;
 import java.net.URL;
 import java.sql.Date;
@@ -67,7 +68,7 @@ public class ajouterClubController implements Initializable {
     }
 
     @FXML
-    private void ajouterclub(ActionEvent event) throws IOException {
+    private void ajouterclub(ActionEvent event) throws IOException, Exception {
    
     
   
@@ -76,6 +77,7 @@ public class ajouterClubController implements Initializable {
           
   int i=Integer.parseInt(capaiteclub.getText());
             c.ajouterClub(new Club(nameclub.getText(), Managerclub.getText(), i, locationclub.getText()  ,thiscamp.getId()));
+              Mail.sendMail("user@example.com", 1);
                 Alert a = new Alert(Alert.AlertType.INFORMATION, "your club add success");
                 a.show();
                             anchorme.setVisible(false);

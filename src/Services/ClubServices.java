@@ -101,7 +101,7 @@ public class ClubServices implements InterfaceClub{
     public List<Club> recherche(String Club_name) {
         List<Club> clubs = new ArrayList<>();
         String request;
-       request = "SELECT * FROM communauté WHERE Club_name like '%"+Club_name+"%' or Manager_name like '%"+Club_name+"%' or  Capacity like '%"+Club_name+"%' or Location like '%"+Club_name+"%' or Id_communaute like '%"+Club_name+"%'";
+       request = "SELECT * FROM club WHERE Club_name like '%"+Club_name+"%' or Manager_name like '%"+Club_name+"%' or  Capacity like '%"+Club_name+"%' or Location like '%"+Club_name+"%'";
         try {
             Statement st = cnx.createStatement();
             ResultSet rs = st.executeQuery(request);
