@@ -17,7 +17,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1300.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.MarketController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1300.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.DonADMINController">
    <children>
       <BorderPane layoutX="6.0" prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <left>
@@ -32,11 +32,7 @@
                         </ImageView>
                      </children>
                   </HBox>
-                  <Pane prefHeight="64.0" prefWidth="510.0" VBox.vgrow="ALWAYS">
-                     <children>
-                        <Button fx:id="ModfierExpertise" layoutX="355.0" layoutY="15.0" mnemonicParsing="false" onAction="#ModfierExpertise" prefHeight="30.0" prefWidth="100.0" style="-fx-background-color: #6DD100;" styleClass="search-box" stylesheets="@../values/style.css" text="Modfier " textFill="WHITE" />
-                        <Button fx:id="supprimerE" layoutX="60.0" layoutY="17.0" mnemonicParsing="false" onAction="#supprimerE" prefHeight="26.0" prefWidth="138.0" style="-fx-background-color: #6DD100;" styleClass="search-box" stylesheets="@../values/style.css" text="Supprimer" textFill="WHITE" />
-                     </children></Pane>
+                  <Pane prefHeight="64.0" prefWidth="510.0" VBox.vgrow="ALWAYS" />
                   <VBox fx:id="chosenFruitCard" alignment="CENTER" prefHeight="412.0" prefWidth="410.0" stylesheets="@../values/style.css">
                      <VBox.margin>
                         <Insets left="50.0" right="50.0" />
@@ -92,11 +88,6 @@
          </center>
       </BorderPane>
       <Label fx:id="id" layoutX="250.0" layoutY="240.0" opacity="0.0" text="Label" textFill="WHITE">
-         <font>
-            <Font name="Cambria" size="24.0" />
-         </font>
-      </Label>
-      <Label fx:id="image" layoutX="250.0" layoutY="500.0" text="Label" textFill="WHITE">
          <font>
             <Font name="Cambria" size="24.0" />
          </font>
@@ -161,5 +152,6 @@
             <Font name="Cambria" size="24.0" />
          </font>
       </Label>
+      <ImageView fx:id="imageView" fitHeight="67.0" fitWidth="124.0" layoutX="235.0" layoutY="486.0" pickOnBounds="true" preserveRatio="true" />
    </children>
 </AnchorPane>

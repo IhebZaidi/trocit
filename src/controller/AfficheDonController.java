@@ -98,7 +98,7 @@ public class AfficheDonController implements Initializable {
     private void ajout(MouseEvent event) {
         
         try {
-            Parent root = FXMLLoader.load(getClass().getResource("../gui/affiche.fxml"));
+            Parent root = FXMLLoader.load(getClass().getResource("../gui/afficheDon.fxml"));
             
             Scene scene = new Scene(root);
             Stage stage = new Stage();

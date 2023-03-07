@@ -6,6 +6,9 @@
 package service;
 
 import interfaces.doninterface;
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
 import models.Don;
 import utilities.Connexion;
 import java.sql.Connection;
@@ -17,6 +20,7 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.ArrayList;
+import java.util.Base64;
 import models.association;
 /**
  *
@@ -211,5 +215,9 @@ public class Donservice implements doninterface{
                 System.out.println(ex.getMessage());
     }
     }
-    
+    public static String encodeImage(String imagePath) throws IOException {
+        File file = new File(imagePath);
+        String imageString = Base64.getEncoder().encodeToString(Files.readAllBytes(file.toPath()));
+        return imageString;
+    }
 }

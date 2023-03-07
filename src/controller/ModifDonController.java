@@ -54,11 +54,11 @@ public class ModifDonController implements Initializable {
                         associationservice  as = new associationservice ();
                         
                         
-                        Don d = new Don((produit.getText()),"ggg",(description.getText()),date,Integer.valueOf(jeton.getText()),nom.getText(),Controller.MarketController.h);
+                        Don d = new Don((produit.getText()),"ggg",(description.getText()),date,Integer.valueOf(jeton.getText()),nom.getText(),Controller.DonUserController.h);
                 
                 
 
-                        ds.modifierDon(d,Controller.MarketController.f);
+                        ds.modifierDon(d,Controller.DonUserController.f);
 
 		}
     }
