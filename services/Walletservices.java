@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package services;
-import intrfaces.Walletinterface;
+import interfaces.Walletinterface;
 import models.Wallet;
 import utilities.Connexion;
 import java.sql.Connection;

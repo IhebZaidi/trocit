@@ -64,7 +64,7 @@ public static String az;
     private void signup(ActionEvent event) throws IOException {
             
         
-            Parent root1 = FXMLLoader.load(getClass().getResource("../gui/inscrir.fxml"));
+            Parent root1 = FXMLLoader.load(getClass().getResource("../gui/inscrirtroqeur.fxml"));
             Scene scene1 = new Scene(root1);
             Stage stage1;
             stage1 = (Stage) ((Node) event.getSource()).getScene().getWindow();
@@ -90,12 +90,17 @@ public static String az;
         Userservices GS = new Userservices();
         int id;
         int id1;
+        int id2;
+        int id3;
         id1=GS.Login1(email.getText().toString(), password.getText().toString());
         id = GS.Login(email.getText().toString(), password.getText().toString());
+        id2 =GS.Login2(email.getText().toString(), password.getText().toString());
+         id3 =GS.Login3(email.getText().toString(), password.getText().toString());
+
         
         if (id!= (-1)){
             v = GS.getbyemail_user(email.getText().toString());
-            Parent root2 = FXMLLoader.load(getClass().getResource("../views/market.fxml"));
+            Parent root2 = FXMLLoader.load(getClass().getResource("../gui/dashboardadmin.fxml"));
             Scene scene2 = new Scene(root2);
             Stage stage2;
             stage2 = (Stage) ((Node) event.getSource()).getScene().getWindow();
@@ -108,7 +113,20 @@ public static String az;
         
          if (id1!= (-1)){
             v = GS.getbyemail_user(email.getText().toString());
-            Parent root2 = FXMLLoader.load(getClass().getResource("../sample/sample.fxml"));
+            Parent root2 = FXMLLoader.load(getClass().getResource("../gui/clientinterface.fxml"));
+            Scene scene2 = new Scene(root2);
+            Stage stage2;
+            stage2 = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage2.setScene(scene2);
+            stage2.show(); 
+            az=email.getText();
+        
+        
+        }
+         
+         if (id2!= (-1)){
+            v = GS.getbyemail_user(email.getText().toString());
+            Parent root2 = FXMLLoader.load(getClass().getResource("../gui/LivraisonAdmin.fxml"));
             Scene scene2 = new Scene(root2);
             Stage stage2;
             stage2 = (Stage) ((Node) event.getSource()).getScene().getWindow();
@@ -131,7 +149,7 @@ public static String az;
         }
 
     @FXML
-    private void forget(ActionEvent event) {
+    private void forget(ActionEvent event) throws Exception {
         
         if (email.getText().isEmpty()   ) {
         // Alert user to fill in all fields
@@ -146,6 +164,7 @@ public static String az;
          Userservices GS = new Userservices();
         
            GS.Mdp_Oublie(email.getText().toString()); 
+           
         
     }
 

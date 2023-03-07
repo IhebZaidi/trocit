@@ -15,7 +15,7 @@ public class Connexion {
     //DB Credentials
     final String USERNAME = "root";
     final String PASSWORD = "";
-    final String URL = "jdbc:mysql://127.0.0.1:3306/trocit2";
+    final String URL = "jdbc:mysql://127.0.0.1:3306/trocit3";
 //var
     Connection cnx;
     //1 privatisation du constructeur

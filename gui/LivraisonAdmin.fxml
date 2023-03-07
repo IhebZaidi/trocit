@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="746.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.LivraisonsController">
+       <children>
+      <BorderPane layoutX="6.0" prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <left>
+            <VBox prefHeight="758.0" prefWidth="442.0" styleClass="right-bar" stylesheets="@../values/style.css" BorderPane.alignment="CENTER">
+               <children>
+                  <HBox alignment="CENTER" prefHeight="84.0" prefWidth="510.0">
+                     <children>
+                        <ImageView fitHeight="113.0" fitWidth="265.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../img/logo%201.png" />
+                           </image>
+                        </ImageView>
+                     </children>
+                  </HBox>
+                  <VBox fx:id="chosenFruitCard" alignment="CENTER" prefHeight="518.0" prefWidth="342.0">
+                     <VBox.margin>
+                        <Insets left="50.0" right="50.0" />
+                     </VBox.margin>
+                     <styleClass>
+                        <String fx:value="chosen-fruit-card" />
+                        <String fx:value="shadow" />
+                     </styleClass>
+                     <stylesheets>
+                        <URL value="@../values/style.css" />
+                        <URL value="@../GUI/stylelivraison.css" />
+                     </stylesheets>
+                     <children>
+                        <Label fx:id="id_livraison" text="Label" textFill="#d00000" />
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </left>
+         <center>
+            <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
+               <children>
+                  <HBox prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                        <Pane prefHeight="84.0" prefWidth="96.0" />
+                        <Pane prefHeight="100.0" prefWidth="784.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Pane layoutX="212.0" layoutY="7.0" prefHeight="84.0" prefWidth="96.0" />
+                              <Button fx:id="profile" layoutX="496.0" layoutY="37.0" mnemonicParsing="false" onAction="#profile" prefHeight="26.0" prefWidth="154.0" styleClass="search-button" stylesheets="@../GUI/stylelivraison.css" text="Mon profile" textFill="WHITE" />
+                              <Button fx:id="refresh" layoutX="317.0" layoutY="38.0" mnemonicParsing="false" onAction="#refresh" prefHeight="26.0" prefWidth="154.0" styleClass="search-button" stylesheets="@../GUI/stylelivraison.css" text="Refresh" textFill="WHITE" />
+                              <Button fx:id="meteo" layoutX="136.0" layoutY="37.0" mnemonicParsing="false" onAction="#meteo" prefHeight="26.0" prefWidth="154.0" styleClass="search-button" stylesheets="@../GUI/stylelivraison.css" text="Voir la Météo" textFill="WHITE" />
+                           </children></Pane>
+                     </children>
+                     <VBox.margin>
+                        <Insets left="20.0" right="20.0" top="10.0" />
+                     </VBox.margin>
+                  </HBox>
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
+                     <children>
+                        <ScrollPane fx:id="scroll" prefHeight="600.0" prefWidth="758.0" styleClass="transparent" stylesheets="@../values/style.css">
+                           <content>
+                              <GridPane fx:id="grid" prefHeight="0.0" prefWidth="0.0">
+                                 <rowConstraints>
+                                    <RowConstraints minHeight="10.0" prefHeight="30.0" />
+                                 </rowConstraints>
+                              </GridPane>
+                           </content>
+                           <HBox.margin>
+                              <Insets top="10.0" />
+                           </HBox.margin>
+                        </ScrollPane>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </center>
+      </BorderPane>
+      <Label fx:id="date_livraison" layoutX="275.0" layoutY="335.0" prefHeight="30.0" prefWidth="158.0" text="Label" textFill="WHITE">
+         <font>
+            <Font name="Cambria" size="20.0" />
+         </font>
+      </Label>
+      <Label fx:id="id_livreur" layoutX="273.0" layoutY="200.0" prefHeight="26.0" prefWidth="56.0" text="Label" textFill="WHITE">
+         <font>
+            <Font name="Cambria" size="24.0" />
+         </font>
+      </Label>
+      <Label fx:id="date_demande" layoutX="276.0" layoutY="270.0" text="Label" textFill="WHITE">
+         <font>
+            <Font name="Cambria" size="20.0" />
+         </font>
+      </Label>
+      <Label fx:id="etat" layoutX="272.0" layoutY="355.0" prefHeight="112.0" prefWidth="132.0" text="Label" textFill="WHITE">
+         <font>
+            <Font name="Cambria" size="24.0" />
+         </font>
+      </Label>
+      <Label fx:id="id_troc" layoutX="270.0" layoutY="134.0" text="Label" textFill="WHITE">
+         <font>
+            <Font name="Cambria" size="24.0" />
+         </font>
+      </Label>
+      <Label layoutX="75.0" layoutY="136.0" prefHeight="24.0" prefWidth="152.0" text="ID Troc" textFill="WHITE">
+         <font>
+            <Font name="Cambria" size="20.0" />
+         </font>
+      </Label>
+      <Label layoutX="78.0" layoutY="203.0" text="ID Livreur" textFill="WHITE">
+         <font>
+            <Font name="Cambria" size="20.0" />
+         </font>
+      </Label>
+      <Label layoutX="78.0" layoutY="270.0" text="Date Demande" textFill="WHITE">
+         <font>
+            <Font name="Cambria" size="20.0" />
+         </font>
+      </Label>
+      <Label layoutX="78.0" layoutY="335.0" text="Date Livraison" textFill="WHITE">
+         <font>
+            <Font name="Cambria" size="20.0" />
+         </font>
+      </Label>
+      <Label layoutX="79.0" layoutY="401.0" text="Etat" textFill="WHITE">
+         <font>
+            <Font name="Cambria" size="18.0" />
+         </font>
+      </Label>
+      <Button fx:id="modifier" layoutX="136.0" layoutY="571.0" mnemonicParsing="false" onAction="#modifier" prefHeight="48.0" prefWidth="164.0" styleClass="search-box" stylesheets="@../values/style.css" text="Confirmer la livraison" />
+   </children>
+</AnchorPane>

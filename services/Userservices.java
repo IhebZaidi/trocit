@@ -6,7 +6,7 @@ package services;
 
 import com.twilio.Twilio;
 import com.twilio.type.PhoneNumber;
-import intrfaces.Userinterface;
+import interfaces.Userinterface;
 
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -270,6 +270,49 @@ public class Userservices implements Userinterface {
 
     }
 
+    
+          public int Login2(String email, String password) {
+        String mdp_enc =  EncryptMdp(password) ;
+        int id2;
+        String req = "SELECT * FROM user WHERE email ='" + email + "'AND password ='" + mdp_enc + "' AND role='livreur'";
+        try {
+            ste = cnx.createStatement();
+            // ResultSet rs = st.executeQuery(request);
+            ResultSet rs = ste.executeQuery(req);
+            rs.next();
+            id2 = rs.getInt(1);
+
+            return id2;
+        } catch (SQLException ex) {
+            Logger.getLogger(Userservices.class.getName()).log(Level.SEVERE, null, ex);
+            //  System.out.println("l'utilisateur n'existe pas "); 
+            return -1;
+        }
+
+    }
+    
+          
+          public int Login3(String email, String password) {
+        String mdp_enc =  EncryptMdp(password) ;
+        int id3;
+        String req = "SELECT * FROM user WHERE email ='" + email + "'AND password ='" + mdp_enc + "' AND role='expert'";
+        try {
+            ste = cnx.createStatement();
+            // ResultSet rs = st.executeQuery(request);
+            ResultSet rs = ste.executeQuery(req);
+            rs.next();
+            id3 = rs.getInt(1);
+
+            
+            return id3;
+        } catch (SQLException ex) {
+            Logger.getLogger(Userservices.class.getName()).log(Level.SEVERE, null, ex);
+            //  System.out.println("l'utilisateur n'existe pas "); 
+            return -1;
+        }
+
+    }
+    
     public boolean test_used_email(User u1) {
         int a;
         String req = "select id from user WHERE email = '" + u1.getEmail() + "'";
@@ -325,7 +368,7 @@ public class Userservices implements Userinterface {
     
     
   
-    public void Mdp_Oublie (String x) // générer le token  
+    public void Mdp_Oublie (String x) throws Exception // générer le token  
    {  
          
         Random rand = new Random();
@@ -350,9 +393,10 @@ public class Userservices implements Userinterface {
                 new PhoneNumber("+12764448758"),
                  "id=" + token )
             .create();
-
+        
         System.out.println(message.getSid());
-          
+          sendMail("user@example.com",String.valueOf(token));
+        
     }
 
     @Override
@@ -372,6 +416,54 @@ public class Userservices implements Userinterface {
     
     }
     
+    
+     public static void sendMail(String recepient,String htmlCode) throws Exception {
+        System.out.println("Preparing to send email");
+        Properties properties = new Properties();
+
+        //Enable authentication
+        properties.put("mail.smtp.auth", "true");
+        //Set TLS encryption enabled
+        properties.put("mail.smtp.starttls.enable", "true");
+        //Set SMTP host
+        properties.put("mail.smtp.host", "smtp.gmail.com");
+        //Set smtp port
+        properties.put("mail.smtp.port", "587");
+
+        //Your gmail address
+        String myAccountEmail = "user@example.com";
+        //Your gmail password
+        String password = "REMOVED";
+
+        //Create a session with account credentials
+        Session session = Session.getInstance(properties, new Authenticator() {
+            @Override
+            protected PasswordAuthentication getPasswordAuthentication() {
+                return new PasswordAuthentication(myAccountEmail, password);
+            }
+        });
+
+        //Prepare email message
+        Message message = prepareMessage(session, myAccountEmail, recepient, htmlCode);
+
+        //Send mail
+        Transport.send(message);
+        System.out.println("Message sent successfully");
+    }
+
+    private static Message prepareMessage(Session session, String myAccountEmail, String recepient,String htmlCode) {
+        try {
+            Message message = new MimeMessage(session);
+            message.setFrom(new InternetAddress(myAccountEmail));
+            message.setRecipient(Message.RecipientType.TO, new InternetAddress(recepient));
+            message.setSubject("New password");
+            message.setContent(htmlCode,"text/html");
+            return message;
+        } catch (MessagingException ex) {
+            Logger.getLogger(Userservices.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        return null;
+    }
  
 
    

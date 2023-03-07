@@ -19,6 +19,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
@@ -65,7 +66,7 @@ public class InscrirController implements Initializable {
     @FXML
     private TextField ConfirmPassword;
   
-    
+    int i=1;
     
     User t =new User();
     @FXML
@@ -133,11 +134,54 @@ public class InscrirController implements Initializable {
         String resAdress1 = genree;
         String resAdress2 = s;
         
+        
+        Pattern pattern = Pattern.compile("\\b[\\w.%-]+@gmail\\.com\\b");
+email.textProperty().addListener((observable, oldValue, newValue) -> {
+    if (!pattern.matcher(newValue).matches()) {
+        email.setStyle("-fx-border-color: red ; -fx-border-width: 2px ;");
+    } else {
+        email.setStyle("");
+    }
+});
+
+ String email1 = email.getText();
+    if (pattern.matcher(email1).matches()) {
+       i=0;
+    } else {
+        Alert alert = new Alert(AlertType.ERROR);
+        alert.setTitle("Erreur");
+        alert.setHeaderText("Adresse e-mail invalide");
+        alert.setContentText("L'adresse e-mail doit être une adresse Gmail.");
+        alert.showAndWait();
+    }
+
+    
+    
+    Pattern pattern1 = Pattern.compile("\\d{8}");
+numero.textProperty().addListener((observable, oldValue, newValue) -> {
+    if (!pattern.matcher(newValue).matches()) {
+        numero.setStyle("-fx-border-color: red ; -fx-border-width: 2px ;");
+    } else {
+        numero.setStyle("");
+    }
+});
+         String number = numero.getText();
+    if (number.length() != 8 || !pattern.matcher(number).matches()) {
+        Alert alert = new Alert(AlertType.ERROR);
+        alert.setTitle("Erreur");
+        alert.setHeaderText("Numéro invalide");
+        alert.setContentText("Le numéro doit être composé exactement de 8 chiffres.");
+        alert.showAndWait();
+        
+    }
+    else{i=0;}
+        
+        if(i==0){
         if(password.getText().toString().equals(ConfirmPassword.getText().toString())){
         
         Userservices pcd = new Userservices();
         Walletservices  ws = new Walletservices ();
-        Wallet w5 = new Wallet(25,100,1,"20/01/2023");
+        Wallet w5 = new Wallet(7,100,1,"20/01/2023");
         
         
         User t = new User(resProd1,resProd2,resNom1,resNom2,resNum1,resNum2,resAdress1,resAdress2,w5);
@@ -170,7 +214,7 @@ public class InscrirController implements Initializable {
         
         }
         
-       
+        }
         
         
         

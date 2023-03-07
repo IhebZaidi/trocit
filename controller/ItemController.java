@@ -1,4 +1,4 @@
-package Controller;
+package controller;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -7,8 +7,8 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 
-import gui.MyListener;
-import models.User;
+import gui.MyListener1;
+import models.association;
 
 public class ItemController {
     @FXML
@@ -25,14 +25,14 @@ public class ItemController {
         myListener.onClickListener(fruit);
     }
 
-    private User fruit;
-    private MyListener myListener;
+    private association fruit;
+    private MyListener1 myListener;
 
-    public void setData(User fruit, MyListener myListener) {
+    public void setData(association fruit, MyListener1 myListener) {
         this.fruit = fruit;
         this.myListener = myListener;
         nameLabel.setText(fruit.getNom());
-        priceLable.setText( fruit.getPrenom());
+        priceLable.setText( fruit.getAdresse());
         
     }
 }

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+
+<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/19" fx:controller="gui.LivreurRecController">
+   <children>
+      <Label layoutX="134.0" layoutY="32.0" prefHeight="17.0" prefWidth="338.0" text="Le meilleur livreur de TROCIT est : ">
+         <font>
+            <Font name="System Bold" size="20.0" />
+         </font>
+      </Label>
+      <Label fx:id="livreur_prenom" layoutX="236.0" layoutY="125.0" prefHeight="38.0" prefWidth="56.0" text="Label" textFill="RED">
+         <font>
+            <Font size="20.0" />
+         </font>
+      </Label>
+      <Label fx:id="livreur_nom1" layoutX="236.0" layoutY="95.0" prefHeight="30.0" prefWidth="56.0" text="Label" textFill="RED">
+         <font>
+            <Font size="20.0" />
+         </font>
+      </Label>
+      <Label fx:id="livreur_numero" layoutX="236.0" layoutY="172.0" text="Label" textFill="RED">
+         <font>
+            <Font size="20.0" />
+         </font>
+      </Label>
+      <Text fill="#00b925" layoutX="175.0" layoutY="115.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Nom :" />
+      <Text fill="#00b524" layoutX="175.0" layoutY="151.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Prenom :" wrappingWidth="56.0" />
+      <Text fill="#00b925" layoutX="175.0" layoutY="192.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Numero :" wrappingWidth="56.0" />
+      <Label layoutX="131.0" layoutY="215.0" prefHeight="30.0" prefWidth="70.0" text="Il a fait">
+         <font>
+            <Font name="System Bold" size="20.0" />
+         </font>
+      </Label>
+      <Label fx:id="nbr_commandes" layoutX="213.0" layoutY="216.0" text="Label">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <Label layoutX="257.0" layoutY="215.0" prefHeight="30.0" prefWidth="159.0" text="des commandes">
+         <font>
+            <Font name="System Bold" size="20.0" />
+         </font>
+      </Label>
+      <Button fx:id="recompense" layoutX="176.0" layoutY="310.0" mnemonicParsing="false" onAction="#recompense" prefHeight="38.0" prefWidth="212.0" styleClass="chosen-fruit-card" stylesheets="@stylelivraison.css" text="Donner lui sa récompense" textFill="WHITE" />
+   </children>
+</AnchorPane>

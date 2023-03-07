@@ -31,7 +31,7 @@ public class NewFXMain extends Application {
          try {
            root = FXMLLoader.load(getClass().getResource("welcome.fxml"));
             Scene scene = new Scene(root);
-            primaryStage.setTitle("Hello World!");
+            primaryStage.setTitle("Trocit!");
             primaryStage.setScene(scene);
             primaryStage.show();
         } catch (IOException ex) {

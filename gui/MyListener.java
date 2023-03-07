@@ -5,14 +5,14 @@
  */
 package gui;
 
-import models.User;
+import models.Don;
 
 /**
  *
  * @author ncib
  */
 public interface MyListener {
-    public void onClickListener(User u);
+    public void onClickListener(Don u);
 }
     
 
