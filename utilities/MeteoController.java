@@ -19,7 +19,7 @@ public class MeteoController {
     @FXML
     private Text weatherText;
 
-    private final String apiKey = "REMOVED";
+    private final String apiKey = System.getenv("WEATHER_API_KEY");
 
     private final String apiURL = "https://api.openweathermap.org/data/2.5/weather?q=";
 

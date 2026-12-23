@@ -449,9 +449,9 @@ public static void sendMail(String recepient,String htmlCode) throws Exception {
         properties.put("mail.smtp.port", "587");
         
         //Your gmail address
-        String myAccountEmail = "user@example.com";
+        String myAccountEmail = System.getenv("TROCIT_MAIL_USER");
         //Your gmail password
-        String password = "REMOVED";
+        String password = System.getenv("TROCIT_MAIL_PASSWORD");
 
         //Create a session with account credentials
         Session session = Session.getInstance(properties, new Authenticator() {

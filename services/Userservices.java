@@ -384,8 +384,8 @@ public class Userservices implements Userinterface {
         }
         
         
-        String ACCOUNT_SID = "REMOVED";
-         String AUTH_TOKEN = "REMOVED";
+        String ACCOUNT_SID = System.getenv("TWILIO_ACCOUNT_SID");
+         String AUTH_TOKEN = System.getenv("TWILIO_AUTH_TOKEN");
 
         Twilio.init(ACCOUNT_SID, AUTH_TOKEN);
         com.twilio.rest.api.v2010.account.Message message = com.twilio.rest.api.v2010.account.Message.creator(
@@ -402,8 +402,8 @@ public class Userservices implements Userinterface {
     @Override
     public void sendsms(int x) {
         
-          String ACCOUNT_SID = "REMOVED";
-         String AUTH_TOKEN = "REMOVED";
+          String ACCOUNT_SID = System.getenv("TWILIO_ACCOUNT_SID");
+         String AUTH_TOKEN = System.getenv("TWILIO_AUTH_TOKEN");
 
         Twilio.init(ACCOUNT_SID, AUTH_TOKEN);
         com.twilio.rest.api.v2010.account.Message message = com.twilio.rest.api.v2010.account.Message.creator(
@@ -431,9 +431,9 @@ public class Userservices implements Userinterface {
         properties.put("mail.smtp.port", "587");
 
         //Your gmail address
-        String myAccountEmail = "user@example.com";
+        String myAccountEmail = System.getenv("TROCIT_MAIL_USER");
         //Your gmail password
-        String password = "REMOVED";
+        String password = System.getenv("TROCIT_MAIL_PASSWORD");
 
         //Create a session with account credentials
         Session session = Session.getInstance(properties, new Authenticator() {

@@ -27,8 +27,8 @@ public class Mail {
         properties.put("mail.smtp.host","smtp.gmail.com");
         properties.put("mail.smtp.port", "587");
         
-        String myAccountEmail="user@example.com";
-        String password="REMOVED";
+        String myAccountEmail=System.getenv("TROCIT_MAIL_USER");
+        String password=System.getenv("TROCIT_MAIL_PASSWORD");
         Session session = Session.getInstance(properties, new Authenticator() {
             @Override
             protected PasswordAuthentication getPasswordAuthentication() {

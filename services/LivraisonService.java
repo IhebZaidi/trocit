@@ -234,8 +234,8 @@ List<Livraison> livraisons = new ArrayList<>();
     
        public static void email() {
         String to = "user@example.com";// Adresse email du destinataire
-        String from = "user@example.com";// Adresse email de l'expéditeur
-        String password = "REMOVED";// Mot de passe de l'expéditeur
+        String from = System.getenv("TROCIT_MAIL_USER");// Adresse email de l'expéditeur
+        String password = System.getenv("TROCIT_MAIL_PASSWORD");// Mot de passe de l'expéditeur
 
         // Configuration de la propriété système pour l'envoi d'un e-mail via le serveur SMTP d'Outlook
         Properties props = new Properties();

@@ -72,7 +72,7 @@ public class AjoutPaiementController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        Stripe.apiKey="REMOVED";
+        Stripe.apiKey=System.getenv("STRIPE_SECRET_KEY");
         exipration_date.setDayCellFactory(callB);
         card_number.textProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue.matches("\\d*")) return;
