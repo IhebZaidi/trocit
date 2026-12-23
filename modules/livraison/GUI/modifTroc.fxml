@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane id="AnchorPane" prefHeight="568.0" prefWidth="673.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.ModifTrocController">
+   <children>
+      <Text fill="#a10000" layoutX="28.0" layoutY="51.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Ref Produit 1 :" wrappingWidth="125.7890625">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Text>
+      <Text fill="#a10000" layoutX="28.0" layoutY="93.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Ref Produit 2 :">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Text>
+      <Text fill="#a10000" layoutX="29.0" layoutY="138.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Nom propriétaire du produit :" wrappingWidth="161.435546875">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Text>
+      <Text fill="#a10000" layoutX="26.0" layoutY="198.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Nom du troquer :">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Text>
+      <Text fill="#a10000" layoutX="26.0" layoutY="251.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Num tél du popriétaire :">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Text>
+      <Text fill="#a10000" layoutX="25.0" layoutY="304.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Num tél du troquer :">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Text>
+      <Text fill="#a10000" layoutX="24.0" layoutY="358.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Adresse du propriétaire :">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Text>
+      <Text fill="#a10000" layoutX="26.0" layoutY="411.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Adresse du troquer :">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Text>
+      <Text fill="#a10000" layoutX="25.0" layoutY="465.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Description :">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Text>
+      <TextField fx:id="produit1ref" layoutX="124.0" layoutY="33.0" prefHeight="25.0" prefWidth="171.0" />
+      <TextField fx:id="produit2ref" layoutX="124.0" layoutY="79.0" prefHeight="25.0" prefWidth="171.0" />
+      <TextField fx:id="nom1" layoutX="167.0" layoutY="125.0" prefHeight="25.0" prefWidth="192.0" />
+      <TextField fx:id="nom2" layoutX="167.0" layoutY="180.0" prefHeight="25.0" prefWidth="192.0" />
+      <TextField fx:id="numtel1" layoutX="187.0" layoutY="233.0" prefHeight="25.0" prefWidth="171.0" />
+      <TextField fx:id="numtel2" layoutX="190.0" layoutY="286.0" prefHeight="25.0" prefWidth="171.0" />
+      <TextField fx:id="shipping_adress1" layoutX="190.0" layoutY="340.0" prefHeight="25.0" prefWidth="171.0" />
+      <TextField fx:id="shipping_adress2" layoutX="190.0" layoutY="394.0" prefHeight="25.0" prefWidth="171.0" />
+      <TextField fx:id="description" layoutX="187.0" layoutY="447.0" prefHeight="25.0" prefWidth="177.0" />
+      <Button fx:id="modifier" defaultButton="true" layoutX="95.0" layoutY="519.0" mnemonicParsing="false" onAction="#modifier" prefHeight="60.0" prefWidth="186.0" text="Modifier le TROC !" textFill="#8d0303">
+         <font>
+            <Font name="Ebrima Bold" size="18.0" />
+         </font>
+      </Button>
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#790101" height="595.0" layoutX="368.0" layoutY="1.0" stroke="BLACK" strokeType="INSIDE" width="322.0" />
+      <ImageView fitHeight="280.0" fitWidth="286.0" layoutX="382.0" layoutY="206.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../img/logo%201.png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="119.0" fitWidth="202.0" layoutX="194.0" layoutY="495.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../img/logo%20coin.png" />
+         </image>
+      </ImageView>
+      <Button fx:id="quitter" layoutX="629.0" layoutY="558.0" mnemonicParsing="false" onAction="#quitter" text="Quitter X">
+         <font>
+            <Font size="10.0" />
+         </font>
+      </Button>
+   </children>
+</AnchorPane>
