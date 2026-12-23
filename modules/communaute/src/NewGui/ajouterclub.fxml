@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import java.net.URL?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane id="AnchorPane" fx:id="anchorme" prefHeight="618.0" prefWidth="874.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="NewController.ajouterClubController">
+   <children>
+      <ImageView fitHeight="119.0" fitWidth="143.0" layoutX="363.0" layoutY="87.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../Image/club.png" />
+         </image>
+      </ImageView>
+      <TextField fx:id="nameclub" layoutX="109.0" layoutY="242.0" promptText="club name">
+         <styleClass>
+            <String fx:value="shadow" />
+            <String fx:value="search-box" />
+         </styleClass>
+      </TextField>
+      <TextField fx:id="Managerclub" layoutX="601.0" layoutY="248.0" promptText="manager name">
+         <styleClass>
+            <String fx:value="shadow" />
+            <String fx:value="search-box" />
+         </styleClass>
+      </TextField>
+      <Button layoutX="234.0" layoutY="481.0" mnemonicParsing="false" onAction="#annulerclub" prefHeight="31.0" prefWidth="194.0" stylesheets="@../values/style.css" text="annuler" textFill="#ae1818">
+         <font>
+            <Font name="System Bold" size="18.0" />
+         </font>
+         <styleClass>
+            <String fx:value="add-btn" />
+            <String fx:value="shadow" />
+         </styleClass>
+      </Button>
+      <Button layoutX="459.0" layoutY="481.0" mnemonicParsing="false" onAction="#ajouterclub" prefHeight="18.0" prefWidth="187.0" stylesheets="@../values/style.css" text="ajouter" textFill="#599e2f">
+         <font>
+            <Font name="System Bold" size="18.0" />
+         </font>
+         <styleClass>
+            <String fx:value="add-btn" />
+            <String fx:value="shadow" />
+         </styleClass>
+      </Button>
+      <Label layoutX="354.0" layoutY="21.0" text="Ajouter Club" textFill="#ae1818">
+         <font>
+            <Font name="Cambria Bold Italic" size="38.0" />
+         </font>
+      </Label>
+      <TextField fx:id="capaiteclub" layoutX="102.0" layoutY="309.0" promptText="capacite">
+         <styleClass>
+            <String fx:value="shadow" />
+            <String fx:value="search-box" />
+         </styleClass>
+      </TextField>
+      <TextField fx:id="locationclub" layoutX="601.0" layoutY="322.0" promptText="location">
+         <styleClass>
+            <String fx:value="shadow" />
+            <String fx:value="search-box" />
+         </styleClass>
+      </TextField>
+      <Text fill="#599e2f" layoutX="26.0" layoutY="259.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Club_name:">
+         <font>
+            <Font name="System Bold Italic" size="13.0" />
+         </font>
+      </Text>
+      <Text fill="#599e2f" layoutX="494.0" layoutY="265.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Manager_name:">
+         <font>
+            <Font name="System Bold Italic" size="13.0" />
+         </font>
+      </Text>
+      <Text fill="#599e2f" layoutX="24.0" layoutY="326.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Capacity:">
+         <font>
+            <Font name="System Bold Italic" size="13.0" />
+         </font>
+      </Text>
+      <Text fill="#599e2f" layoutX="494.0" layoutY="339.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Location:">
+         <font>
+            <Font name="System Bold Italic" size="13.0" />
+         </font>
+      </Text>
+   </children>
+   <styleClass>
+      <String fx:value="fruit-item" />
+      <String fx:value="shadow" />
+   </styleClass>
+   <stylesheets>
+      <URL value="@../values/style.css" />
+      <URL value="@../Utilities/style.css" />
+   </stylesheets>
+</AnchorPane>

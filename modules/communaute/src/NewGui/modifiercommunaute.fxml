@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import java.net.URL?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane id="AnchorPane" fx:id="anchorme" prefHeight="618.0" prefWidth="874.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="NewController.ModifiercommunauteController">
+   <styleClass>
+      <String fx:value="fruit-item" />
+      <String fx:value="shadow" />
+   </styleClass>
+   <children>
+      <TextField fx:id="namecamp" layoutX="186.0" layoutY="175.0" promptText="name" stylesheets="@../values/style.css">
+         <styleClass>
+            <String fx:value="search-box" />
+            <String fx:value="shadow" />
+         </styleClass>
+      </TextField>
+      <ImageView fitHeight="91.0" fitWidth="169.0" layoutX="367.0" layoutY="71.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../Image/Communaute.png" />
+         </image>
+      </ImageView>
+      <TextField fx:id="descriptioncomm" layoutX="261.0" layoutY="243.0" promptText="description" stylesheets="@../values/style.css">
+         <styleClass>
+            <String fx:value="search-box" />
+            <String fx:value="shadow" />
+         </styleClass>
+      </TextField>
+      <TextField fx:id="typecamp" layoutX="336.0" layoutY="297.0" promptText="type" stylesheets="@../values/style.css">
+         <styleClass>
+            <String fx:value="search-box" />
+            <String fx:value="shadow" />
+         </styleClass>
+      </TextField>
+      <Button layoutX="230.0" layoutY="490.0" mnemonicParsing="false" onAction="#annulercommunaute" prefHeight="31.0" prefWidth="194.0" stylesheets="@../values/style.css" text="annuler" textFill="#ae1818">
+         <font>
+            <Font name="System Bold" size="18.0" />
+         </font>
+         <styleClass>
+            <String fx:value="add-btn" />
+            <String fx:value="shadow" />
+         </styleClass>
+      </Button>
+      <Button layoutX="454.0" layoutY="490.0" mnemonicParsing="false" onAction="#modifiercommunaute" prefHeight="18.0" prefWidth="187.0" stylesheets="@../values/style.css" text="modifier" textFill="#599e2f">
+         <font>
+            <Font name="System Bold" size="18.0" />
+         </font>
+         <styleClass>
+            <String fx:value="add-btn" />
+            <String fx:value="shadow" />
+         </styleClass>
+      </Button>
+      <TextField fx:id="locationcomm" layoutX="411.0" layoutY="364.0" promptText="location" stylesheets="@../values/style.css">
+         <styleClass>
+            <String fx:value="search-box" />
+            <String fx:value="shadow" />
+         </styleClass>
+      </TextField>
+      <Text fill="#599e2f" layoutX="138.0" layoutY="192.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Nom:">
+         <font>
+            <Font name="System Bold Italic" size="13.0" />
+         </font>
+      </Text>
+      <Text fill="#599e2f" layoutX="171.0" layoutY="260.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Description:">
+         <font>
+            <Font name="System Bold Italic" size="13.0" />
+         </font>
+      </Text>
+      <Text fill="#599e2f" layoutX="294.0" layoutY="314.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Type:">
+         <font>
+            <Font name="System Bold Italic" size="13.0" />
+         </font>
+      </Text>
+      <Text fill="#599e2f" layoutX="348.0" layoutY="381.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Location:">
+         <font>
+            <Font name="System Bold Italic" size="13.0" />
+         </font>
+      </Text>
+      <Label layoutX="260.0" layoutY="21.0" text="Modifier Communaute" textFill="#ae1818">
+         <font>
+            <Font name="Cambria Bold Italic" size="42.0" />
+         </font>
+      </Label>
+   </children>
+   <stylesheets>
+      <URL value="@../values/style.css" />
+      <URL value="@../Utilities/style.css" />
+   </stylesheets>
+</AnchorPane>

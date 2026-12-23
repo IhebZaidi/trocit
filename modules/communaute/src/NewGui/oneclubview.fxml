@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import java.net.URL?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane id="AnchorPane" onMouseClicked="#onclick" prefHeight="427.0" prefWidth="306.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="NewController.OneclubviewController">
+   <styleClass>
+      <String fx:value="fruit-item" />
+      <String fx:value="shadow" />
+   </styleClass>
+   <children>
+      <ImageView fitHeight="106.0" fitWidth="112.0" layoutX="233.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../Image/club.png" />
+         </image>
+      </ImageView>
+      <Label fx:id="Club_name" layoutX="249.0" layoutY="107.0" text="Club_name">
+         <font>
+            <Font name="Cambria" size="21.0" />
+         </font>
+      </Label>
+      <Label fx:id="Manager_name" layoutX="249.0" layoutY="154.0" text="Manager_name">
+         <font>
+            <Font name="Cambria" size="21.0" />
+         </font>
+      </Label>
+      <Label fx:id="Capacity" layoutX="249.0" layoutY="266.0" text="Capacity">
+         <font>
+            <Font name="Cambria" size="21.0" />
+         </font>
+      </Label>
+      <Label fx:id="Location" layoutX="249.0" layoutY="203.0" text="Location">
+         <font>
+            <Font name="Cambria" size="21.0" />
+         </font>
+      </Label>
+      <Label fx:id="Id_communaute" layoutX="249.0" layoutY="320.0" text="Id_communaute">
+         <font>
+            <Font name="Cambria" size="21.0" />
+         </font>
+      </Label>
+      <Text fill="#599e2f" layoutX="142.0" layoutY="125.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Club_name:" wrappingWidth="78.0">
+         <font>
+            <Font name="System Bold Italic" size="13.0" />
+         </font>
+      </Text>
+      <Text fill="#599e2f" layoutX="142.0" layoutY="172.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Manager_name:">
+         <font>
+            <Font name="System Bold Italic" size="13.0" />
+         </font>
+      </Text>
+      <Text fill="#599e2f" layoutX="142.0" layoutY="284.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Capacity:">
+         <font>
+            <Font name="System Bold Italic" size="13.0" />
+         </font>
+      </Text>
+      <Text fill="#599e2f" layoutX="142.0" layoutY="221.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Location:">
+         <font>
+            <Font name="System Bold Italic" size="13.0" />
+         </font>
+      </Text>
+      <Text fill="#599e2f" layoutX="142.0" layoutY="338.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Id_communaute:">
+         <font>
+            <Font name="System Bold Italic" size="13.0" />
+         </font>
+      </Text>
+   </children>
+   <stylesheets>
+      <URL value="@../Utilities/style.css" />
+      <URL value="@../values/style.css" />
+   </stylesheets>
+</AnchorPane>
