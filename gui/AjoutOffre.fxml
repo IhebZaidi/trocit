@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane id="AnchorPane" prefHeight="406.0" prefWidth="805.0" stylesheets="@CSS.css" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.AjoutOffreController">
+   <children>
+      <Label layoutX="59.0" layoutY="94.0" prefHeight="18.0" prefWidth="46.0" text="Titre :" textFill="#2b0808">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Label>
+      <Label layoutX="58.0" layoutY="238.0" prefHeight="18.0" prefWidth="46.0" text="Date :" textFill="#2b0808">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Label>
+      <Label layoutX="59.0" layoutY="140.0" prefHeight="18.0" prefWidth="46.0" text="Type :" textFill="#2b0808">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Label>
+      <Label layoutX="60.0" layoutY="185.0" prefHeight="18.0" prefWidth="88.0" text="Description :" textFill="#2b0808">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Label>
+      <Label layoutX="59.0" layoutY="282.0" prefHeight="18.0" prefWidth="69.0" text="Categorie :" textFill="#2b0808">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Label>
+      <TextField fx:id="TFtitre" layoutX="182.0" layoutY="90.0" prefHeight="26.0" prefWidth="207.0" />
+      <RadioButton fx:id="RBbien" layoutX="182.0" layoutY="131.0" mnemonicParsing="false" text="Bien">
+         <toggleGroup>
+            <ToggleGroup fx:id="typeajout" />
+         </toggleGroup>
+      </RadioButton>
+      <RadioButton fx:id="RBservice" layoutX="266.0" layoutY="131.0" mnemonicParsing="false" text="Service">
+         <toggleGroup>
+            <ToggleGroup fx:id="typeajout" />
+         </toggleGroup>
+      </RadioButton>
+      <DatePicker fx:id="date" layoutX="181.0" layoutY="234.0" prefHeight="26.0" prefWidth="208.0" />
+      <Button layoutX="46.0" layoutY="341.0" mnemonicParsing="false" onAction="#ajouter" prefHeight="30.0" prefWidth="118.0" style="-fx-background-color: #6dd100;" stylesheets="@../css/style.css" text="Ajouter" textFill="WHITE" />
+      <ChoiceBox fx:id="CBcategorie" layoutX="182.0" layoutY="279.0" prefHeight="26.0" prefWidth="210.0" />
+      <TextArea fx:id="TAdescription" layoutX="181.0" layoutY="173.0" prefHeight="54.0" prefWidth="208.0" />
+      <Label layoutX="54.0" layoutY="35.0" prefHeight="38.0" prefWidth="247.0" text="Ajouter Offre" textFill="#ac0404">
+         <font>
+            <Font size="26.0" />
+         </font>
+      </Label>
+   </children>
+</AnchorPane>

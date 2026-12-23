@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import java.net.URL?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+<?import org.controlsfx.control.Rating?>
+
+<AnchorPane id="AnchorPane" onMouseClicked="#onclick" prefHeight="432.0" prefWidth="427.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.OnerateviewController">
+   <styleClass>
+      <String fx:value="fruit-item" />
+      <String fx:value="shadow" />
+   </styleClass>
+   <children>
+      <ImageView fitHeight="150.0" fitWidth="200.0" layoutX="93.0" layoutY="27.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@trocit.png" />
+         </image>
+      </ImageView>
+      <Label layoutX="16.0" layoutY="148.0" text="Avis :" textFill="#599e2f">
+         <font>
+            <Font name="Cambria Bold Italic" size="21.0" />
+         </font>
+      </Label>
+      <Label layoutX="16.0" layoutY="216.0" text="id_communaute :" textFill="#599e2f">
+         <font>
+            <Font name="Cambria Bold Italic" size="20.0" />
+         </font>
+      </Label>
+      <Label layoutX="14.0" layoutY="280.0" text="id_utilisateur :" textFill="#599e2f">
+         <font>
+            <Font name="Cambria Bold Italic" size="20.0" />
+         </font>
+      </Label>
+      <Label fx:id="id_comm" layoutX="201.0" layoutY="216.0" text="id_comm">
+         <font>
+            <Font name="Cambria" size="21.0" />
+         </font>
+      </Label>
+      <Label fx:id="id_utlisateur" layoutX="193.0" layoutY="280.0" text="disponibilite">
+         <font>
+            <Font name="Cambria" size="21.0" />
+         </font>
+      </Label>
+      <Rating fx:id="rates" layoutX="154.0" layoutY="145.0" />
+   </children>
+   <stylesheets>
+      <URL value="@../values/style.css" />
+      <URL value="@../Utilities/style.css" />
+   </stylesheets>
+</AnchorPane>
